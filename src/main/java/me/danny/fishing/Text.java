@@ -1,0 +1,46 @@
+package me.danny.fishing;
+
+import org.bukkit.command.CommandSender;
+import org.bukkit.configuration.ConfigurationSection;
+
+import java.util.Locale;
+
+/** 設定檔裡的文字寫成「中文 | English」，照 config.yml 的 language 挑一邊。沒有 | 就兩種語言都用同一句。 */
+final class Text {
+    private static boolean english;
+    private static ConfigurationSection messages;
+
+    private Text() {}
+
+    static void load(String language, ConfigurationSection said) {
+        english = language != null && language.toLowerCase(Locale.ROOT).startsWith("en");
+        messages = said;
+    }
+
+    static String pick(String s) {
+        if (s == null) return "";
+        int i = s.indexOf('|');
+        if (i < 0) return s.trim();
+        return (english ? s.substring(i + 1) : s.substring(0, i)).trim();
+    }
+
+    /** advanced.yml 的 messages。使用者把 %s 改壞了也不能出錯。 */
+    static String say(String key, Object... args) {
+        String t = pick(messages == null ? key : messages.getString(key, key));
+        try {
+            return String.format(Locale.ROOT, t, args);
+        } catch (java.util.IllegalFormatException e) {
+            return t;
+        }
+    }
+
+    static void send(CommandSender to, String key, Object... args) {
+        String t = say(key, args);
+        if (!t.isEmpty()) to.sendMessage("§7" + t);
+    }
+
+    /** 物品文字用的組件語法。 */
+    static String component(String text, String color) {
+        return "{text:\"" + text.replace("\\", "\\\\").replace("\"", "\\\"") + "\",italic:false" + (color == null ? "" : ",color:\"" + color + "\"") + "}";
+    }
+}

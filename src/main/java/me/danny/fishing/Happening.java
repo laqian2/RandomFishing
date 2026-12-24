@@ -1,0 +1,24 @@
+package me.danny.fishing;
+
+import org.bukkit.configuration.ConfigurationSection;
+
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Locale;
+import java.util.Map;
+
+/** events.yml 裡的一件事：威脅、驚喜或離譜。 */
+record Happening(String id, Kind kind, String name, String say, double weight, String sign, boolean announce, String world, List<Map<?, ?>> steps, List<String> prize) {
+    enum Kind { THREAT, SURPRISE, ABSURD }
+
+    String title(org.bukkit.entity.Player p) { return Text.pick(name).replace("%player%", p.getName()); }
+
+    static Happening parse(String id, Kind kind, ConfigurationSection s) {
+        List<Map<?, ?>> steps = s.getMapList("do");
+        if (steps.isEmpty()) throw new IllegalArgumentException("缺少 do｜missing do");
+        for (Map<?, ?> m : steps) Actions.Args.verb(m);
+        return new Happening(id, kind, s.getString("name", id), s.getString("say", ""), s.getDouble("weight", 10),
+                s.getString("sign", kind == Kind.SURPRISE ? "sparkle" : kind == Kind.ABSURD ? "strange" : "dark").toLowerCase(Locale.ROOT),
+                s.getBoolean("announce", kind == Kind.ABSURD), s.getString("world", "any"), new ArrayList<>(steps), s.getStringList("prize"));
+    }
+}

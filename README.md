@@ -1,0 +1,157 @@
+# RandomFishing 隨機釣魚
+
+[中文](#中文) | [English](#english)
+
+支援 Paper 26.3｜For Paper 26.3
+
+作者 Author：qian2
+
+![特殊魚 Special fish](docs/fish.png)
+
+## 中文
+
+釣魚會釣到更多東西：特別的魚、一封信、一群苦力怕，或是一頭很大的牛。
+
+原版釣得到的東西一樣都沒少，這些全部是額外多出來的。玩家不用裝任何東西。拔掉插件後，釣到的魚照樣能吃能烤，存檔不受影響。
+
+### 特色
+
+**看浮標決定拉不拉**
+
+- 冒煙、水色變暗、發亮、怪怪的，咬鉤前都會有徵兆
+- 覺得不對勁就不要拉，或切換快捷欄斷線
+
+**釣得到什麼**
+
+- 29 種特殊魚：看地點、時間、天氣，每條都有體長
+- 20 種威脅：TNT、沒有人的靴子、電鰻、海妖的歌、深海巨物……
+- 17 種驚喜：瓶中信、魚群、偷魚賊、漁夫的便當……
+- 13 種離譜的東西：苦力怕團體票、超巨大河豚、另一個你……
+
+**圖鑑**
+
+- 打 `/fishing` 翻開一本書，記錄你釣過最大的、遇過的每件事
+- 沒釣過的會提示哪裡找得到
+- 收集到 5、10、20 種和全部都有獎勵
+
+![圖鑑 Fishing book](docs/book.png)
+
+**放心玩**
+
+- 怪物、TNT、鐵砧都不會破壞方塊，也不傷動物、村民和擺設
+- 只在開放水域出現，自動釣魚機維持原版產出
+- 瓶中信的箱子只埋在自然地面，會避開建築，還能自己畫禁區
+
+**搭配旅行商團**
+
+- 裝了 [RandomCaravan](https://github.com/laqian2/RandomCaravan) 2.18.0 以上，商團會多一位魚販
+- 他不給綠寶石，換的是盲盒、護身符、詞條裝備這些東西
+- 大魚拿在手上對他按右鍵，越大換越好
+
+### 安裝
+
+1. 把 `release/RandomFishing.jar` 放進伺服器的 `plugins` 資料夾
+2. 重開伺服器，設定檔會自動產生
+3. 去釣魚
+
+預設是繁體中文。想換英文就把 `config.yml` 的 `language` 改成 `en_us`。
+
+更新時換掉 jar 再重開就好。設定檔會自動更新，你改過的地方會保留。
+
+### 指令
+
+| 指令 | 用途 |
+| --- | --- |
+| `/fishing` | 翻開圖鑑 |
+| `/fishing top` | 全服最大紀錄 |
+
+管理員（權限 `fishing.admin`，預設是 OP）：
+
+| 指令 | 用途 |
+| --- | --- |
+| `/fishing test <事件>` | 馬上發生一件事，按 Tab 可以選 |
+| `/fishing give <東西> [數量]` | 拿魚、魚餌或物品 |
+| `/fishing reload` | 重新載入設定檔 |
+
+不想讓某些人釣到額外的東西，就拿掉他們的 `fishing.use` 權限。
+
+### 設定檔
+
+- `config.yml`：機率、傷害、開關，看這個就夠了
+- `fish.yml`、`events.yml`、`trades.yml`：魚、奇遇、魚販，照格式就能加自己的
+- `advanced.yml`：魚餌、瓶中信、圖鑑獎勵、文字
+
+更多說明：[魚和奇遇總表](docs/ITEMS.md)、[自訂說明](docs/CUSTOMIZE.md)、[更新紀錄](CHANGELOG.md)
+
+## English
+
+Fishing brings up more than fish: rare species, a letter, a crowd of creepers, or one very large cow.
+
+Nothing from vanilla fishing is removed. Everything here comes on top. Players install nothing, and your catches can still be eaten and cooked if the plugin is removed. Your world is not affected.
+
+### Features
+
+**Read the bobber**
+
+- Smoke, dark water, a glow or something odd: there is always a sign before the bite
+- Don't like it? Don't reel in, or switch hotbar slots to cut the line
+
+**What you can catch**
+
+- 29 special fish that depend on place, time and weather, each with its own length
+- 20 threats: TNT, empty boots, an electric eel, a siren song, a giant of the deep...
+- 17 surprises: a letter in a bottle, a fish school, a fish thief, a fisher's lunch...
+- 13 absurdities: a creeper group ticket, a gigantic pufferfish, another you...
+
+**The fishing book**
+
+- `/fishing` opens a book with your biggest catches and everything you have met
+- Fish you have not caught show a hint about where to look
+- Rewards at 5, 10, 20 and all kinds
+
+**Safe for your builds**
+
+- Mobs, TNT and anvils never break blocks or hurt animals, villagers and decorations
+- Extras appear only in open water, so fish farms keep vanilla loot
+- Letter chests are buried only in natural ground, away from builds, and you can mark areas to keep out of
+
+**With the caravan**
+
+- With [RandomCaravan](https://github.com/laqian2/RandomCaravan) 2.18.0 or newer, a fishmonger travels along
+- He pays in blind boxes, charms and rolled gear instead of emeralds
+- Hold a big fish and right-click him. Bigger is better
+
+### Install
+
+1. Put `release/RandomFishing.jar` in your server's `plugins` folder
+2. Restart the server. The settings files are created for you
+3. Go fishing
+
+The default language is Traditional Chinese. For English, set `language: en_us` in `config.yml` and type `/fishing reload`.
+
+To update, replace the jar and restart. Settings update themselves and keep your changes.
+
+### Commands
+
+| Command | What it does |
+| --- | --- |
+| `/fishing` | Open your book |
+| `/fishing top` | Server records |
+
+For admins (permission `fishing.admin`, ops by default):
+
+| Command | What it does |
+| --- | --- |
+| `/fishing test <event>` | Make something happen now. Press Tab to choose |
+| `/fishing give <item> [count]` | Get fish, bait or items |
+| `/fishing reload` | Reload the settings files |
+
+Remove the `fishing.use` permission from anyone who should only get vanilla catches.
+
+### Settings
+
+- `config.yml`: chances, damage and switches, enough for most servers
+- `fish.yml`, `events.yml`, `trades.yml`: add your own fish, events and trades
+- `advanced.yml`: bait, letters, book rewards and texts
+
+More: [fish and events](docs/ITEMS.md), [customizing](docs/CUSTOMIZE.md), [changelog](CHANGELOG.md)

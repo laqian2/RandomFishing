@@ -1,0 +1,84 @@
+package me.danny.fishing;
+
+import org.bukkit.Bukkit;
+import org.bukkit.command.CommandSender;
+import org.bukkit.configuration.file.YamlConfiguration;
+import org.bukkit.entity.Player;
+import org.bukkit.inventory.ItemStack;
+
+import java.util.List;
+import java.util.Map;
+
+/** 圖鑑和最大紀錄，存在 data.yml。 */
+final class Records {
+    private final FishingPlugin plugin;
+    private final YamlConfiguration data;
+
+    Records(FishingPlugin plugin, YamlConfiguration data) {
+        this.plugin = plugin;
+        this.data = data;
+    }
+
+    void caught(Player p, Fish f, double cm, boolean big) {
+        String mine = "book." + p.getUniqueId() + "." + f.id();
+        boolean fresh = !data.contains(mine);
+        if (fresh) Text.send(p, "new-fish", Text.pick(f.name()));
+        data.set(mine, Math.max(cm, data.getDouble(mine, 0)));
+        String best = "best." + f.id();
+        double before = data.getDouble(best + ".cm", 0);
+        if (cm > before) {
+            data.set(best + ".cm", cm);
+            data.set(best + ".who", p.getName());
+            // 小魚破紀錄不用吵大家
+            if (big && before > 0 && plugin.settings().getBoolean("announce", true)) {
+                for (Player o : Bukkit.getOnlinePlayers()) Text.send(o, "record", p.getName(), Text.pick(f.name()), cm);
+            }
+        }
+        plugin.changed = true;
+        if (fresh) collect(p);
+    }
+
+    /** 遇到一次威脅、驚喜或離譜。 */
+    void met(Player p, Happening h) {
+        data.set("met." + p.getUniqueId() + "." + h.id(), times(p, h) + 1);
+        plugin.changed = true;
+    }
+
+    int times(Player p, Happening h) { return data.getInt("met." + p.getUniqueId() + "." + h.id(), 0); }
+
+    int met(Player p) { return (int) plugin.happenings.values().stream().filter(h -> times(p, h) > 0).count(); }
+
+    /** 這個人釣過最大的；沒釣過是 0。 */
+    double best(Player p, Fish f) { return data.getDouble("book." + p.getUniqueId() + "." + f.id(), 0); }
+
+    int kinds(Player p) { return (int) plugin.fish.values().stream().filter(f -> best(p, f) > 0).count(); }
+
+    double record(Fish f) { return data.getDouble("best." + f.id() + ".cm", 0); }
+
+    String holder(Fish f) { return data.getString("best." + f.id() + ".who"); }
+
+    /** 收集獎勵，每人每階段一次。all 代表全部收齊，之後加了新魚也不會再給。 */
+    private void collect(Player p) {
+        int got = kinds(p);
+        for (Map<?, ?> m : plugin.settings().getMapList("book-prizes")) {
+            boolean all = "all".equals(String.valueOf(m.get("at")));
+            int need = all ? plugin.fish.size() : m.get("at") instanceof Number n ? n.intValue() : Integer.MAX_VALUE;
+            String done = "prizes." + p.getUniqueId() + "." + m.get("at");
+            if (got < need || need == 0 || data.getBoolean(done) || !(m.get("give") instanceof List<?> give)) continue;
+            data.set(done, true);
+            for (ItemStack i : plugin.items.rollAll(give.stream().map(String::valueOf).toList(), null)) plugin.hand(p, i);
+            Text.send(p, all ? "book-all" : "book-some", got);
+            p.playSound(p.getLocation(), "minecraft:ui.toast.challenge_complete", 0.7f, 1f);
+        }
+    }
+
+    void top(CommandSender to) {
+        Text.send(to, "top");
+        boolean any = false;
+        for (Fish f : plugin.fish.values()) if (data.contains("best." + f.id())) {
+            any = true;
+            to.sendMessage("§f" + Text.pick(f.name()) + " §7" + data.getDouble("best." + f.id() + ".cm") + " cm　" + data.getString("best." + f.id() + ".who"));
+        }
+        if (!any) Text.send(to, "top-empty");
+    }
+}

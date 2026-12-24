@@ -1,0 +1,307 @@
+package me.danny.fishing;
+
+import org.bukkit.Bukkit;
+import org.bukkit.Location;
+import org.bukkit.command.Command;
+import org.bukkit.command.CommandSender;
+import org.bukkit.configuration.ConfigurationSection;
+import org.bukkit.configuration.InvalidConfigurationException;
+import org.bukkit.configuration.file.YamlConfiguration;
+import org.bukkit.entity.Item;
+import org.bukkit.entity.Player;
+import org.bukkit.event.EventHandler;
+import org.bukkit.event.EventPriority;
+import org.bukkit.event.Listener;
+import org.bukkit.event.inventory.InventoryClickEvent;
+import org.bukkit.event.inventory.InventoryType;
+import org.bukkit.inventory.ItemStack;
+import org.bukkit.inventory.MerchantInventory;
+import org.bukkit.inventory.MerchantRecipe;
+import org.bukkit.plugin.java.JavaPlugin;
+import org.bukkit.util.Vector;
+
+import java.io.File;
+import java.io.IOException;
+import java.io.InputStream;
+import java.io.InputStreamReader;
+import java.nio.charset.StandardCharsets;
+import java.util.ArrayList;
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Locale;
+import java.util.Map;
+import java.util.Random;
+
+public final class FishingPlugin extends JavaPlugin implements Listener {
+    static final String[] FILES = {"config.yml", "advanced.yml", "fish.yml", "events.yml", "trades.yml"};
+
+    final Random rng = new Random();
+    final Map<String, Fish> fish = new LinkedHashMap<>();
+    final Map<String, Happening> happenings = new LinkedHashMap<>();
+    final Updates updates = new Updates(this);
+    YamlConfiguration data;
+    YamlConfiguration trades;
+    Items items;
+    Actions actions;
+    Beasts beasts;
+    Anglers anglers;
+    Letters letters;
+    Records records;
+    /** 沒裝商團就是 null。 */
+    Stall stall;
+    /** data.yml 有東西要存。 */
+    boolean changed;
+    private YamlConfiguration settings;
+    private int age;
+
+    @Override
+    public void onEnable() {
+        data = YamlConfiguration.loadConfiguration(dataFile());
+        items = new Items(this, rng);
+        actions = new Actions(this, rng);
+        beasts = new Beasts(this);
+        anglers = new Anglers(this, rng);
+        letters = new Letters(this, rng, data);
+        records = new Records(this, data);
+        load();
+        for (Listener l : new Listener[]{this, beasts, anglers, letters}) getServer().getPluginManager().registerEvents(l, this);
+        if (getServer().getPluginManager().isPluginEnabled("RandomCaravan")) {
+            try {
+                stall = Stall.join(this, rng);
+                getLogger().info("已接上旅行商團，會多一位魚販｜Linked with RandomCaravan");
+            } catch (LinkageError e) {
+                getLogger().warning("旅行商團太舊，要 2.18.0 以上才有魚販｜RandomCaravan 2.18.0 or newer is needed for the fishmonger");
+            }
+        }
+        getServer().getScheduler().runTaskTimer(this, this::tick, 1L, 1L);
+        getLogger().info("Ready. " + fish.size() + " fish, " + happenings.size() + " events. Made by qian2");
+    }
+
+    @Override
+    public void onDisable() {
+        if (beasts != null) beasts.clear();
+        if (anglers != null) anglers.clear();
+        if (data != null) save();
+    }
+
+    private void tick() {
+        age++;
+        beasts.tick(age);
+        anglers.tick(age);
+        if (age % 20 == 0) letters.everySecond();
+        if (age % 6000 == 0 && changed) save();
+    }
+
+    private File dataFile() { return new File(getDataFolder(), "data.yml"); }
+
+    private void save() {
+        try {
+            data.save(dataFile());
+            changed = false;
+        } catch (IOException e) {
+            getLogger().warning("Could not save data.yml: " + e.getMessage());
+        }
+    }
+
+    // ==================== 設定檔 ====================
+
+    /** advanced.yml 加 config.yml，沒寫的用內建值補。 */
+    YamlConfiguration settings() { return settings; }
+
+    double danger() { return Math.max(0, Math.min(5, settings.getDouble("danger", 1))); }
+
+    private YamlConfiguration read(String name) {
+        updates.sync(name);
+        YamlConfiguration y = new YamlConfiguration();
+        try {
+            y.load(new File(getDataFolder(), name));
+            return y;
+        } catch (IOException | InvalidConfigurationException e) {
+            getLogger().warning(name + " 格式有錯，先用預設值。常見原因：少了空格、少了引號、用了全形冒號。");
+            getLogger().warning(name + " is not valid, using defaults. Check spaces, quotes, and colons. " + e.getMessage());
+            return builtIn(name);
+        }
+    }
+
+    private YamlConfiguration builtIn(String name) {
+        try (InputStream in = getResource(name)) {
+            return YamlConfiguration.loadConfiguration(new InputStreamReader(in, StandardCharsets.UTF_8));
+        } catch (IOException e) {
+            throw new IllegalStateException(name, e);
+        }
+    }
+
+    private void load() {
+        YamlConfiguration all = new YamlConfiguration();
+        for (String name : new String[]{"advanced.yml", "config.yml"}) {
+            for (YamlConfiguration y : List.of(builtIn(name), read(name))) {
+                // 魚餌整段照使用者的，刪掉的不會跑回來
+                if (y.isConfigurationSection("baits")) all.set("baits", null);
+                for (String k : y.getKeys(true)) if (!y.isConfigurationSection(k)) all.set(k, y.get(k));
+            }
+        }
+        settings = all;
+        Text.load(settings.getString("language", "zh_tw"), settings.getConfigurationSection("messages"));
+        trades = read("trades.yml");
+        fish.clear();
+        happenings.clear();
+        each("fish.yml", read("fish.yml"), (id, s) -> {
+            Fish f = Fish.parse(id, s);
+            // 實際做一次，寫錯的在這裡就會發現
+            items.fish(f, f.max());
+            fish.put(id, f);
+        });
+        YamlConfiguration events = read("events.yml");
+        for (Happening.Kind k : Happening.Kind.values()) {
+            ConfigurationSection part = events.getConfigurationSection(k.name().toLowerCase(Locale.ROOT));
+            if (part != null) each("events.yml", part, (id, s) -> happenings.put(id, Happening.parse(id, k, s)));
+        }
+        updates.report();
+    }
+
+    private interface Part { void read(String id, ConfigurationSection s); }
+
+    /** 壞掉的一項跳過就好，後台會說是哪一項、哪裡錯。 */
+    private void each(String file, ConfigurationSection all, Part part) {
+        for (String id : all.getKeys(false)) {
+            ConfigurationSection s = all.getConfigurationSection(id);
+            if (s == null || !s.getBoolean("enabled", true)) continue;
+            try {
+                part.read(id, s);
+            } catch (RuntimeException e) {
+                getLogger().warning(file + " > " + id + " 有錯，先跳過｜skipped: " + e.getMessage());
+            }
+        }
+    }
+
+    // ==================== 抽籤 ====================
+
+    static int pick(double[] w, Random rng) {
+        double sum = 0;
+        for (double x : w) sum += Math.max(0, x);
+        double r = rng.nextDouble() * sum;
+        for (int i = 0; i < w.length; i++) {
+            r -= Math.max(0, w[i]);
+            if (r < 0) return i;
+        }
+        return 0;
+    }
+
+    /** 這裡釣得到的魚裡抽一條。luck 讓少見以上的更容易出現；at 為 null 代表哪裡的都可以。 */
+    Fish randomFish(Fish.Spot at, Fish.Rarity only, double luck) {
+        List<Fish> pool = new ArrayList<>();
+        for (Fish f : fish.values()) if ((at == null || f.lives(at)) && (only == null || f.rarity() == only)) pool.add(f);
+        if (pool.isEmpty()) return null;
+        // 先抽稀有度，再抽魚，這樣某地魚種多寡不會影響稀有度的機率
+        double[] w = new double[Fish.Rarity.values().length];
+        for (Fish f : pool) w[f.rarity().ordinal()] = settings.getDouble("rarity." + f.rarity().key(), 1) * (f.rarity() == Fish.Rarity.COMMON ? 1 : luck);
+        if (java.util.Arrays.stream(w).sum() <= 0) return null;
+        Fish.Rarity r = Fish.Rarity.values()[pick(w, rng)];
+        List<Fish> same = pool.stream().filter(f -> f.rarity() == r).toList();
+        return same.isEmpty() ? null : same.get(rng.nextInt(same.size()));
+    }
+
+    Happening happens(Happening.Kind kind, Fish.Spot at, Random rng) {
+        List<Happening> pool = happenings.values().stream().filter(h -> h.kind() == kind && h.weight() > 0 && (h.world().equals("any") || h.world().equals(at.world()))).toList();
+        return pool.isEmpty() ? null : pool.get(pick(pool.stream().mapToDouble(Happening::weight).toArray(), rng));
+    }
+
+    // ==================== 給東西 ====================
+
+    /** 跟原版一樣從水裡甩到腳邊。 */
+    void toss(Player p, Location water, ItemStack i) {
+        Item drop = water.getWorld().dropItem(water, i);
+        double dx = p.getLocation().getX() - water.getX(), dy = p.getLocation().getY() - water.getY(), dz = p.getLocation().getZ() - water.getZ();
+        drop.setVelocity(new Vector(dx * 0.1, dy * 0.1 + Math.sqrt(Math.sqrt(dx * dx + dy * dy + dz * dz)) * 0.08, dz * 0.1));
+        drop.setPickupDelay(5);
+        // 岩漿和火燒不掉，不會白釣
+        drop.setInvulnerable(true);
+    }
+
+    /** 直接放進背包，滿了就掉在腳邊。 */
+    void hand(Player p, ItemStack i) {
+        for (ItemStack left : p.getInventory().addItem(i).values()) p.getWorld().dropItem(p.getLocation(), left);
+    }
+
+    /** 原版交易只看物品種類，月光魚會被當成鱈魚收走。只要對方不是指名要特殊魚，就擋下來。 */
+    @EventHandler(priority = EventPriority.HIGH, ignoreCancelled = true)
+    public void onTrade(InventoryClickEvent e) {
+        if (!(e.getInventory() instanceof MerchantInventory shop) || e.getSlotType() != InventoryType.SlotType.RESULT) return;
+        MerchantRecipe r = shop.getSelectedRecipe();
+        if (r == null) return;
+        for (int slot = 0; slot < 2; slot++) {
+            String mine = items.kind(shop.getItem(slot));
+            if (mine.isEmpty() || r.getIngredients().stream().anyMatch(x -> items.kind(x).equals(mine))) continue;
+            e.setCancelled(true);
+            Text.send(e.getWhoClicked(), "not-a-cod");
+            return;
+        }
+    }
+
+    // ==================== 指令 ====================
+
+    @Override
+    public boolean onCommand(CommandSender s, Command cmd, String label, String[] args) {
+        boolean admin = s.hasPermission("fishing.admin");
+        String what = args.length == 0 ? "book" : args[0].toLowerCase(Locale.ROOT);
+        Player p = s instanceof Player x ? x : null;
+        switch (what) {
+            case "book" -> {
+                if (p != null) new Book(this).open(p);
+                else records.top(s);
+            }
+            case "top" -> records.top(s);
+            case "test" -> {
+                if (!admin) { Text.send(s, "no-permission"); return true; }
+                Happening h = args.length > 1 ? happenings.get(args[1].toLowerCase(Locale.ROOT)) : null;
+                if (p == null || h == null) { Text.send(s, "help-test"); return true; }
+                anglers.happen(p, water(p), h);
+            }
+            case "give" -> {
+                if (!admin) { Text.send(s, "no-permission"); return true; }
+                if (p == null || args.length < 2) { Text.send(s, "help-give"); return true; }
+                String line = String.join(" ", java.util.Arrays.copyOfRange(args, 1, args.length));
+                List<ItemStack> got = fish.containsKey(args[1]) && args.length > 2 && args[2].equals("big") ? List.of(items.fish(fish.get(args[1]), fish.get(args[1]).max()))
+                        : items.rollAll(List.of(fish.containsKey(args[1]) ? "fish:" + line : line), null);
+                if (got.isEmpty()) Text.send(s, "help-give");
+                got.forEach(i -> hand(p, i));
+            }
+            case "reload" -> {
+                if (!admin) { Text.send(s, "no-permission"); return true; }
+                load();
+                Text.send(s, "reloaded", fish.size(), happenings.size());
+            }
+            default -> Text.send(s, admin ? "help-admin" : "help");
+        }
+        return true;
+    }
+
+    /** 測試時把事情放在眼前的水面；附近沒水就放在前方 5 格。 */
+    private static Location water(Player p) {
+        org.bukkit.block.Block b = p.getTargetBlockExact(24, org.bukkit.FluidCollisionMode.ALWAYS);
+        if (b != null && b.isLiquid()) return b.getLocation().add(0.5, 0.9, 0.5);
+        Vector ahead = p.getLocation().getDirection().setY(0);
+        return p.getLocation().add(ahead.lengthSquared() < 0.01 ? new Vector(5, 0, 0) : ahead.normalize().multiply(5));
+    }
+
+    @Override
+    public List<String> onTabComplete(CommandSender s, Command cmd, String alias, String[] args) {
+        boolean admin = s.hasPermission("fishing.admin");
+        List<String> out = new ArrayList<>();
+        if (args.length == 1) {
+            out.addAll(List.of("top", "help"));
+            if (admin) out.addAll(List.of("test", "give", "reload"));
+        } else if (args.length == 2 && admin) {
+            if (args[0].equalsIgnoreCase("test")) out.addAll(happenings.keySet());
+            if (args[0].equalsIgnoreCase("give")) {
+                out.addAll(fish.keySet());
+                out.add("scale");
+                ConfigurationSection b = settings.getConfigurationSection("baits");
+                if (b != null) for (String k : b.getKeys(false)) out.add("bait:" + k);
+            }
+        } else if (args.length == 3 && admin && args[0].equalsIgnoreCase("give") && fish.containsKey(args[1])) out.add("big");
+        String typed = args[args.length - 1].toLowerCase(Locale.ROOT);
+        out.removeIf(o -> !o.startsWith(typed));
+        return out;
+    }
+}

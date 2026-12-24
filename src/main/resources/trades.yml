@@ -1,0 +1,81 @@
+# ==========================================
+#   魚販  The fishmonger
+# ==========================================
+# 要裝 RandomCaravan 2.18.0 以上，他會跟著商團來
+# Needs RandomCaravan 2.18.0 or newer. He travels with the caravan
+#
+# 每趟從下面抽幾樣擺出來。每趟還會挑一種特別想收的魚，那一格只要一半數量
+# Each visit draws a few of these. He also picks one fish he really wants, at half the amount
+#
+# take    要交的東西  What he takes
+#         common 4 是「隨機一種普通魚 4 條」，也能寫 fish:moonfish 2、scale 3，兩樣用 + 接
+#         common 4 means 4 of one random common fish. Also fish:moonfish 2, scale 3. Join two with +
+# give    換到的東西，用 / 隔開代表隨機一樣  What you get, / picks one at random
+#         caravan:box 是商團的商品：items 資料夾的類別、lucky-bag、gear rare
+#         caravan:box is a caravan item: any category from its items folder, lucky-bag, or gear rare
+# times   可以換幾次（預設 2）  How many times (default 2)
+# weight  越大越常出現（預設 10）  Higher comes up more often (default 10)
+# sea     true 代表只有海洋、海灘、河流、沼澤主題的那幾趟才有  Only on ocean, beach, river and swamp visits
+
+name: "魚販 | Fishmonger"
+# 每趟擺幾樣，海邊主題再多幾樣  Offers per visit, plus extra by the sea
+offers: 10
+offers-by-the-sea: 3
+
+trades:
+  # 普通魚：魚餌和小東西  Common: bait and small things
+  - {take: common 3, give: "bait:big 3", times: 4, weight: 16}
+  - {take: common 3, give: "bait:lucky 3", times: 4, weight: 14}
+  - {take: common 4, give: "bait:rare 3", times: 4, weight: 14}
+  - {take: common 3, give: "bait:blood 4", times: 4, weight: 12}
+  - {take: common 5, give: "nautilus_shell 2", times: 3}
+  - {take: common 3, give: "caravan:food / caravan:snack", times: 3, weight: 12}
+  - {take: common 4, give: "caravan:toss", times: 3}
+  - {take: common 4, give: "experience_bottle 12", times: 3}
+  - {take: common 4, give: "turtle_scute 3", times: 2, sea: true}
+
+  # 少見魚：難找的原版物品和盲盒  Uncommon: hard-to-find vanilla items and blind boxes
+  - {take: uncommon 2, give: "sponge 3", times: 2, weight: 12}
+  - {take: uncommon 2, give: "caravan:box", times: 3, weight: 16}
+  - {take: uncommon 2, give: "caravan:hat / caravan:fake / caravan:sound", times: 2}
+  - {take: uncommon 3, give: "coast_armor_trim_smithing_template / tide_armor_trim_smithing_template / dune_armor_trim_smithing_template / wild_armor_trim_smithing_template / sentry_armor_trim_smithing_template", times: 1}
+  - {take: uncommon 2, give: "music_disc_creator_music_box / music_disc_relic / music_disc_otherside / music_disc_mellohi / music_disc_far / music_disc_stal", times: 1}
+  - {take: uncommon 2, give: "caravan:brew", times: 2}
+  - {take: uncommon 1, give: "bait:odd 2", times: 2, weight: 8}
+  - {take: uncommon 3, give: "trident", times: 1, weight: 8, sea: true}
+
+  # 稀有魚：商團的好東西  Rare: the good stuff
+  - {take: rare 1, give: "caravan:charm", times: 1, weight: 12}
+  - {take: rare 1, give: "caravan:horse / caravan:baby", times: 1}
+  - {take: rare 1, give: "caravan:lucky-bag", times: 2, weight: 12}
+  - {take: rare 2, give: "caravan:gear rare", times: 1, weight: 8}
+  - {take: rare 1, give: "heart_of_the_sea", times: 1, weight: 8, sea: true}
+
+  # 傳說魚  Legendary
+  - {take: legendary 1, give: "caravan:gear legendary", times: 1, weight: 10}
+  - {take: legendary 1, give: "caravan:gear epic", times: 1, weight: 6}
+
+  # 深海鱗片：不冒險就拿不到  Scales: only for the brave
+  - {take: scale 4, give: "caravan:sack", times: 2}
+  - {take: scale 6, give: "caravan:lucky-bag", times: 2, weight: 12}
+  - {take: scale 10, give: "caravan:gear rare", times: 1}
+  - {take: scale 8, give: "caravan:challenge", times: 1}
+  - {take: scale 12 + rare 1, give: "caravan:gear epic", times: 1, weight: 7}
+  - {take: scale 5, give: "wind_charge 24", times: 2, weight: 8}
+
+
+# 大魚：拿在手上對魚販按右鍵。越接近該魚種的極限越好
+# Big fish: hold one and right-click him. The closer to that fish's limit, the better
+big:
+  per-visit: 3               # 每人每趟最多交幾條｜Per player per visit
+  bonus:                     # 稀有度加分｜Added for rarity
+    uncommon: 0.03
+    rare: 0.08
+    legendary: 0.2
+  # from 是大小分數，0.7 是大魚的門檻，1 是極限｜from is the size score: 0.7 is the smallest big fish, 1 the limit
+  prizes:
+    - {from: 0.7, give: ["bait:big 2", "emerald 12-20"]}
+    - {from: 0.8, give: ["caravan:box / caravan:hat", "emerald 20-32"]}
+    - {from: 0.9, give: ["caravan:lucky-bag", "emerald 24-40"]}
+    - {from: 0.97, give: ["caravan:gear epic"]}
+    - {from: 1.1, give: ["caravan:gear legendary", "caravan:charm"]}

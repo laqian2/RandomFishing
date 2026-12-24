@@ -1,0 +1,159 @@
+package me.danny.fishing;
+
+import org.bukkit.Bukkit;
+import org.bukkit.NamespacedKey;
+import org.bukkit.configuration.ConfigurationSection;
+import org.bukkit.inventory.ItemStack;
+import org.bukkit.inventory.meta.ItemMeta;
+import org.bukkit.persistence.PersistentDataType;
+
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Locale;
+import java.util.Random;
+
+/** 所有物品。底子都是原版物品，拔掉插件後照樣能吃、能烤、能用。 */
+final class Items {
+    private final FishingPlugin plugin;
+    private final Random rng;
+    /** 這是什麼：fish:moonfish、bait:big、scale、letter:3。 */
+    final NamespacedKey kind;
+    /** 大魚的長度，公分。 */
+    final NamespacedKey length;
+
+    Items(FishingPlugin plugin, Random rng) {
+        this.plugin = plugin;
+        this.rng = rng;
+        kind = new NamespacedKey(plugin, "kind");
+        length = new NamespacedKey(plugin, "length");
+    }
+
+    String kind(ItemStack i) {
+        if (i == null || !i.hasItemMeta()) return "";
+        String k = i.getItemMeta().getPersistentDataContainer().get(kind, PersistentDataType.STRING);
+        return k == null ? "" : k;
+    }
+
+    /** 大魚的長度；一般大小回傳 0。 */
+    double length(ItemStack i) {
+        if (i == null || !i.hasItemMeta()) return 0;
+        Double d = i.getItemMeta().getPersistentDataContainer().get(length, PersistentDataType.DOUBLE);
+        return d == null ? 0 : d;
+    }
+
+    private ItemStack make(String id, String base, String name, String rarity, List<String> lore, String... more) {
+        StringBuilder s = new StringBuilder(base.contains(":") ? base : "minecraft:" + base).append("[custom_name=").append(Text.component(name, null));
+        if (rarity != null) s.append(",rarity=").append(rarity);
+        List<String> lines = lore.stream().filter(l -> !l.isEmpty()).map(l -> Text.component(l, "gray")).toList();
+        if (!lines.isEmpty()) s.append(",lore=[").append(String.join(",", lines)).append(']');
+        for (String m : more) if (m != null) s.append(',').append(m);
+        ItemStack item = Bukkit.getItemFactory().createItemStack(s.append(']').toString());
+        ItemMeta meta = item.getItemMeta();
+        meta.getPersistentDataContainer().set(kind, PersistentDataType.STRING, id);
+        item.setItemMeta(meta);
+        return item;
+    }
+
+    /** 一般大小的魚都長一樣，才能疊在一起、也才能拿去交易。 */
+    ItemStack fish(Fish f) { return fish(f, 0); }
+
+    ItemStack fish(Fish f, double cm) {
+        boolean big = cm > 0;
+        ItemStack i = make("fish:" + f.id(), f.item(), Text.pick(f.name()), f.rarity().vanilla, big ? List.of(Text.pick(f.lore()), Text.say("length", cm)) : List.of(Text.pick(f.lore())),
+                f.model() == null ? null : "item_model=\"minecraft:" + f.model() + "\"", big || f.glint() ? "enchantment_glint_override=true" : null, big ? "max_stack_size=1" : null);
+        if (!big) return i;
+        ItemMeta meta = i.getItemMeta();
+        meta.getPersistentDataContainer().set(length, PersistentDataType.DOUBLE, cm);
+        i.setItemMeta(meta);
+        return i;
+    }
+
+    ItemStack bait(String id) {
+        ConfigurationSection s = plugin.settings().getConfigurationSection("baits." + id);
+        if (s == null) throw new IllegalArgumentException("沒有這種魚餌｜no such bait: " + id);
+        return make("bait:" + id, s.getString("item", "slime_ball"), Text.pick(s.getString("name", id)), null, List.of(Text.pick(s.getString("lore", "")), Text.say("bait-use")));
+    }
+
+    ItemStack scale() {
+        ConfigurationSection s = plugin.settings().getConfigurationSection("scale");
+        return make("scale", s.getString("item", "prismarine_shard"), Text.pick(s.getString("name")), "uncommon", List.of(Text.pick(s.getString("lore", ""))));
+    }
+
+    ItemStack letter(int id, String world, int x, int z) {
+        List<String> notes = plugin.settings().getStringList("letter.notes");
+        return make("letter:" + id, "paper", Text.say("letter"), null, List.of(notes.isEmpty() ? "" : Text.pick(notes.get(rng.nextInt(notes.size()))), Text.say("letter-at", x, z), Text.say("letter-how")), "max_stack_size=1");
+    }
+
+    // ==================== 設定檔裡的寫法 ====================
+
+    /**
+     * 「東西 數量 機率」：nautilus_shell 1-3 50%。數量和機率可以省略，用 / 隔開代表隨機挑一樣。
+     * 東西可以是原版物品（可帶組件）、fish:代號、fish:稀有度、bait:代號、scale、chest:寶箱表、caravan:商團商品。
+     * 沒中或做不出來就回傳空的。
+     */
+    List<ItemStack> roll(String line) { return roll(line, null); }
+
+    List<ItemStack> roll(String line, Fish.Spot at) {
+        String[] any = line.split(" / ");
+        String s = any[rng.nextInt(any.length)].trim();
+        double chance = 100;
+        int low = 1, high = 1;
+        for (int i; (i = s.lastIndexOf(' ')) > 0; s = s.substring(0, i).trim()) {
+            String last = s.substring(i + 1);
+            if (last.matches("[0-9.]+%")) chance = Double.parseDouble(last.substring(0, last.length() - 1));
+            else if (last.matches("\\d+(-\\d+)?")) {
+                String[] n = last.split("-");
+                low = Integer.parseInt(n[0]);
+                high = Integer.parseInt(n[n.length - 1]);
+            } else break;
+        }
+        if (rng.nextDouble() * 100 >= chance) return List.of();
+        int left = low + rng.nextInt(Math.max(1, high - low + 1));
+        List<ItemStack> out = new ArrayList<>();
+        while (left > 0) {
+            ItemStack one = one(s, at);
+            if (one == null) break;
+            // 一次一份的東西（盲盒、大魚）逐個重抽，其他的直接疊起來
+            int n = s.startsWith("caravan:") || s.matches("fish:(any|common|uncommon|rare|legendary)") ? 1 : Math.min(left, one.getMaxStackSize());
+            if (n > 1) one.setAmount(n);
+            left -= Math.max(1, one.getAmount());
+            out.add(one);
+        }
+        return out;
+    }
+
+    private ItemStack one(String s, Fish.Spot at) {
+        if (s.equals("scale")) return scale();
+        int i = s.indexOf(':');
+        String type = i < 0 || s.indexOf('[') >= 0 && s.indexOf('[') < i ? "" : s.substring(0, i), rest = s.substring(i + 1);
+        switch (type) {
+            case "bait":
+                return bait(rest);
+            case "fish": {
+                Fish f = plugin.fish.get(rest);
+                if (f == null) f = plugin.randomFish(at, rest.equals("any") ? null : Fish.Rarity.valueOf(rest.toUpperCase(Locale.ROOT)), 1);
+                return f == null ? null : fish(f);
+            }
+            case "chest":
+                return Bukkit.getItemFactory().createItemStack("minecraft:chest[custom_name=" + Text.component(Text.say("sealed-chest"), null) + ",container_loot={loot_table:\"minecraft:chests/" + rest + "\"}]");
+            case "caravan":
+                return plugin.stall == null ? null : plugin.stall.goods(rest);
+            default:
+                // 物品名稱也可以寫「中文 | English」
+                s = java.util.regex.Pattern.compile("\"([^\"]*\\|[^\"]*)\"").matcher(s).replaceAll(m -> java.util.regex.Matcher.quoteReplacement("\"" + Text.pick(m.group(1)) + "\""));
+                return Bukkit.getItemFactory().createItemStack(s.contains(":") && type.length() > 0 ? s : "minecraft:" + s);
+        }
+    }
+
+    List<ItemStack> rollAll(List<String> lines, Fish.Spot at) {
+        List<ItemStack> out = new ArrayList<>();
+        for (String l : lines) {
+            try {
+                out.addAll(roll(l, at));
+            } catch (RuntimeException e) {
+                plugin.getLogger().warning("做不出這樣東西｜Could not make: " + l + " (" + e.getMessage() + ")");
+            }
+        }
+        return out;
+    }
+}

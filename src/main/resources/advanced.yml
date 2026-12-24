@@ -1,0 +1,159 @@
+# 進階設定。文字都寫成「中文 | English」，照 config.yml 的 language 顯示其中一邊
+# Advanced settings. Texts are written "Chinese | English" and the language in config.yml picks one side
+
+
+# 特殊魚各稀有度的權重。先抽稀有度，再抽這裡釣得到的魚
+# Rarity weights for special fish. Rarity is rolled first, then a fish that lives here
+rarity:
+  common: 70
+  uncommon: 22
+  rare: 7
+  legendary: 1.2
+
+# 體長超過這個比例算「大魚」：會寫上長度，可以直接拿給魚販。0.7 大約每 7 條有 1 條
+# Above this share of its size range a fish counts as big: it shows its length and can be handed to the fishmonger. 0.7 is about 1 in 7
+big-from: 0.7
+
+
+# 魚餌：拿在副手釣魚，有釣到額外的東西才會用掉一個
+# 數字是倍數：fish 特殊魚、rare 少見以上、size 體型、threat 威脅、surprise 驚喜、absurd 離譜。沒寫就是 1
+# Bait: hold in the off hand. One is used only when something extra is caught
+# Numbers multiply: fish, rare (uncommon and up), size, threat, surprise, absurd. Missing means 1
+baits:
+  big:
+    item: slime_ball
+    name: "大魚餌 | Big-Fish Bait"
+    lore: "小魚一口吞不下 | Too big for small mouths"
+    size: 2.2
+  rare:
+    item: glow_ink_sac
+    name: "發光餌 | Glowing Bait"
+    lore: "少見的魚特別喜歡 | Uncommon fish love it"
+    rare: 2.5
+    fish: 1.3
+  blood:
+    item: nether_wart
+    name: "血腥餌 | Blood Bait"
+    lore: "會引來不好的東西 | Attracts the wrong crowd"
+    threat: 5
+  lucky:
+    item: glow_berries
+    name: "幸運餌 | Lucky Bait"
+    lore: "聞起來像好事 | Smells like good news"
+    surprise: 3
+    threat: 0.5
+  odd:
+    item: rotten_flesh
+    name: "不明餌 | Questionable Bait"
+    lore: "做的人不肯說裡面有什麼 | The maker will not say what is inside"
+    absurd: 12
+
+# 打贏或撐過威脅會拿到，只有魚販收
+# Earned by beating or surviving threats. Only the fishmonger wants it
+scale:
+  item: prismarine_shard
+  name: "深海鱗片 | Deep-Sea Scale"
+  lore: "魚販願意高價收 | The fishmonger pays well for these"
+
+
+# 圖鑑收集獎勵，每人各拿一次。at 是收集幾種魚，all 是全部
+# Book rewards, once per player. at is how many kinds of fish, all means every one
+book-prizes:
+  - {at: 5, give: ["bait:big 4", "bait:rare 4"]}
+  - {at: 10, give: ["caravan:box", "bait:lucky 6", "experience_bottle 16"]}
+  - {at: 20, give: ["caravan:lucky-bag", "heart_of_the_sea", "sponge 4"]}
+  - {at: all, give: ["caravan:gear legendary", "fishing_rod[custom_name={text:\"圖鑑釣竿 | The Completionist\",italic:false},enchantments={lure:3,luck_of_the_sea:3,unbreaking:3,mending:1},enchantment_glint_override=true,rarity=epic]"]}
+
+
+# 瓶中信：信上有座標，帶著信走過去，附近的自然地面下會埋好一個箱子
+# A letter in a bottle: it holds coordinates. Carry it there and a chest waits under natural ground
+letter:
+  distance: [100, 400]       # 離釣點幾格｜How far from the fishing spot
+  trap-chance: 12            # 是陷阱的機率 (%)，不想要就填 0｜Chance of a trap (%), 0 for none
+  # 「東西 數量 機率」，用 / 隔開代表隨機一樣｜"item count chance", / picks one at random
+  loot:
+    - "bait:big 2-4 / bait:rare 2-4 / bait:lucky 2-4"
+    - "nautilus_shell 1-2"
+    - "emerald 6-16"
+    - "golden_carrot 6-12"
+    - "music_disc_13 / music_disc_cat / music_disc_mall / music_disc_mellohi / music_disc_far / music_disc_strad / music_disc_ward 45%"
+    - "coast_armor_trim_smithing_template / wild_armor_trim_smithing_template / dune_armor_trim_smithing_template / sentry_armor_trim_smithing_template 35%"
+    - "angler_pottery_sherd / shelter_pottery_sherd / snort_pottery_sherd / explorer_pottery_sherd / friend_pottery_sherd 60%"
+    - "experience_bottle 4-10"
+    - "sponge 1-2 30%"
+    - "name_tag 40%"
+    - "heart_of_the_sea 8%"
+  notes:
+    - "如果你撿到這封信，我應該已經上岸了 | If you found this, I probably made it ashore"
+    - "東西埋好了，不要告訴船長 | It is buried. Do not tell the captain"
+    - "我把午餐也放進去了，抱歉 | I put my lunch in there too. Sorry"
+    - "請把這個交給真正需要的人，或是你 | For someone who truly needs it, or you"
+    - "第三次寄這封信了 | Third time sending this"
+    - "箱子有點卡，要用力 | The lid sticks. Pull hard"
+    - "我不記得是不是埋在這裡 | I am not sure it was here"
+    - "看到這行字的人欠我五顆綠寶石 | Whoever reads this owes me five emeralds"
+
+
+limits:
+  mobs: 24                   # 一次最多生幾隻｜Most mobs per event
+  mobs-total: 120            # 全伺服器同時最多幾隻｜Most mobs from fishing on the server at once
+  mob-seconds: 180           # 沒打完幾秒後自己離開｜Seconds until leftovers leave
+  blast: 40                  # 單次爆炸傷害上限，穿裝備前｜Most damage from one blast, before armor
+
+
+# 聊天和物品上的文字。留空就不顯示｜Chat and item texts. Leave empty to hide
+messages:
+  caught: "%s，%.1f 公分 | %s, %.1f cm"
+  caught-big: "好大的%s！%.1f 公分 | A big one! %s, %.1f cm"
+  new-fish: "圖鑑新增：%s | New in your book: %s"
+  record: "%s 釣到 %3$.1f 公分的%2$s，全服最大 | %s caught a %3$.1f cm %2$s, the biggest on the server"
+  announce: "%s 釣到了%s | %s fished up: %s"
+  survived: "撐過了%s | You made it through: %s"
+  length: "長 %.1f 公分 | %.1f cm long"
+  bait-use: "釣魚時拿在副手 | Hold in the off hand while fishing"
+  sealed-chest: "密封的箱子 | Sealed Chest"
+  thief-caught: "牠把魚吐出來了，還多吐了一點 | It gives the fish back, and a little extra"
+  letter: "瓶中信 | Letter in a Bottle"
+  letter-at: "X %d　Z %d | X %d  Z %d"
+  letter-how: "帶著信走過去 | Carry it there"
+  letter-near: "就在附近，找找看地上的亮光 | It is close. Look for a glimmer on the ground"
+  letter-ashore: "這裡沒有地方埋，東西早就沖上岸了 | Nowhere to bury it here. It had already washed ashore"
+  letter-found: "找到了 | Found it"
+  letter-trap: "箱子是空的，但是旁邊有人 | The chest is empty, but you are not alone"
+  not-a-cod: "這條魚很特別，別當成普通的賣掉，留給魚販 | This fish is special. Keep it for the fishmonger"
+  wants: "魚販這趟特別想收%s，只要一半的量。大魚直接拿著對他按右鍵 | The fishmonger really wants %s this visit, at half the amount. Hold a big fish and right-click to hand it over"
+  big-sold: "魚販收下了 %2$.1f 公分的%1$s | The fishmonger takes the %2$.1f cm %1$s"
+  big-enough: "魚販這趟收了你 %d 條大魚，下次再來 | The fishmonger has taken %d big fish from you this visit. Come back next time"
+  big-no: "魚販現在拿不出東西跟你換 | The fishmonger has nothing to trade for it right now"
+  book-title: "釣魚圖鑑 | Fishing Book"
+  book-fish: "特殊魚 %d/%d | Special fish %d/%d"
+  book-events: "奇遇 %d/%d | Encounters %d/%d"
+  book-back: "← 回封面 | ← Cover"
+  book-mine: "你釣過最大 %.1f 公分 | Your biggest: %.1f cm"
+  book-best: "全服最大 %.1f 公分，%s | Server best: %.1f cm by %s"
+  book-comma: "，|, "
+  book-some: "圖鑑收集了 %d 種，這是給你的 | %d kinds in your book. This is for you"
+  book-all: "圖鑑全部收齊了，總共 %d 種 | Your book is complete, all %d kinds"
+  where-any: "到處都有 | Almost anywhere"
+  where-end: "終界，要自己帶水 | The End, bring your own water"
+  where-nether: "地獄 | The Nether"
+  when-day: "白天 | by day"
+  when-night: "晚上 | at night"
+  when-clear: "晴天 | clear weather"
+  when-rain: "下雨 | in the rain"
+  when-thunder: "雷雨 | in a thunderstorm"
+  kind-threat: "威脅 | Threats"
+  kind-surprise: "驚喜 | Surprises"
+  kind-absurd: "離譜 | Absurd"
+  rarity-common: "普通 | Common"
+  rarity-uncommon: "少見 | Uncommon"
+  rarity-rare: "稀有 | Rare"
+  rarity-legendary: "傳說 | Legendary"
+  top: "全服最大紀錄 | Server records"
+  top-empty: "還沒有人釣到特殊魚 | Nobody has caught a special fish yet"
+  help: "/fishing 圖鑑　/fishing top 全服紀錄 | /fishing your book, /fishing top server records"
+  help-admin: "/fishing 圖鑑　top 紀錄　test <事件> 立刻發生　give <東西> 拿物品　reload 重新載入 | /fishing book, top records, test <event>, give <item>, reload"
+  help-test: "/fishing test <事件>，按 Tab 可以選 | /fishing test <event>, press Tab to choose"
+  help-give: "/fishing give <魚、魚餌或物品> [數量]，按 Tab 可以選。後面加 big 拿大魚 | /fishing give <fish, bait or item> [count], press Tab to choose. Add big for a big fish"
+  reloaded: "重新載入好了：%d 種魚、%d 種事件 | Reloaded: %d fish, %d events"
+  no-permission: "只有管理員能用 | Admins only"

@@ -1,0 +1,477 @@
+# ==========================================
+#   威脅、驚喜、離譜  Threats, surprises, absurdities
+# ==========================================
+# 在遊戲裡打 /fishing test 代號 可以馬上試
+# Type /fishing test <id> in game to try one right away
+#
+# weight    越大越常出現（預設 10）  Higher comes up more often (default 10)
+# sign      咬鉤前的徵兆：smoke 冒煙  dark 水色變暗  sparkle 發亮  strange 怪怪的  bubbles 泡泡  none 沒有
+# say       只有自己看到的一句話，%player% 是名字  A line only the angler sees
+# announce  通知全服（離譜預設會）  Tell the server (absurd ones do by default)
+# prize     打贏或撐過後拿到的東西  Given for winning or surviving
+# do        發生什麼事，從上到下做  What happens, top to bottom
+# enabled   false 就不會出現  false turns it off
+#
+# do 能寫的動作和參數都在 docs/CUSTOMIZE.md
+# Every action and option is listed in docs/CUSTOMIZE.md
+#
+# 不管怎麼寫，都不會破壞方塊，也不會傷到動物、村民和擺設
+# Whatever you write, blocks, animals, villagers and decorations stay safe
+
+
+threat:
+
+  tnt:
+    name: "點燃的 TNT | Lit TNT"
+    say: "這條魚怎麼在冒煙 | Why is this fish smoking"
+    sign: smoke
+    weight: 14
+    do:
+      - {tnt: 1, fuse: 45, power: 3}
+    prize: ["scale"]
+
+  tnt_bundle:
+    name: "一整串 TNT | A String of TNT"
+    say: "後面還有 | There is more behind it"
+    sign: smoke
+    weight: 5
+    do:
+      - {tnt: 4, fuse: 40, power: 3}
+    prize: ["scale 2"]
+
+  drowned_angler:
+    name: "溺屍釣客 | Drowned Angler"
+    say: "你們釣到了彼此 | You caught each other"
+    weight: 12
+    do:
+      - {mob: drowned, name: "溺屍釣客 | Drowned Angler", health: 60, damage: 12, ranged: 14, hand: "trident", head: "leather_helmet", drops: ["fish:any 1-2", "trident 8%"]}
+    prize: ["scale"]
+
+  puffer_rain:
+    name: "河豚雨 | Pufferfish Rain"
+    say: "抬頭 | Look up"
+    weight: 9
+    do:
+      - {mob: pufferfish, count: [10, 14], from: sky, chase: 3, seconds: 25}
+      - {sound: entity.puffer_fish.blow_up, far: true}
+    prize: ["scale"]
+
+  guardian_curse:
+    name: "遠古守衛者的怨念 | Elder Guardian's Grudge"
+    say: "水底有東西看了你一眼 | Something below just looked at you"
+    weight: 8
+    do:
+      - {particle: elder_guardian, player: true, count: 1, spread: 0}
+      - {sound: entity.elder_guardian.curse, far: true}
+      - {effect: mining_fatigue, seconds: 60, level: 3}
+      - {mob: guardian, count: [2, 3], health: 40, stay: true}
+    prize: ["scale 2"]
+
+  pulled_in:
+    name: "反被釣 | Caught by the Fish"
+    say: "現在是牠在釣你 | It is fishing you now"
+    weight: 10
+    do:
+      - {pull: 1}
+      - {effect: slowness, seconds: 6, level: 2}
+      - {wait: 15}
+      - {mob: drowned, count: 2, damage: 9, stay: true}
+    prize: ["scale"]
+
+  deep_giant:
+    name: "深海巨物 | Giant of the Deep"
+    say: "水面整個隆起來了 | The whole surface is rising"
+    announce: true
+    weight: 2
+    do:
+      - {sound: entity.warden.emerge, far: true, volume: 2, pitch: 0.6}
+      - {particle: splash, count: 200, spread: 2}
+      - {wait: 30}
+      - mob: drowned
+        name: "老船長 | The Old Captain"
+        bar: "老船長 | The Old Captain"
+        scale: 3
+        health: 420
+        damage: 24
+        ranged: 16
+        speed: 0.27
+        sturdy: 0.9
+        hand: trident
+        head: "golden_helmet"
+        seconds: 420
+        drops: ["scale 4-6", "chest:shipwreck_treasure 2", "chest:buried_treasure", "heart_of_the_sea 25%", "netherite_scrap 1-2", "caravan:gear epic 50%"]
+      - {mob: drowned, count: 4, health: 40, damage: 9}
+
+  haunted_boots:
+    name: "沒有人的靴子 | Empty Boots"
+    say: "釣到一雙靴子，它自己站起來了 | You caught a pair of boots. They stood up"
+    weight: 10
+    do:
+      - {mob: zombie, baby: true, invisible: true, silent: true, health: 30, damage: 10, feet: "leather_boots[dyed_color=7561558]", drops: ["leather_boots[custom_name={text:\"跑過步的靴子 | Well-Run Boots\",italic:false},enchantments={depth_strider:3,feather_falling:4,unbreaking:3}]"]}
+    prize: ["scale"]
+
+  electric_eel:
+    name: "電鰻 | Electric Eel"
+    say: "不要碰 | Do not touch"
+    weight: 10
+    do:
+      - {zap: 3, damage: 12, reach: 6}
+      - {effect: slowness, seconds: 3, level: 4}
+    prize: ["scale", "fish:lantern_eel 50%"]
+
+  siren:
+    name: "海妖的歌 | Siren Song"
+    say: "好好聽，離水遠一點 | How lovely. Get away from the water"
+    weight: 9
+    do:
+      - {sound: entity.allay.ambient_with_item, volume: 2, pitch: 0.5}
+      - {effect: nausea, seconds: 7}
+      - {siren: 7, escape: 14}
+      - {mob: drowned, count: 2, damage: 9, stay: true}
+    prize: ["scale"]
+
+  ink_bomb:
+    name: "墨汁炸彈 | Ink Bomb"
+    say: "噗 | Splat"
+    weight: 9
+    do:
+      - {particle: squid_ink, player: true, count: 80, spread: 1}
+      - {sound: entity.squid.squirt, far: true}
+      - {effect: blindness, seconds: 8, radius: 6}
+      - {mob: squid, count: [4, 6], harmless: true, seconds: 20}
+    prize: ["scale", "ink_sac 4-8"]
+
+  wet_hive:
+    name: "泡水蜂窩 | Soaked Hive"
+    say: "裡面還有住戶 | Still occupied"
+    weight: 8
+    do:
+      - {give: ["bee_nest"]}
+      - {mob: bee, count: [6, 9], health: 16, damage: 6, seconds: 60}
+    prize: ["scale", "honeycomb 3-6"]
+
+  cold_snap:
+    name: "極地寒流 | Cold Snap"
+    say: "線另一頭是冬天 | There is winter on the other end"
+    weight: 8
+    do:
+      - {particle: snowflake, player: true, count: 120, spread: 1.5}
+      - {sound: entity.player.hurt_freeze, far: true}
+      - {freeze: 12}
+      - {effect: slowness, seconds: 12, level: 3}
+      - {mob: stray, count: 2, damage: 7}
+    prize: ["scale", "blue_ice 2-4"]
+
+  chicken_jockey:
+    name: "溺屍騎雞 | Drowned Chicken Jockey"
+    say: "小、快、煩 | Small, fast, annoying"
+    weight: 8
+    do:
+      - {mob: drowned, count: 3, baby: true, rides: chicken, health: 24, damage: 8, speed: 0.34}
+    prize: ["scale"]
+
+  ghost_crew:
+    name: "幽靈船員 | Ghost Crew"
+    say: "他們說你站的是他們的船 | They say you are standing on their ship"
+    weight: 6
+    do:
+      - {sound: event.raid.horn, far: true, volume: 3, pitch: 0.7}
+      - {mob: skeleton, count: 3, name: "船員 | Deckhand", health: 36, damage: 9, hand: "iron_sword", head: "leather_helmet[dyed_color=3949738]"}
+      - {mob: skeleton, count: 2, name: "瞭望手 | Lookout", health: 28, hand: "bow", ranged: 9}
+      - {mob: skeleton, name: "大副 | First Mate", bar: "大副 | First Mate", health: 120, damage: 15, scale: 1.25, sturdy: 0.6, hand: "golden_axe", head: "chainmail_helmet", drops: ["scale", "chest:shipwreck_supply", "spyglass 40%"]}
+    prize: ["scale 2"]
+
+  wisps:
+    name: "海上鬼火 | Sea Wisps"
+    say: "那不是燈塔 | That is not a lighthouse"
+    weight: 6
+    do:
+      - {particle: soul_fire_flame, count: 60, spread: 1}
+      - {mob: vex, count: 3, health: 20, damage: 8, seconds: 60}
+    prize: ["scale 2"]
+
+  phantoms:
+    name: "幻翼群 | Phantom Flock"
+    say: "魚線勾到天上去了 | The line went up instead of down"
+    weight: 6
+    do:
+      - {mob: phantom, count: [3, 4], size: 3, from: sky, height: 14, health: 30, damage: 9}
+    prize: ["scale", "phantom_membrane 2-4"]
+
+  sticky_slime:
+    name: "超黏的史萊姆 | Very Sticky Slime"
+    say: "拉不太動 | It will not come loose"
+    weight: 7
+    do:
+      - {mob: slime, size: 5, health: 60, damage: 8}
+      - {effect: slowness, seconds: 8, level: 2}
+    prize: ["scale", "slime_ball 6-12"]
+
+  drowned_choir:
+    name: "水鬼合唱團 | Drowned Choir"
+    say: "他們練很久了 | They have been practicing"
+    weight: 6
+    do:
+      - {sound: entity.drowned.ambient_water, far: true, volume: 2, pitch: 0.6}
+      - {wait: 10}
+      - {sound: entity.drowned.ambient_water, far: true, volume: 2, pitch: 0.8}
+      - {wait: 10}
+      - {sound: entity.drowned.ambient_water, far: true, volume: 2, pitch: 1.2}
+      - {wait: 10}
+      - {mob: drowned, count: 6, from: around, health: 24, damage: 7}
+    prize: ["scale 2"]
+
+  potion_barrel:
+    name: "壞掉的藥水桶 | Broken Potion Barrel"
+    say: "成分標示已經糊掉了 | The label has washed off"
+    weight: 8
+    sign: strange
+    do:
+      # 「效果 等級 秒數」｜"effect level seconds"
+      - {rain: [poison 2 6, weakness 2 20, slowness 2 12, levitation 2 3, nausea 1 8, hunger 2 20, speed 2 30, regeneration 2 8, jump_boost 3 20, glowing 1 30], count: 5}
+    prize: ["scale", "glass_bottle 3-6"]
+
+
+surprise:
+
+  letter:
+    name: "瓶中信 | Letter in a Bottle"
+    say: "瓶子裡有一張紙 | There is a note inside"
+    weight: 16
+    do:
+      - {letter: true}
+
+  driftwood_crate:
+    name: "沉船木箱 | Shipwreck Crate"
+    say: "蓋子還釘著 | Still nailed shut"
+    weight: 14
+    do:
+      - {give: ["chest:shipwreck_supply / chest:shipwreck_treasure / chest:buried_treasure / chest:underwater_ruin_big"]}
+
+  school:
+    name: "魚群 | Fish School"
+    say: "整片水面都在跳，快拋竿 | The whole surface is jumping. Cast now"
+    weight: 14
+    do:
+      - {sound: entity.dolphin.splash, volume: 2}
+      - {particle: splash, count: 120, spread: 3}
+      - {school: 30, radius: 16}
+
+  fish_thief:
+    name: "偷魚賊 | Fish Thief"
+    say: "你的魚被叼走了，摸到牠就會還你 | It took your fish. Tag it to get it back"
+    weight: 12
+    do:
+      - {thief: fox, speed: 0.36, seconds: 45, drops: ["fish:any 1-2"]}
+      - {sound: entity.fox.sniff, far: true}
+
+  wet_cat:
+    name: "落水的貓 | Soggy Cat"
+    say: "牠看起來不太高興 | It does not look pleased"
+    weight: 7
+    do:
+      - {mob: cat, keep: true}
+      - {give: ["cod 2"]}
+
+  rainbow_sheep:
+    name: "彩虹羊 | Rainbow Sheep"
+    say: "洗過之後顏色跑掉了 | The colors ran in the wash"
+    weight: 5
+    do:
+      - {mob: sheep, keep: true, name: "jeb_"}
+
+  blue_axolotl:
+    name: "藍色美西螈 | Blue Axolotl"
+    say: "很少見的顏色 | A very rare color"
+    weight: 2
+    do:
+      - {mob: axolotl, keep: true, nbt: "Variant:4"}
+
+  lost_allay:
+    name: "落水的悅靈 | Drenched Allay"
+    say: "牠好像在找東西 | It seems to be looking for something"
+    weight: 4
+    do:
+      - {mob: allay, keep: true}
+
+  baby_turtles:
+    name: "小烏龜 | Baby Turtles"
+    say: "一次三隻 | Three at once"
+    weight: 6
+    do:
+      - {mob: turtle, count: 3, baby: true, keep: true}
+
+  dolphin_thanks:
+    name: "海豚的謝禮 | A Dolphin's Thanks"
+    say: "上次的魚，牠還記得 | It remembers the fish"
+    weight: 9
+    do:
+      - {sound: entity.dolphin.play, volume: 2}
+      - {effect: dolphins_grace, seconds: 180, radius: 12}
+      - {effect: luck, seconds: 180, level: 2, radius: 12}
+
+  xp_bubbles:
+    name: "經驗泡泡 | Experience Bubbles"
+    weight: 10
+    do:
+      - {sound: entity.experience_orb.pickup, volume: 1, pitch: 0.7}
+      - {xp: [120, 260]}
+
+  two_for_one:
+    name: "一鉤雙魚 | Two on One Hook"
+    say: "後面那條咬著前面那條 | The second one was biting the first"
+    weight: 12
+    do:
+      - {give: ["fish:any 2"]}
+
+  soggy_cake:
+    name: "泡水的蛋糕 | Soggy Cake"
+    say: "上面寫著生日快樂，名字糊掉了 | It says happy birthday. The name is smudged"
+    weight: 7
+    do:
+      - {give: ["cake", "white_candle 3-6"]}
+      - {fireworks: 3}
+
+  lost_rod:
+    name: "別人掉的釣竿 | Someone's Lost Rod"
+    say: "上面刻著：請歸還 | Engraved: please return"
+    weight: 5
+    do:
+      - {give: ["fishing_rod[custom_name={text:\"請歸還 | Please Return\",italic:false},enchantments={lure:3,luck_of_the_sea:3,unbreaking:3},damage=20] / fishing_rod[custom_name={text:\"請歸還 | Please Return\",italic:false},enchantments={lure:2,luck_of_the_sea:3,mending:1},damage=40]"]}
+
+  sea_rainbow:
+    name: "海上彩虹 | Rainbow at Sea"
+    say: "附近的人都覺得好多了 | Everyone nearby feels better"
+    weight: 7
+    do:
+      - {particle: end_rod, count: 80, spread: 3}
+      - {sound: block.amethyst_block.resonate, volume: 2}
+      - {effect: regeneration, seconds: 15, level: 2, radius: 24}
+      - {effect: absorption, seconds: 120, level: 2, radius: 24}
+
+  drifting_disc:
+    name: "漂流的唱片 | Drifting Disc"
+    say: "還能播 | It still plays"
+    weight: 5
+    do:
+      - {give: ["music_disc_13 / music_disc_cat / music_disc_blocks / music_disc_chirp / music_disc_far / music_disc_mall / music_disc_mellohi / music_disc_stal / music_disc_strad / music_disc_ward / music_disc_11 / music_disc_wait"]}
+
+  lunch_box:
+    name: "漁夫的便當 | A Fisher's Lunch"
+    say: "還是溫的，他應該在附近 | Still warm. He must be close"
+    weight: 9
+    do:
+      - {give: ["golden_carrot 6-10", "cooked_salmon 4-8", "pumpkin_pie 2-4", "bait:lucky 2 60%"]}
+
+
+absurd:
+
+  creeper_party:
+    name: "苦力怕團體票 | a Creeper Group Ticket"
+    say: "他們是一起來的 | They came together"
+    sign: smoke
+    weight: 10
+    do:
+      - {sound: entity.creeper.primed, far: true, volume: 2, pitch: 0.6}
+      - {wait: 12}
+      - {mob: creeper, count: [12, 16], from: water}
+    prize: ["scale 4", "gunpowder 16-32", "caravan:box 50%"]
+
+  giant_puffer:
+    name: "超巨大河豚 | a Gigantic Pufferfish"
+    say: "魚線沒有斷，是你的運氣斷了 | The line held. Your luck did not"
+    weight: 9
+    do:
+      - {sound: entity.puffer_fish.blow_up, far: true, volume: 3, pitch: 0.4}
+      - {mob: pufferfish, name: "河豚 | Pufferfish", bar: "只是一隻河豚 | Just a Pufferfish", scale: 9, health: 260, chase: 16, sturdy: 0.9, seconds: 300, nbt: "PuffState:2", drops: ["pufferfish 24-48", "scale 4", "bait:odd 2-4"]}
+
+  giant_chicken:
+    name: "超巨大雞 | a Gigantic Chicken"
+    say: "牠不記得為什麼會在水裡 | It does not remember why it was underwater"
+    weight: 9
+    do:
+      - {sound: entity.chicken.ambient, far: true, volume: 3, pitch: 0.4}
+      - {mob: chicken, name: "雞 | Chicken", bar: "雞 | Chicken", scale: 8, health: 240, chase: 14, sturdy: 0.8, seconds: 300, drops: ["feather 32-64", "cooked_chicken 16-32", "egg 8-16", "scale 4"]}
+
+  mob_tower:
+    name: "怪物疊疊樂 | a Tower of Monsters"
+    say: "最下面那隻看起來很累 | The one at the bottom looks tired"
+    weight: 9
+    do:
+      - {tower: [spider, zombie, skeleton, slime, creeper, chicken], seconds: 240, stay: true}
+    prize: ["scale 4", "caravan:box 50%"]
+
+  anvil_rain:
+    name: "鐵砧雨 | a Rain of Anvils"
+    say: "先別抬頭 | Do not look up"
+    weight: 8
+    do:
+      - {sound: block.anvil.place, far: true, volume: 2, pitch: 0.5}
+      - {wait: 20}
+      - {anvils: 22, damage: 18}
+      - {wait: 120}
+    prize: ["scale 3", "anvil"]
+
+  bat_bombers:
+    name: "閃電苦力怕空軍 | the Charged Creeper Air Force"
+    say: "飛上去的比掉下來的可怕 | Worse going up than coming down"
+    sign: smoke
+    weight: 6
+    do:
+      - {mob: creeper, count: 3, rides: bat, powered: true, from: sky, height: 5}
+    prize: ["scale 4", "creeper_head 30%"]
+
+  mini_wardens:
+    name: "迷你監守者 | Tiny Wardens"
+    say: "聲音很大，個子很小 | Big voice, small body"
+    weight: 6
+    do:
+      - {sound: entity.warden.roar, far: true, volume: 2, pitch: 1.8}
+      - {mob: warden, count: 5, scale: 0.35, health: 50, damage: 8, ranged: 4, seconds: 90}
+    prize: ["scale 5", "sculk_catalyst", "echo_shard 1-3"]
+
+  big_cow:
+    name: "一頭牛 | a Cow"
+    say: "就只是一頭牛，但是牠很大 | It is just a cow. A large one"
+    weight: 9
+    do:
+      - {mob: cow, keep: true, scale: 4, health: 60}
+
+  another_you:
+    name: "另一個%player% | another %player%"
+    say: "牠說牠才是本人 | It says it is the real one"
+    weight: 9
+    do:
+      - {mob: zombie, name: "%player%", bar: "%player%？ | %player%?", health: 160, damage: 16, speed: 0.33, head: player, chest: "leather_chestplate", legs: "leather_leggings", feet: "leather_boots", hand: "fishing_rod", sturdy: 0.4, drops: ["fishing_rod[custom_name={text:\"另一支釣竿 | The Other Rod\",italic:false},enchantments={lure:3,luck_of_the_sea:3,unbreaking:3,mending:1}]", "scale 3"]}
+
+  false_alarm:
+    name: "凋零怪 | the Wither"
+    say: "快跑 | Run"
+    weight: 8
+    do:
+      - {sound: entity.wither.spawn, far: true, volume: 3}
+      - {effect: darkness, seconds: 5, radius: 24}
+      - {wait: 60}
+      - {mob: chicken, baby: true, name: "凋零怪 | Wither", bar: "凋零怪 | Wither", harmless: true, seconds: 120, drops: ["wither_rose", "wither_skeleton_skull 30%"]}
+
+  upside_down_flock:
+    name: "倒立羊群 | an Upside-Down Flock"
+    say: "牠們覺得是你站反了 | They think you are the one upside down"
+    weight: 7
+    do:
+      - {mob: sheep, count: 6, keep: true, name: "Dinnerbone"}
+
+  sky_pig:
+    name: "騎著幻翼的豬 | a Pig Riding a Phantom"
+    say: "豬真的飛了 | Pigs do fly"
+    weight: 7
+    do:
+      - {mob: pig, rides: phantom, from: sky, height: 6, harmless: true, name: "機長 | Captain", seconds: 120, drops: ["saddle", "cooked_porkchop 8-16", "elytra 3%"]}
+    prize: ["scale 2"]
+
+  ravager:
+    name: "剛睡醒的劫毀獸 | a Freshly Woken Ravager"
+    say: "你打擾到牠泡澡了 | You interrupted its bath"
+    weight: 6
+    do:
+      - {mob: ravager, bar: "還沒睡飽的劫毀獸 | Grumpy Ravager", name: "還沒睡飽的劫毀獸 | Grumpy Ravager", scale: 1.6, health: 260, damage: 20, sturdy: 1, seconds: 300, drops: ["scale 5", "saddle", "caravan:gear rare 60%", "caravan:charm 40%"]}

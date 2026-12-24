@@ -1,0 +1,69 @@
+# ==========================================
+#   釣魚設定  Fishing settings
+# ==========================================
+# 改完存檔，在遊戲裡打 /fishing reload 就好
+# Save the file, then type /fishing reload in game
+#
+# 改壞了？刪掉這個檔案再 reload，就會變回預設
+# Broke something? Delete this file and reload
+#
+# 原版釣得到的東西完全不受影響，下面全部是「額外」多出來的
+# Vanilla catches are never touched. Everything below comes on top of them
+
+
+# 語言  Language
+# zh_tw 中文   en_us English
+language: zh_tw
+
+# 每次釣到東西時，額外多出這些的機率（%）
+# Chance (%) of something extra each time you catch something
+chance:
+  # 特殊魚  Special fish
+  fish: 20
+  # 威脅：怪物、TNT……  Threats: monsters, TNT...
+  threat: 5
+  # 驚喜：瓶中信、魚群……  Surprises: letters, fish schools...
+  surprise: 5
+  # 離譜：一群苦力怕、超大河豚……  Absurd: a crowd of creepers, a giant pufferfish...
+  absurd: 0.6
+
+# 威脅多痛  How much threats hurt
+# 0 不會受傷   1 普通，全套頂裝大多活得下來   2 兩倍痛
+# 0 harmless   1 normal, usually survivable in top gear   2 twice as much
+danger: 1
+
+
+# ------------------------------------------
+#   開關  Switches
+#   true 開  on      false 關  off
+# ------------------------------------------
+
+# 只有開放水域才有額外的東西（和原版釣寶藏的條件一樣），自動釣魚機就只有原版漁獲
+# Extras only in open water, the same rule as vanilla treasure, so fish farms keep vanilla loot only
+open-water-only: true
+
+# 咬鉤前浮標旁邊會有徵兆，覺得不對勁可以不要拉
+# Signs around the bobber before the bite, so you can choose not to reel in
+signs: true
+
+# 破大魚紀錄、釣到離譜的東西時通知大家
+# Tell everyone about record fish and absurd catches
+announce: true
+
+# 旅行商團多一位魚販（要裝 RandomCaravan 2.18.0 以上）
+# Adds a fishmonger to the caravan (needs RandomCaravan 2.18.0 or newer)
+fishmonger: true
+
+# 只在這些世界有效，留空就是全部  Only in these worlds, empty for all
+worlds: []
+
+# 瓶中信的箱子不能埋在這些地方：「世界 x1 z1 x2 z2」，圍住你的建築就好
+# Letter chests are never buried here: "world x1 z1 x2 z2". Box in your builds
+# 例 Example:  - "world -200 -200 300 150"
+keep-out: []
+
+
+# 想加自己的魚？看 fish.yml       Your own fish? See fish.yml
+# 想加自己的威脅或驚喜？看 events.yml   Your own threats or surprises? See events.yml
+# 想改魚販換什麼？看 trades.yml     What the fishmonger trades? See trades.yml
+# 想調更細？看 advanced.yml（不看也沒關係）  Finer control? See advanced.yml (optional)
