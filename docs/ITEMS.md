@@ -1,9 +1,9 @@
 # 魚、奇遇和兌換 Fish, encounters and trades
 
-特殊魚 153 種，奇遇 50 種。全部都能在設定檔改。
-153 special fish and 50 encounters. Everything can be changed in the settings files.
+特殊魚 159 種，奇遇 50 種。全部都能在設定檔改。
+159 special fish and 50 encounters. Everything can be changed in the settings files.
 
-## 特殊魚 Special fish（153）
+## 特殊魚 Special fish（159）
 
 照圖鑑的章節分。同一種魚如果住在好幾個地方，只列在第一個。
 Grouped like the chapters in the book. Fish that live in several places are listed once.
@@ -24,7 +24,7 @@ Grouped like the chapters in the book. Fish that live in several places are list
 | 雷雨龍魚 | Storm Dragonfish | 傳說 Legendary | 150–460 | 到處都有，雷雨 | Almost anywhere, thunderstorm | `storm_dragonfish` |
 | 許願金鯉 | Wishing Koi | 傳說 Legendary | 60–160 | 到處都有，白天 | Almost anywhere, by day | `gold_koi` |
 
-### 海洋 Oceans（10）
+### 海洋 Oceans（11）
 
 | 名稱 | Name | 稀有度 | 公分 cm | 哪裡釣 | Where | 代號 ID |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -38,8 +38,9 @@ Grouped like the chapters in the book. Fish that live in several places are list
 | 吞了時鐘的石斑 | Clock-Eating Grouper | 稀有 Rare | 55–190 | 海洋 | Oceans | `sunken_clock` |
 | 船長的旗魚 | Captain's Marlin | 稀有 Rare | 140–430 | 海洋 | Oceans | `captains_marlin` |
 | 自稱鯨魚的魚 | Fish Who Says It Is a Whale | 傳說 Legendary | 180–700 | 海洋 | Oceans | `whale_fry` |
+| 雷霆古龍 | Elder Thunder Dragon | 神話 Mythic | 600–2100 | 海洋，晚上，雷雨 | Oceans, at night, thunderstorm | `elder_thunder` |
 
-### 深海 Deep oceans（7）
+### 深海 Deep oceans（8）
 
 | 名稱 | Name | 稀有度 | 公分 cm | 哪裡釣 | Where | 代號 ID |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -50,6 +51,7 @@ Grouped like the chapters in the book. Fish that live in several places are list
 | 鮟鱇 | Anglerfish | 稀有 Rare | 30–120 | 深海 | Deep oceans | `anglerfish` |
 | 大王具足蟲 | Giant Isopod | 稀有 Rare | 18–50 | 深海 | Deep oceans | `giant_isopod` |
 | 深淵魚王 | King of the Deep | 傳說 Legendary | 200–620 | 深海 | Deep oceans | `abyss_king` |
+| 滿月之鯤 | Kun of the Full Moon | 神話 Mythic | 900–3200 | 深海，晚上，晴天，滿月 | Deep oceans, at night, clear weather, full moon | `moonlit_kun` |
 
 ### 溫暖的海 Warm seas（9）
 
@@ -141,7 +143,7 @@ Grouped like the chapters in the book. Fish that live in several places are list
 | 鹿角鱘 | Antlered Sturgeon | 稀有 Rare | 80–250 | 森林 | Forests | `antler_sturgeon` |
 | 森之主 | Lord of the Forest | 傳說 Legendary | 30–110 | 森林 | Forests | `forest_spirit` |
 
-### 櫻花林 Cherry groves（6）
+### 櫻花林 Cherry groves（7）
 
 | 名稱 | Name | 稀有度 | 公分 cm | 哪裡釣 | Where | 代號 ID |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -151,6 +153,7 @@ Grouped like the chapters in the book. Fish that live in several places are list
 | 微醺鯉 | Tipsy Carp | 少見 Uncommon | 26–80 | 櫻花林，晚上 | Cherry groves, at night | `sake_carp` |
 | 燈籠錦鯉 | Paper Lantern Koi | 稀有 Rare | 34–96 | 櫻花林，晚上 | Cherry groves, at night | `paper_lantern_koi` |
 | 千年櫻鯛 | Thousand-Year Sakura Bream | 傳說 Legendary | 60–180 | 櫻花林 | Cherry groves | `thousand_year_sakura` |
+| 月下櫻姬 | Moonlit Lady of Blossoms | 神話 Mythic | 80–260 | 櫻花林，晚上，滿月 | Cherry groves, at night, full moon | `sakura_hime` |
 
 ### 叢林 Jungles（8）
 
@@ -165,7 +168,7 @@ Grouped like the chapters in the book. Fish that live in several places are list
 | 神廟供奉的魚 | Temple Idol Fish | 稀有 Rare | 24–76 | 叢林 | Jungles | `temple_idol_fish` |
 | 豹紋王鯰 | Jaguar King Catfish | 傳說 Legendary | 90–280 | 叢林，晚上 | Jungles, at night | `jaguar_catfish` |
 
-### 沙漠、惡地和莽原 Deserts, badlands and savannas（7）
+### 沙漠、惡地和莽原 Deserts, badlands and savannas（8）
 
 | 名稱 | Name | 稀有度 | 公分 cm | 哪裡釣 | Where | 代號 ID |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -176,6 +179,7 @@ Grouped like the chapters in the book. Fish that live in several places are list
 | 海市蜃樓鯉 | Mirage Carp | 稀有 Rare | 30–96 | 沙漠、惡地和莽原，白天，晴天 | Deserts, badlands and savannas, by day, clear weather | `mirage_carp` |
 | 法老鱸 | Pharaoh's Perch | 稀有 Rare | 60–190 | 沙漠、惡地和莽原 | Deserts, badlands and savannas | `pharaoh_perch` |
 | 沉在沙裡的太陽 | The Sun Under the Sand | 傳說 Legendary | 50–170 | 沙漠、惡地和莽原，白天 | Deserts, badlands and savannas, by day | `buried_sun` |
+| 沙海雨神 | Rain God of the Dunes | 神話 Mythic | 400–1500 | 沙漠、惡地和莽原，雷雨 | Deserts, badlands and savannas, thunderstorm | `desert_rain_god` |
 
 ### 雪地 Snowy lands（6）
 
@@ -218,7 +222,7 @@ Grouped like the chapters in the book. Fish that live in several places are list
 | --- | --- | --- | --- | --- | --- | --- |
 | 硫磺鰻 | Sulfur Eel | 少見 Uncommon | 30–100 | 硫磺洞穴 | Sulfur caves | `sulfur_eel` |
 
-### 黑森林和蒼白之園 Dark forests and pale gardens（7）
+### 黑森林和蒼白之園 Dark forests and pale gardens（8）
 
 | 名稱 | Name | 稀有度 | 公分 cm | 哪裡釣 | Where | 代號 ID |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -229,6 +233,7 @@ Grouped like the chapters in the book. Fish that live in several places are list
 | 蒼白盲魚 | Pale Blindfish | 稀有 Rare | 20–70 | 黑森林和蒼白之園、洞穴 | Dark forests and pale gardens, Caves | `pale_blindfish` |
 | 眼眸花錦鯉 | Eyeblossom Koi | 稀有 Rare | 26–82 | 黑森林和蒼白之園，晚上 | Dark forests and pale gardens, at night | `eyeblossom_koi` |
 | 林間府邸的繼承人 | Heir to the Woodland Mansion | 傳說 Legendary | 80–240 | 黑森林和蒼白之園 | Dark forests and pale gardens | `mansion_heir` |
+| 無光者 | The Lightless One | 神話 Mythic | 300–1100 | 黑森林和蒼白之園、洞穴，晚上，新月 | Dark forests and pale gardens, Caves, at night, new moon | `lightless_one` |
 
 ### 蘑菇島 Mushroom fields（4）
 
@@ -253,7 +258,7 @@ Grouped like the chapters in the book. Fish that live in several places are list
 | 戴帽子的魚 | Fish with a Hat | 稀有 Rare | 22–66 | 怪東西 | Oddballs | `fish_with_hat` |
 | 沒做完的魚 | Unfinished Fish | 傳說 Legendary | 40–130 | 怪東西 | Oddballs | `developer_fish` |
 
-### 終界，要自己帶水 The End, bring water（8）
+### 終界，要自己帶水 The End, bring water（9）
 
 | 名稱 | Name | 稀有度 | 公分 cm | 哪裡釣 | Where | 代號 ID |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -265,6 +270,7 @@ Grouped like the chapters in the book. Fish that live in several places are list
 | 終界帶魚 | Ender Oarfish | 稀有 Rare | 150–520 | 終界，要自己帶水 | The End, bring water | `ender_oarfish` |
 | 鞘翅魟 | Elytra Ray | 稀有 Rare | 60–190 | 終界，要自己帶水 | The End, bring water | `elytra_ray` |
 | 龍門前的小魚 | Fry Before the Dragon Gate | 傳說 Legendary | 40–130 | 終界，要自己帶水 | The End, bring water | `dragon_fry` |
+| 世界蛇的幼體 | Hatchling of the World Serpent | 神話 Mythic | 1200–4800 | 終界，要自己帶水 | The End, bring water | `world_serpent` |
 
 ## 威脅 Threats（20）
 
@@ -394,3 +400,4 @@ Hold a big fish and right-click him, up to 3 per visit. The score is where its l
 | 0.9 以上 | caravan:lucky-bag、emerald 24-40 |
 | 0.97 以上 | caravan:gear epic |
 | 1.1 以上 | caravan:gear legendary、caravan:charm |
+| 1.9 以上 | caravan:gear mythic、caravan:charm、caravan:lucky-bag 2 |

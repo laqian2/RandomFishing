@@ -15,7 +15,7 @@ final class Book {
     private static final int LINES = 10;
     private static final String INK = "#3B3A36", SOFT = "#7A766B", LINK = "#3F6573", DONE = "#5E7A45";
     private static final String ANYWHERE = "anywhere";
-    private static final Map<Fish.Rarity, String> SHADE = Map.of(Fish.Rarity.COMMON, "#55524A", Fish.Rarity.UNCOMMON, "#8A6F2E", Fish.Rarity.RARE, "#3F6F78", Fish.Rarity.LEGENDARY, "#7A5078");
+    private static final Map<Fish.Rarity, String> SHADE = Map.of(Fish.Rarity.COMMON, "#55524A", Fish.Rarity.UNCOMMON, "#8A6F2E", Fish.Rarity.RARE, "#3F6F78", Fish.Rarity.LEGENDARY, "#7A5078", Fish.Rarity.MYTHIC, "#93504F");
 
     private final FishingPlugin plugin;
 
@@ -78,6 +78,7 @@ final class Book {
         l.add(open("→ " + Text.say("book-here") + "\n", LINK, " here"));
         l.add(link("→ " + Text.say("book-places") + "\n", LINK, 2));
         l.add(open("→ " + Text.say("book-met") + "\n", LINK, " book events"));
+        if (plugin.stall != null || plugin.fisherman.open()) l.add(t("\n" + Text.say(plugin.stall != null ? "book-trade-caravan" : "book-trade-villager"), SOFT));
         out.add(page(l));
         List<Map.Entry<String, List<Fish>>> all = new ArrayList<>(chapters().entrySet());
         for (int i = 0; i < all.size(); i += LINES) {
@@ -154,6 +155,7 @@ final class Book {
         l.add(where);
         if (!f.time().equals("any")) l.add(Text.say("when-" + f.time()));
         if (!f.weather().equals("any")) l.add(Text.say("when-" + f.weather()));
+        if (!f.moon().equals("any")) l.add(Text.say("when-" + f.moon()));
         return String.join(Text.say("book-comma"), l);
     }
 }

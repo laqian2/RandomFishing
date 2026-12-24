@@ -1,5 +1,16 @@
 # 更新紀錄 Changelog
 
+## 1.4.0
+- 新稀有度「神話」：6 種，條件很刁，例如滿月晴朗夜晚的深海、雷雨的沙漠。條件都對時大約 1000 竿一條
+- 神話魚靠近時全服都聽得到，浮標周圍會有一圈光
+- 神話魚不管大小都能拿給魚販，換商團的神話裝備
+- 圖鑑全收集不用包含神話魚
+- 魚可以設定月相：`moon: full` 滿月、`moon: new` 新月
+- 沒裝旅行商團也能完整玩：漁夫村民就是魚販，蹲下右鍵或拿著特殊魚右鍵；獎品裡的商團商品換成原版的東西
+- 管理員指令 `/fishing next <魚或事件>`：指定下一竿釣到什麼
+
+Works fully without the caravan: fisherman villagers trade special fish, and caravan goods become vanilla items. Six mythic fish with demanding conditions. The whole server hears them approach. New `moon` setting for fish, and `/fishing next` for admins to pick their next catch.
+
 ## 1.3.2
 - 釣到傳說魚都會全服公告
 

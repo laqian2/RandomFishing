@@ -7,7 +7,7 @@
 # name / lore   名字和說明「中文 | English」
 # item          本體，用 cod、salmon 就能烤來吃  The real item. cod and salmon can be cooked
 # model         外觀換成別的物品（可省略）  Look like another item (optional)
-# rarity        common 普通  uncommon 少見  rare 稀有  legendary 傳說
+# rarity        common 普通  uncommon 少見  rare 稀有  legendary 傳說  mythic 神話（太稀有，靠近時全服都聽得到）
 # length        [最小, 最大] 公分  cm
 # place         住在哪裡：ocean、river、swamp……可以寫好幾個，不寫就是到處都有。圖鑑的章節和提示都照這個
 #               地點列在 advanced.yml 的 places，可以自己加
@@ -15,6 +15,7 @@
 #               Places are listed under places in advanced.yml. Add your own there
 # time          day、night、any（預設 default）
 # weather       clear、rain、thunder、any（預設 default）
+# moon          full 滿月、new 新月、any（預設 default）
 # enabled       false 就不會出現  false turns it off
 
 
@@ -1415,5 +1416,74 @@ dragon_fry:
   item: salmon
   rarity: legendary
   length: [40, 130]
+  place: [end]
+  glint: true
+
+
+# ---------- 神話 Mythic ----------
+# 條件都對的時候，大約 1000 竿才有一條。圖鑑全收集不用包含牠們
+# About 1 in 1000 casts, only while every condition holds. Not needed to complete the book
+
+moonlit_kun:
+  name: "滿月之鯤 | Kun of the Full Moon"
+  lore: "牠翻身的時候，海會矮一截 | When it rolls over, the sea drops an inch"
+  item: salmon
+  rarity: mythic
+  length: [900, 3200]
+  place: [deep]
+  time: night
+  weather: clear
+  moon: full
+  glint: true
+
+sakura_hime:
+  name: "月下櫻姬 | Moonlit Lady of Blossoms"
+  lore: "滿月的時候，整片櫻花都往水裡落 | Under a full moon every petal falls toward the water"
+  item: tropical_fish
+  rarity: mythic
+  length: [80, 260]
+  place: [cherry]
+  time: night
+  moon: full
+  glint: true
+
+elder_thunder:
+  name: "雷霆古龍 | Elder Thunder Dragon"
+  lore: "第一道閃電，是牠睜開眼睛 | The first lightning was it opening its eyes"
+  item: cod
+  rarity: mythic
+  length: [600, 2100]
+  place: [ocean]
+  time: night
+  weather: thunder
+  glint: true
+
+lightless_one:
+  name: "無光者 | The Lightless One"
+  lore: "沒有人看清楚過牠，包括你 | No one has ever seen it clearly, you included"
+  item: cod
+  rarity: mythic
+  length: [300, 1100]
+  place: [dark, cave]
+  time: night
+  moon: new
+  glint: true
+
+desert_rain_god:
+  name: "沙海雨神 | Rain God of the Dunes"
+  lore: "沙漠打雷的那天，牠會回來看看 | When thunder reaches the desert, it comes back to look"
+  item: tropical_fish
+  rarity: mythic
+  length: [400, 1500]
+  place: [hot]
+  weather: thunder
+  glint: true
+
+world_serpent:
+  name: "世界蛇的幼體 | Hatchling of the World Serpent"
+  lore: "還小，只繞得了一座島 | Still small. It can only circle one island"
+  item: cod
+  rarity: mythic
+  length: [1200, 4800]
   place: [end]
   glint: true

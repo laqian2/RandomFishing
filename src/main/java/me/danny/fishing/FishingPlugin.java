@@ -52,6 +52,8 @@ public final class FishingPlugin extends JavaPlugin implements Listener {
     Records records;
     /** 沒裝商團就是 null。 */
     Stall stall;
+    Shop shop;
+    Fisherman fisherman;
     /** data.yml 有東西要存。 */
     boolean changed;
     private YamlConfiguration settings;
@@ -72,11 +74,13 @@ public final class FishingPlugin extends JavaPlugin implements Listener {
         anglers = new Anglers(this, rng);
         letters = new Letters(this, rng, data);
         records = new Records(this, data);
+        shop = new Shop(this, rng);
+        fisherman = new Fisherman(this);
         load();
-        for (Listener l : new Listener[]{this, beasts, anglers, letters}) getServer().getPluginManager().registerEvents(l, this);
+        for (Listener l : new Listener[]{this, beasts, anglers, letters, fisherman}) getServer().getPluginManager().registerEvents(l, this);
         if (getServer().getPluginManager().isPluginEnabled("RandomCaravan")) {
             try {
-                stall = Stall.join(this, rng);
+                stall = Stall.join(this);
                 getLogger().info("已接上旅行商團，會多一位魚販｜Linked with RandomCaravan");
             } catch (LinkageError e) {
                 getLogger().warning("旅行商團太舊，要 2.19.0 以上才有魚販｜RandomCaravan 2.19.0 or newer is needed for the fishmonger");
@@ -170,6 +174,7 @@ public final class FishingPlugin extends JavaPlugin implements Listener {
             ConfigurationSection part = events.getConfigurationSection(k.name().toLowerCase(Locale.ROOT));
             if (part != null) each("events.yml", part, (id, s) -> happenings.put(id, Happening.parse(id, k, s)));
         }
+        fisherman.clear();
         updates.report();
     }
 
@@ -201,10 +206,13 @@ public final class FishingPlugin extends JavaPlugin implements Listener {
         return 0;
     }
 
+    /** 跟 fishHere 一樣，但不會抽到神話魚。獎品和偷魚賊用。 */
+    Fish randomFish(Fish.Spot at, Fish.Rarity only, double luck) { return fishHere(at, only, luck, only == Fish.Rarity.MYTHIC); }
+
     /** 這裡釣得到的魚裡抽一條。luck 讓少見以上的更容易出現；at 為 null 代表哪裡的都可以。 */
-    Fish randomFish(Fish.Spot at, Fish.Rarity only, double luck) {
+    Fish fishHere(Fish.Spot at, Fish.Rarity only, double luck, boolean mythic) {
         List<Fish> pool = new ArrayList<>();
-        for (Fish f : fish.values()) if ((at == null || f.lives(at)) && (only == null || f.rarity() == only)) pool.add(f);
+        for (Fish f : fish.values()) if ((at == null || f.lives(at)) && (only == null || f.rarity() == only) && (mythic || f.rarity() != Fish.Rarity.MYTHIC)) pool.add(f);
         if (pool.isEmpty()) return null;
         // 先抽稀有度，再抽魚，這樣某地魚種多寡不會影響稀有度的機率
         double[] w = new double[Fish.Rarity.values().length];
@@ -277,6 +285,13 @@ public final class FishingPlugin extends JavaPlugin implements Listener {
                 if (p == null || h == null) { Text.send(s, "help-test"); return true; }
                 anglers.happen(p, water(p), h);
             }
+            case "next" -> {
+                if (!admin) { Text.send(s, "no-permission"); return true; }
+                String id = args.length > 1 ? args[1].toLowerCase(Locale.ROOT) : "";
+                if (p == null || !fish.containsKey(id) && !happenings.containsKey(id)) { Text.send(s, "help-next"); return true; }
+                anglers.next(p, id);
+                Text.send(p, "next-set", Text.pick(fish.containsKey(id) ? fish.get(id).name() : happenings.get(id).name()).replace("%player%", p.getName()));
+            }
             case "give" -> {
                 if (!admin) { Text.send(s, "no-permission"); return true; }
                 if (p == null || args.length < 2) { Text.send(s, "help-give"); return true; }
@@ -314,9 +329,13 @@ public final class FishingPlugin extends JavaPlugin implements Listener {
         List<String> out = new ArrayList<>();
         if (args.length == 1) {
             out.addAll(List.of("here", "top", "help"));
-            if (admin) out.addAll(List.of("test", "give", "update", "reload"));
+            if (admin) out.addAll(List.of("test", "next", "give", "update", "reload"));
         } else if (args.length == 2 && admin) {
             if (args[0].equalsIgnoreCase("test")) out.addAll(happenings.keySet());
+            if (args[0].equalsIgnoreCase("next")) {
+                out.addAll(fish.keySet());
+                out.addAll(happenings.keySet());
+            }
             if (args[0].equalsIgnoreCase("give")) {
                 out.addAll(fish.keySet());
                 out.add("scale");

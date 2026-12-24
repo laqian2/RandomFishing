@@ -27,13 +27,14 @@
 | 冒煙、嘶嘶聲 | TNT 這類會爆的 |
 | 浮標周圍水色變暗 | 怪物 |
 | 發亮 | 驚喜 |
+| 水面一圈光，全服都聽到聲音 | 別放手 |
 | 音符和紫煙 | 離譜的東西 |
 
 覺得不對勁就不要拉，或切換快捷欄斷線。
 
 **釣得到什麼**
 
-- 153 種特殊魚：每種地形都有自己的魚，也看時間和天氣，每條都有體長
+- 159 種特殊魚：每種地形都有自己的魚，也看時間和天氣，每條都有體長
 - 20 種威脅：TNT、沒有人的靴子、電鰻、海妖的歌、深海巨物……
 - 17 種驚喜：瓶中信、魚群、偷魚賊、漁夫的便當……
 - 13 種離譜的東西：苦力怕團體票、超巨大河豚、另一個你……
@@ -53,11 +54,17 @@
 - 特別的東西只在開放水域出現，自動釣魚機維持原版產出
 - 瓶中信的箱子只埋在自然地面，會避開建築，還能自己畫禁區
 
-**搭配旅行商團**
+**換東西**
+
+- 對漁夫村民蹲下右鍵，或拿著特殊魚右鍵，就能換魚餌、難找的原版物品和裝備
+- 平常的右鍵還是原版交易，村民沒有被改動
+- 大魚拿在手上右鍵直接交，越大換越好
+
+**搭配旅行商團（不裝也可以）**
 
 - 裝了 [RandomCaravan](https://github.com/laqian2/RandomCaravan) 2.19.0 以上，商團會多一位魚販
 - 他不給綠寶石，換的是盲盒、護身符、詞條裝備這些東西
-- 大魚拿在手上對他按右鍵，越大換越好
+- 獎品也會多出商團的商品
 
 ### 安裝
 
@@ -86,6 +93,7 @@
 | 指令 | 用途 |
 | --- | --- |
 | `/fishing test <事件>` | 馬上發生一件事，按 Tab 可以選 |
+| `/fishing next <魚或事件>` | 指定你下一竿釣到什麼 |
 | `/fishing give <東西> [數量]` | 拿魚、魚餌或物品 |
 | `/fishing update` | 檢查並下載新版 |
 | `/fishing reload` | 重新載入設定檔 |
@@ -119,13 +127,14 @@ Each cast brings up one thing, and the bobber tells you what before the bite:
 | Smoke and hissing | TNT or something else explosive |
 | Water darkens around the bobber | Monsters |
 | A glow | A surprise |
+| A ring of light, and a sound the whole server hears | Do not let go |
 | Notes and purple smoke | Something absurd |
 
 Don't like it? Don't reel in, or switch hotbar slots to cut the line.
 
 **What you can catch**
 
-- 153 special fish. Every kind of terrain has its own, some only at certain times or weather, each with its own length
+- 159 special fish. Every kind of terrain has its own, some only at certain times or weather, each with its own length
 - 20 threats: TNT, empty boots, an electric eel, a siren song, a giant of the deep...
 - 17 surprises: a letter in a bottle, a fish school, a fish thief, a fisher's lunch...
 - 13 absurdities: a creeper group ticket, a gigantic pufferfish, another you...
@@ -143,11 +152,17 @@ Don't like it? Don't reel in, or switch hotbar slots to cut the line.
 - Extras appear only in open water, so fish farms keep vanilla loot
 - Letter chests are buried only in natural ground, away from builds, and you can mark areas to keep out of
 
-**With the caravan**
+**Trading**
+
+- Sneak and right-click a fisherman villager, or right-click holding a special fish, to trade for bait, hard-to-find vanilla items and gear
+- A normal right-click still opens vanilla trades. The villager is not changed
+- Hand in big fish by right-clicking with one. Bigger is better
+
+**With the caravan (optional)**
 
 - With [RandomCaravan](https://github.com/laqian2/RandomCaravan) 2.19.0 or newer, a fishmonger travels along
 - He pays in blind boxes, charms and rolled gear instead of emeralds
-- Hold a big fish and right-click him. Bigger is better
+- Prizes include caravan goods too
 
 ### Install
 
@@ -176,6 +191,7 @@ For admins (permission `fishing.admin`, ops by default):
 | Command | What it does |
 | --- | --- |
 | `/fishing test <event>` | Make something happen now. Press Tab to choose |
+| `/fishing next <fish or event>` | Pick what your next cast brings up |
 | `/fishing give <item> [count]` | Get fish, bait or items |
 | `/fishing update` | Check for and download a new version |
 | `/fishing reload` | Reload the settings files |

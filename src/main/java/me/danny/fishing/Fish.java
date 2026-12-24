@@ -13,10 +13,10 @@ import java.util.regex.Pattern;
 
 /** 一種特殊魚，來自 fish.yml。不碰世界，方便獨立測試。places 是住的地方，空的代表到處都有。 */
 record Fish(String id, String name, String lore, String hint, String item, String model, Rarity rarity, double min, double max,
-            List<Place> places, List<Pattern> where, String world, String time, String weather, boolean glint) {
+            List<Place> places, List<Pattern> where, String world, String time, String weather, String moon, boolean glint) {
 
     enum Rarity {
-        COMMON("common"), UNCOMMON("uncommon"), RARE("rare"), LEGENDARY("epic");
+        COMMON("common"), UNCOMMON("uncommon"), RARE("rare"), LEGENDARY("epic"), MYTHIC("epic");
 
         /** 原版的稀有度顏色。 */
         final String vanilla;
@@ -38,13 +38,15 @@ record Fish(String id, String name, String lore, String hint, String item, Strin
     }
 
     /** 某個釣點現在的狀況。 */
-    record Spot(String biome, String world, boolean day, String weather) {
+    record Spot(String biome, String world, boolean day, String weather, int moon) {
+        Spot(String biome, String world, boolean day, String weather) { this(biome, world, day, weather, 2); }
+
         static Spot of(World w, Biome b) {
             return new Spot(b.getKey().getKey(), switch (w.getEnvironment()) {
                 case NETHER -> "nether";
                 case THE_END -> "end";
                 default -> "overworld";
-            }, w.getTime() < 12500 || w.getTime() > 23500, w.isThundering() && w.hasStorm() ? "thunder" : w.hasStorm() ? "rain" : "clear");
+            }, w.getTime() < 12500 || w.getTime() > 23500, w.isThundering() && w.hasStorm() ? "thunder" : w.hasStorm() ? "rain" : "clear", (int) (w.getFullTime() / 24000 % 8));
         }
     }
 
@@ -59,7 +61,7 @@ record Fish(String id, String name, String lore, String hint, String item, Strin
         return new Fish(id, s.getString("name", id), s.getString("lore", ""), s.getString("hint", ""), s.getString("item", "cod"), s.getString("model"),
                 Rarity.valueOf(s.getString("rarity", "common").toUpperCase(Locale.ROOT)), cm.get(0), cm.get(1), List.copyOf(places),
                 s.getStringList("where").stream().map(Pattern::compile).toList(), s.getString("world", places.isEmpty() ? "overworld" : "any"),
-                s.getString("time", "any"), s.getString("weather", "any"), s.getBoolean("glint", false));
+                s.getString("time", "any"), s.getString("weather", "any"), s.getString("moon", "any"), s.getBoolean("glint", false));
     }
 
     boolean lives(Spot at) {
@@ -67,6 +69,8 @@ record Fish(String id, String name, String lore, String hint, String item, Strin
         if (!places.isEmpty() && places.stream().noneMatch(p -> p.has(at))) return false;
         if (!where.isEmpty() && where.stream().noneMatch(p -> p.matcher(at.biome).matches())) return false;
         if (time.equals("day") && !at.day || time.equals("night") && at.day) return false;
+        // 月相：0 是滿月，4 是新月
+        if (moon.equals("full") && at.moon != 0 || moon.equals("new") && at.moon != 4) return false;
         // 雷雨也算下雨
         return switch (weather) {
             case "rain" -> !at.weather.equals("clear");

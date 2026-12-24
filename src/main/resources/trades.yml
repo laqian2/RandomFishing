@@ -1,8 +1,10 @@
 # ==========================================
 #   魚販  The fishmonger
 # ==========================================
-# 要裝 RandomCaravan 2.19.0 以上，他會跟著商團來
-# Needs RandomCaravan 2.19.0 or newer. He travels with the caravan
+# 裝了 RandomCaravan 2.19.0 以上，他會跟著商團來
+# 沒裝的話，漁夫村民就是魚販：蹲下右鍵，或拿著特殊魚右鍵
+# With RandomCaravan 2.19.0 or newer he travels with the caravan
+# Without it, fisherman villagers do his job: sneak and right-click, or right-click holding a special fish
 #
 # 每趟從下面抽幾樣擺出來。每趟還會挑一種特別想收的魚，那一格只要一半數量
 # Each visit draws a few of these. He also picks one fish he really wants, at half the amount
@@ -13,6 +15,7 @@
 # give    換到的東西，用 / 隔開代表隨機一樣  What you get, / picks one at random
 #         caravan:box 是商團的商品：items 資料夾的類別、lucky-bag、gear rare
 #         caravan:box is a caravan item: any category from its items folder, lucky-bag, or gear rare
+#         沒裝商團時換成 advanced.yml 的 without-caravan 寫的東西  Without the caravan, see without-caravan in advanced.yml
 # times   可以換幾次（預設 2）  How many times (default 2)
 # weight  越大越常出現（預設 10）  Higher comes up more often (default 10)
 # sea     true 代表只有海洋、海灘、河流、沼澤主題的那幾趟才有  Only on ocean, beach, river and swamp visits
@@ -76,6 +79,7 @@ big:
     uncommon: 0.03
     rare: 0.08
     legendary: 0.2
+    mythic: 2                # 神話魚不管大小都收｜Mythic fish are welcome at any size
   # from 是大小分數，0.7 是大魚的門檻，1 是極限｜from is the size score: 0.7 is the smallest big fish, 1 the limit
   prizes:
     - {from: 0.7, give: ["bait:big 2", "emerald 12-20"]}
@@ -83,3 +87,5 @@ big:
     - {from: 0.9, give: ["caravan:lucky-bag", "emerald 24-40"]}
     - {from: 0.97, give: ["caravan:gear epic"]}
     - {from: 1.1, give: ["caravan:gear legendary", "caravan:charm"]}
+    # 只有神話魚到得了這裡｜Only mythic fish get this far
+    - {from: 1.9, give: ["caravan:gear mythic", "caravan:charm", "caravan:lucky-bag 2"]}

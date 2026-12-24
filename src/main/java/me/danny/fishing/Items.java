@@ -41,8 +41,10 @@ final class Items {
         return d == null ? 0 : d;
     }
 
-    private ItemStack make(String id, String base, String name, String rarity, List<String> lore, String... more) {
-        StringBuilder s = new StringBuilder(base.contains(":") ? base : "minecraft:" + base).append("[custom_name=").append(Text.component(name, null));
+    private ItemStack make(String id, String base, String name, String rarity, List<String> lore, String... more) { return colored(id, base, name, null, rarity, lore, more); }
+
+    private ItemStack colored(String id, String base, String name, String color, String rarity, List<String> lore, String... more) {
+        StringBuilder s = new StringBuilder(base.contains(":") ? base : "minecraft:" + base).append("[custom_name=").append(Text.component(name, color));
         if (rarity != null) s.append(",rarity=").append(rarity);
         List<String> lines = lore.stream().filter(l -> !l.isEmpty()).map(l -> Text.component(l, "gray")).toList();
         if (!lines.isEmpty()) s.append(",lore=[").append(String.join(",", lines)).append(']');
@@ -59,7 +61,7 @@ final class Items {
 
     ItemStack fish(Fish f, double cm) {
         boolean big = cm > 0;
-        ItemStack i = make("fish:" + f.id(), f.item(), Text.pick(f.name()), f.rarity().vanilla, big ? List.of(Text.pick(f.lore()), Text.say("length", cm)) : List.of(Text.pick(f.lore())),
+        ItemStack i = colored("fish:" + f.id(), f.item(), Text.pick(f.name()), f.rarity() == Fish.Rarity.MYTHIC ? "#CB9494" : null, f.rarity().vanilla, big ? List.of(Text.pick(f.lore()), Text.say("length", cm)) : List.of(Text.pick(f.lore())),
                 f.model() == null ? null : "item_model=\"minecraft:" + f.model() + "\"", big || f.glint() ? "enchantment_glint_override=true" : null, big ? "max_stack_size=1" : null);
         if (!big) return i;
         ItemMeta meta = i.getItemMeta();
@@ -114,7 +116,7 @@ final class Items {
             ItemStack one = one(s, at);
             if (one == null) break;
             // 一次一份的東西（盲盒、大魚）逐個重抽，其他的直接疊起來
-            int n = s.startsWith("caravan:") || s.matches("fish:(any|common|uncommon|rare|legendary)") ? 1 : Math.min(left, one.getMaxStackSize());
+            int n = s.startsWith("caravan:") || s.matches("fish:(any|common|uncommon|rare|legendary|mythic)") ? 1 : Math.min(left, one.getMaxStackSize());
             if (n > 1) one.setAmount(n);
             left -= Math.max(1, one.getAmount());
             out.add(one);
@@ -136,8 +138,14 @@ final class Items {
             }
             case "chest":
                 return Bukkit.getItemFactory().createItemStack("minecraft:chest[custom_name=" + Text.component(Text.say("sealed-chest"), null) + ",container_loot={loot_table:\"minecraft:chests/" + rest + "\"}]");
-            case "caravan":
-                return plugin.stall == null ? null : plugin.stall.goods(rest);
+            case "caravan": {
+                ItemStack goods = plugin.stall == null ? null : plugin.stall.goods(rest);
+                if (goods != null) return goods;
+                // 沒裝商團，或商團關掉了這類商品：換成原版的東西
+                String other = plugin.settings().getString("without-caravan." + rest.replace(' ', '-'));
+                List<ItemStack> got = other == null ? List.of() : roll(other, at);
+                return got.isEmpty() ? null : got.get(0);
+            }
             default:
                 // 物品名稱也可以寫「中文 | English」
                 s = java.util.regex.Pattern.compile("\"([^\"]*\\|[^\"]*)\"").matcher(s).replaceAll(m -> java.util.regex.Matcher.quoteReplacement("\"" + Text.pick(m.group(1)) + "\""));

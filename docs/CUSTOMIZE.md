@@ -133,7 +133,7 @@ Whatever you write, these mobs, TNT and anvils never break blocks or hurt animal
 | `fish:moonfish`、`fish:rare`、`fish:any` | 特殊魚 Special fish |
 | `bait:big`、`scale` | 魚餌、深海鱗片 Bait, deep-sea scale |
 | `chest:shipwreck_treasure` | 沒開過的原版寶箱 Unopened vanilla chest |
-| `caravan:box`、`caravan:lucky-bag`、`caravan:gear rare` | 商團的商品，沒裝商團就略過 Caravan goods, skipped without it |
+| `caravan:box`、`caravan:lucky-bag`、`caravan:gear rare` | 商團的商品，沒裝商團就換成 `without-caravan` 寫的 Caravan goods, or `without-caravan` in its place |
 
 ## 還是寫在程式裡的 Still in code
 

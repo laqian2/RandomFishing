@@ -1,0 +1,79 @@
+package me.danny.fishing;
+
+import org.bukkit.Bukkit;
+import org.bukkit.entity.Player;
+import org.bukkit.entity.Villager;
+import org.bukkit.event.EventHandler;
+import org.bukkit.event.EventPriority;
+import org.bukkit.event.Listener;
+import org.bukkit.event.player.PlayerInteractEntityEvent;
+import org.bukkit.inventory.EquipmentSlot;
+import org.bukkit.inventory.ItemStack;
+import org.bukkit.inventory.Merchant;
+
+import java.util.HashMap;
+import java.util.Map;
+import java.util.UUID;
+
+/**
+ * 沒裝商團時的魚販：原版的漁夫村民。蹲下右鍵，或拿著特殊魚、鱗片右鍵，就開魚販的攤子。
+ * 平常的右鍵還是原版交易，村民本身完全沒被改動。
+ */
+final class Fisherman implements Listener {
+    /** 每個人各有一批貨，過一陣子換新的。 */
+    private record Visit(Merchant shop, Fish wanted, long until) {}
+
+    private final FishingPlugin plugin;
+    private final Map<UUID, Visit> visits = new HashMap<>();
+    private final Map<UUID, Integer> sold = new HashMap<>();
+
+    Fisherman(FishingPlugin plugin) { this.plugin = plugin; }
+
+    /** auto 是沒裝商團才開；on 一直開；off 關掉。YAML 會把 on 和 off 讀成 true 和 false。 */
+    boolean open() {
+        String m = String.valueOf(plugin.settings().get("villager-fishmonger")).toLowerCase(java.util.Locale.ROOT);
+        return m.equals("on") || m.equals("true") || m.equals("auto") && plugin.stall == null;
+    }
+
+    @EventHandler(priority = EventPriority.HIGH, ignoreCancelled = true)
+    public void onClick(PlayerInteractEntityEvent e) {
+        if (!(e.getRightClicked() instanceof Villager v) || v.getProfession() != Villager.Profession.FISHERMAN || !v.isAdult() || !open()) return;
+        Player p = e.getPlayer();
+        ItemStack hand = p.getInventory().getItemInMainHand();
+        String kind = plugin.items.kind(hand);
+        if (!p.isSneaking() && !kind.startsWith("fish:") && !kind.equals("scale")) return;
+        // 兩隻手各觸發一次，都要擋，不然副手那次會打開原版交易
+        e.setCancelled(true);
+        if (e.getHand() != EquipmentSlot.HAND) return;
+        Visit now = visits.get(p.getUniqueId());
+        if (now == null || now.until < System.currentTimeMillis()) {
+            Shop.Shelf s = plugin.shop.stock(true);
+            Merchant m = merchant(Text.pick(plugin.trades.getString("name", "魚販 | Fishmonger")));
+            m.setRecipes(s.trades());
+            now = new Visit(m, s.wanted(), System.currentTimeMillis() + Math.max(1, plugin.settings().getLong("villager-restock-minutes", 60)) * 60000L);
+            visits.put(p.getUniqueId(), now);
+            sold.remove(p.getUniqueId());
+        }
+        if (plugin.shop.big(hand)) {
+            plugin.shop.handIn(p, sold);
+            return;
+        }
+        plugin.shop.refresh(p);
+        if (now.wanted != null) Text.send(p, "wants", Text.pick(now.wanted.name()));
+        p.openMerchant(now.shop, true);
+    }
+
+    /** 帶標題的寫法已經被標記為舊的，哪天拿掉了就用沒有標題的。 */
+    private static Merchant merchant(String title) {
+        try {
+            return Bukkit.createMerchant(title);
+        } catch (NoSuchMethodError e) {
+            return Bukkit.createMerchant();
+        }
+    }
+
+    void clear() {
+        visits.clear();
+        sold.clear();
+    }
+}

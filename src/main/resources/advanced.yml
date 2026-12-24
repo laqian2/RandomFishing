@@ -77,6 +77,7 @@ rarity:
   uncommon: 22
   rare: 7
   legendary: 1.2
+  mythic: 0.5                # 條件都對的時候大約 1000 竿一條｜About 1 in 1000 casts while its conditions hold
 
 # 體長超過這個比例算「大魚」：會寫上長度，可以直接拿給魚販。0.7 大約每 7 條有 1 條
 # Above this share of its size range a fish counts as big: it shows its length and can be handed to the fishmonger. 0.7 is about 1 in 7
@@ -124,8 +125,8 @@ scale:
   lore: "魚販願意高價收 | The fishmonger pays well for these"
 
 
-# 圖鑑收集獎勵，每人各拿一次。at 是收集幾種魚，all 是全部
-# Book rewards, once per player. at is how many kinds of fish, all means every one
+# 圖鑑收集獎勵，每人各拿一次。at 是收集幾種魚，all 是神話以外的全部
+# Book rewards, once per player. at is how many kinds of fish, all means every one except mythic
 book-prizes:
   - {at: 10, give: ["bait:big 4", "bait:rare 4", "caravan:box"]}
   - {at: 25, give: ["caravan:lucky-bag", "bait:lucky 6", "experience_bottle 32"]}
@@ -164,6 +165,32 @@ letter:
     - "看到這行字的人欠我五顆綠寶石 | Whoever reads this owes me five emeralds"
 
 
+# 沒裝旅行商團時，獎品和交易裡的 caravan: 商品換成這些原版的東西。/ 是隨機一樣
+# Without the caravan, its goods in prizes and trades become these vanilla items. / picks one at random
+without-caravan:
+  food: "golden_carrot 16"
+  snack: "honey_bottle 4 / pumpkin_pie 12"
+  toss: "wind_charge 12"
+  hat: "creeper_head / skeleton_skull / zombie_head / piglin_head"
+  fake: "stick[custom_name={text:\"真的只是木棒 | Really Just a Stick\",italic:false}]"
+  sound: "goat_horn / music_disc_13 / music_disc_cat / music_disc_blocks"
+  brew: "experience_bottle 24"
+  box: "chest:simple_dungeon / chest:desert_pyramid / chest:jungle_temple / chest:shipwreck_treasure"
+  charm: "totem_of_undying"
+  horse: "diamond_horse_armor / golden_horse_armor"
+  baby: "axolotl_bucket / tadpole_bucket"
+  sack: "chest:pillager_outpost"
+  challenge: "chest:bastion_other / chest:woodland_mansion"
+  lucky-bag: "chest:ancient_city / chest:end_city_treasure / chest:bastion_treasure"
+  gear-rare: "diamond_pickaxe[enchantments={efficiency:5,fortune:3,unbreaking:3}] / diamond_axe[enchantments={efficiency:5,sharpness:5,unbreaking:3}] / trident[enchantments={loyalty:3,impaling:5,unbreaking:3}]"
+  gear-epic: "netherite_pickaxe[enchantments={efficiency:6,fortune:3,unbreaking:3,mending:1}] / netherite_sword[enchantments={sharpness:6,looting:3,unbreaking:3,mending:1}] / netherite_boots[enchantments={protection:4,feather_falling:5,depth_strider:3,unbreaking:3,mending:1}]"
+  gear-legendary: "netherite_pickaxe[enchantments={efficiency:6,fortune:4,unbreaking:4,mending:1}] / netherite_sword[enchantments={sharpness:6,looting:4,sweeping_edge:4,unbreaking:4,mending:1}] / netherite_chestplate[enchantments={protection:5,unbreaking:4,mending:1}]"
+  gear-mythic: "netherite_pickaxe[enchantments={efficiency:7,fortune:5,unbreaking:5,mending:1}] / netherite_sword[enchantments={sharpness:7,looting:5,sweeping_edge:5,unbreaking:5,mending:1}] / trident[enchantments={loyalty:3,channeling:1,impaling:7,unbreaking:5,mending:1}]"
+
+# 漁夫村民多久換一批貨（分鐘，每人各算）｜Minutes until a fisherman has new offers, counted per player
+villager-restock-minutes: 60
+
+
 limits:
   mobs: 24                   # 一次最多生幾隻｜Most mobs per event
   mobs-total: 120            # 全伺服器同時最多幾隻｜Most mobs from fishing on the server at once
@@ -177,6 +204,9 @@ messages:
   caught-big: "好大的%s！%.1f 公分 | A big one! %s, %.1f cm"
   new-fish: "圖鑑新增：%s | New in your book: %s"
   record: "%s 釣到 %3$.1f 公分的%2$s，全服最大 | %s caught a %3$.1f cm %2$s, the biggest on the server"
+  mythic-near: "水面忽然安靜了，別放手 | The water goes still. Do not let go"
+  mythic-woken: "某個地方，有東西醒了 | Somewhere, something has woken"
+  mythic-caught: "%s 釣到了神話中的%s，%.1f 公分 | %s caught %s, a fish out of myth, %.1f cm"
   legendary: "%s 釣到了傳說魚：%s，%.1f 公分 | %s caught a legendary fish: %s, %.1f cm"
   announce: "%s 釣到了%s | %s fished up: %s"
   survived: "撐過了%s | You made it through: %s"
@@ -199,6 +229,8 @@ messages:
   book-title: "釣魚圖鑑 | Fishing Book"
   book-fish: "特殊魚 %d/%d | Special fish %d/%d"
   book-events: "奇遇 %d/%d | Encounters %d/%d"
+  book-trade-caravan: "魚可以換給商團的魚販 | Trade fish with the caravan's fishmonger"
+  book-trade-villager: "蹲下對漁夫村民右鍵可以換東西 | Sneak and right-click a fisherman villager to trade"
   book-back: "← 回封面 | ← Cover"
   book-list: "← 回清單 | ← List"
   book-here: "這裡現在釣得到 | Biting here right now"
@@ -219,6 +251,8 @@ messages:
   when-clear: "晴天 | clear weather"
   when-rain: "下雨 | in the rain"
   when-thunder: "雷雨 | in a thunderstorm"
+  when-full: "滿月 | full moon"
+  when-new: "新月 | new moon"
   kind-threat: "威脅 | Threats"
   kind-surprise: "驚喜 | Surprises"
   kind-absurd: "離譜 | Absurd"
@@ -226,11 +260,14 @@ messages:
   rarity-uncommon: "少見 | Uncommon"
   rarity-rare: "稀有 | Rare"
   rarity-legendary: "傳說 | Legendary"
+  rarity-mythic: "神話 | Mythic"
   top: "全服最大紀錄 | Server records"
   top-empty: "還沒有人釣到特殊魚 | Nobody has caught a special fish yet"
   help: "/fishing 圖鑑　/fishing here 這裡釣得到什麼　/fishing top 全服紀錄 | /fishing your book, /fishing here what bites here, /fishing top server records"
-  help-admin: "/fishing 圖鑑　here 這裡有什麼　top 紀錄　test <事件> 立刻發生　give <東西> 拿物品　update 更新　reload 重新載入 | /fishing book, here, top records, test <event>, give <item>, update, reload"
+  help-admin: "/fishing 圖鑑　here 這裡有什麼　top 紀錄　test <事件> 立刻發生　next <魚或事件> 指定下一竿　give <東西> 拿物品　update 更新　reload 重新載入 | /fishing book, here, top records, test <event>, next <fish or event>, give <item>, update, reload"
   help-test: "/fishing test <事件>，按 Tab 可以選 | /fishing test <event>, press Tab to choose"
+  help-next: "/fishing next <魚或事件>，指定你下一竿釣到什麼，按 Tab 可以選 | /fishing next <fish or event> sets what your next cast brings up. Press Tab to choose"
+  next-set: "下一竿會是：%s | Your next cast: %s"
   help-give: "/fishing give <魚、魚餌或物品> [數量]，按 Tab 可以選。後面加 big 拿大魚 | /fishing give <fish, bait or item> [count], press Tab to choose. Add big for a big fish"
   reloaded: "重新載入好了：%d 種魚、%d 種事件 | Reloaded: %d fish, %d events"
   update-ready: "新版 %s 已下載，重開伺服器就會換上 | Version %s is downloaded. Restart the server to use it"

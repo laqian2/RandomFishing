@@ -34,13 +34,15 @@ final class Records {
             data.set(best + ".cm", cm);
             data.set(best + ".who", p.getName());
             // 小魚破紀錄不用吵大家
-            if (big && before > 0 && tell) {
+            if (big && before > 0 && tell && f.rarity() != Fish.Rarity.MYTHIC) {
                 told = true;
                 for (Player o : Bukkit.getOnlinePlayers()) Text.send(o, "record", p.getName(), Text.pick(f.name()), cm);
             }
         }
         // 傳說魚每次都公告；已經用破紀錄講過就不重複
-        if (tell && !told && f.rarity() == Fish.Rarity.LEGENDARY) {
+        if (tell && f.rarity() == Fish.Rarity.MYTHIC) {
+            for (Player o : Bukkit.getOnlinePlayers()) Text.send(o, "mythic-caught", p.getName(), Text.pick(f.name()), cm);
+        } else if (tell && !told && f.rarity() == Fish.Rarity.LEGENDARY) {
             for (Player o : Bukkit.getOnlinePlayers()) Text.send(o, "legendary", p.getName(), Text.pick(f.name()), cm);
         }
         plugin.changed = true;
@@ -73,17 +75,19 @@ final class Records {
 
     String holder(Fish f) { return data.getString("best." + f.id() + ".who"); }
 
-    /** 收集獎勵，每人每階段一次。all 代表全部收齊，之後加了新魚也不會再給。 */
+    /** 收集獎勵，每人每階段一次。all 代表神話以外全部收齊，之後加了新魚也不會再給。 */
     private void collect(Player p) {
         int got = kinds(p);
         for (Map<?, ?> m : plugin.settings().getMapList("book-prizes")) {
             boolean all = "all".equals(String.valueOf(m.get("at")));
-            int need = all ? plugin.fish.size() : m.get("at") instanceof Number n ? n.intValue() : Integer.MAX_VALUE;
+            // 神話魚太難遇到，不算在全部裡面
+            int need = all ? (int) plugin.fish.values().stream().filter(f -> f.rarity() != Fish.Rarity.MYTHIC).count() : m.get("at") instanceof Number n ? n.intValue() : Integer.MAX_VALUE;
             String done = "prizes." + p.getUniqueId() + "." + m.get("at");
-            if (got < need || need == 0 || data.getBoolean(done) || !(m.get("give") instanceof List<?> give)) continue;
+            int have = all ? (int) plugin.fish.values().stream().filter(f -> f.rarity() != Fish.Rarity.MYTHIC && best(p, f) > 0).count() : got;
+            if (have < need || need == 0 || data.getBoolean(done) || !(m.get("give") instanceof List<?> give)) continue;
             data.set(done, true);
             for (ItemStack i : plugin.items.rollAll(give.stream().map(String::valueOf).toList(), null)) plugin.hand(p, i);
-            Text.send(p, all ? "book-all" : "book-some", got);
+            Text.send(p, all ? "book-all" : "book-some", have);
             p.playSound(p.getLocation(), "minecraft:ui.toast.challenge_complete", 0.7f, 1f);
         }
     }

@@ -30,7 +30,9 @@ final class Anglers implements Listener {
     record Plan(FishHook hook, Fish fish, double cm, boolean big, Happening event, String bait) {
         boolean nothing() { return fish == null && event == null; }
 
-        String sign() { return nothing() ? "none" : event == null ? "bubbles" : event.sign(); }
+        boolean mythic() { return fish != null && fish.rarity() == Fish.Rarity.MYTHIC; }
+
+        String sign() { return mythic() ? "mythic" : nothing() ? "none" : event == null ? "bubbles" : event.sign(); }
     }
 
     private record School(Location at, double radius, long until) {}
@@ -82,6 +84,10 @@ final class Anglers implements Listener {
         // 沒中也要記下來，不然咬鉤時又會多抽一次
         Plan nothing = new Plan(hook, null, 0, false, null, "");
         if (!allowed(p) || !fits(hook)) return nothing;
+        // 管理員用 /fishing next 指定的，不看機率和條件
+        String id = forced.remove(p.getUniqueId());
+        if (id != null && plugin.fish.containsKey(id)) return bite(p, hook, plugin.fish.get(id), null);
+        if (id != null && plugin.happenings.containsKey(id)) return new Plan(hook, null, 0, false, plugin.happenings.get(id), "");
         ConfigurationSection bait = bait(p);
         Fish.Spot at = Fish.Spot.of(hook.getWorld(), hook.getLocation().getBlock().getBiome());
         double roll = rng.nextDouble() * 100;
@@ -99,10 +105,31 @@ final class Anglers implements Listener {
             roll -= chance;
         }
         if (roll >= plugin.settings().getDouble("chance.fish", 20) * times(bait, "fish")) return nothing;
-        Fish f = plugin.randomFish(at, null, times(bait, "rare"));
-        if (f == null) return nothing;
+        Fish f = plugin.fishHere(at, null, times(bait, "rare"), true);
+        return f == null ? nothing : bite(p, hook, f, bait);
+    }
+
+    private final Map<UUID, String> forced = new HashMap<>();
+
+    void next(Player p, String id) { forced.put(p.getUniqueId(), id); }
+
+    private Plan bite(Player p, FishHook hook, Fish f, ConfigurationSection bait) {
         double cm = f.grow(rng, times(bait, "size"));
-        return new Plan(hook, f, cm, f.grade(cm) >= plugin.settings().getDouble("big-from", 0.7), null, baitKind(p));
+        boolean mythic = f.rarity() == Fish.Rarity.MYTHIC;
+        if (mythic) woken(p, hook);
+        return new Plan(hook, f, cm, mythic || f.grade(cm) >= plugin.settings().getDouble("big-from", 0.7), null, baitKind(p));
+    }
+
+    /** 神話魚靠近：全服都聽得到，釣到之前不說是誰的什麼魚。 */
+    private void woken(Player p, FishHook hook) {
+        Text.send(p, "mythic-near");
+        boolean all = plugin.settings().getBoolean("announce", true);
+        for (Player o : Bukkit.getOnlinePlayers()) {
+            if (!o.equals(p) && !all) continue;
+            if (!o.equals(p)) Text.send(o, "mythic-woken");
+            o.playSound(o.getLocation(), "minecraft:block.conduit.activate", 1f, 0.5f);
+            o.playSound(o.getLocation(), "minecraft:block.bell.resonate", 0.8f, 0.6f);
+        }
     }
 
     private static double times(ConfigurationSection bait, String key) { return bait == null ? 1 : bait.getDouble(key, 1); }
@@ -168,7 +195,12 @@ final class Anglers implements Listener {
 
     private void caught(Player p, Plan plan) {
         Text.send(p, plan.big ? "caught-big" : "caught", Text.pick(plan.fish.name()), plan.cm);
-        if (plan.big) p.playSound(p.getLocation(), "minecraft:entity.player.levelup", 0.5f, 1.6f);
+        if (plan.mythic()) {
+            Location at = p.getLocation();
+            at.getWorld().strikeLightningEffect(plan.hook.getLocation());
+            Actions.particle(at.clone().add(0, 1, 0), "end_rod", 120, 1.2);
+            for (Player o : plugin.settings().getBoolean("announce", true) ? Bukkit.getOnlinePlayers() : List.of(p)) o.playSound(o.getLocation(), "minecraft:ui.toast.challenge_complete", 1f, 0.8f);
+        } else if (plan.big) p.playSound(p.getLocation(), "minecraft:entity.player.levelup", 0.5f, 1.6f);
         plugin.records.caught(p, plan.fish, plan.cm, plan.big);
     }
 
@@ -191,6 +223,7 @@ final class Anglers implements Listener {
 
     /** 徵兆的聲音每秒一次就好，粒子才是一直有。 */
     private boolean ambient;
+    private double turn;
 
     /** strong 是咬鉤的那一下，會有聲音。 */
     private void sign(Plan p, boolean strong) {
@@ -211,6 +244,15 @@ final class Anglers implements Listener {
                 Actions.particle(at, "note", n, 0.4);
                 Actions.particle(at, "witch", 3 * n, 0.3);
                 if (strong) at.getWorld().playSound(at, "minecraft:entity.chicken.egg", 1f, 0.5f);
+            }
+            case "mythic" -> {
+                // 水面安靜下來，一圈光慢慢轉
+                for (int i = 0; i < 10 * (strong ? 3 : 1); i++) {
+                    double a = Math.PI * 2 * i / 10 + turn, r = strong ? 0.6 + i * 0.08 : 1.3;
+                    at.getWorld().spawnParticle(Particle.END_ROD, at.clone().add(Math.cos(a) * r, 0.05, Math.sin(a) * r), 0, 0, strong ? 0.25 : 0.06, 0, 1);
+                }
+                turn += 0.25;
+                if (strong || ambient) at.getWorld().playSound(at, "minecraft:block.conduit.ambient", strong ? 2f : 1f, 0.6f);
             }
             case "bubbles" -> {
                 // 很密的泡泡；大魚更誇張，還會濺水
