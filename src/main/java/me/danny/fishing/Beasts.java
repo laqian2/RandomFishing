@@ -122,6 +122,8 @@ final class Beasts implements Listener {
     void tick(int age) {
         for (Beast b : new ArrayList<>(all.values())) {
             if (!b.e.isValid()) {
+                // 沒有死亡就不見了：和平難度、走太遠、被指令清掉。不算打贏
+                if (b.scene.alive.contains(b.e.getUniqueId())) b.scene.closed = true;
                 drop(b);
                 continue;
             }
@@ -138,7 +140,9 @@ final class Beasts implements Listener {
         }
         for (Scene s : new ArrayList<>(scenes)) {
             if (s.closed) scenes.remove(s);
-            else if (s.played && s.alive.isEmpty() && (s.hadBeasts || --s.calm <= 0)) {
+            else if (!s.alive.isEmpty()) s.quiet = 0;
+            // 等兩秒，史萊姆死掉到分裂出小隻中間有空檔
+            else if (s.played && (s.hadBeasts ? ++s.quiet > 2 : --s.calm <= 0)) {
                 scenes.remove(s);
                 reward(s);
             }
@@ -192,6 +196,8 @@ final class Beasts implements Listener {
         if (b == null) return;
         e.setCancelled(true);
         blast(e.getEntity().getLocation().add(0, 0.5, 0), e.getRadius());
+        // 爆掉算解決了
+        drop(b);
         e.getEntity().remove();
     }
 

@@ -1,5 +1,13 @@
 # 更新紀錄 Changelog
 
+## 1.3.1
+- 修正：和平難度或走太遠時怪自己消失，也會拿到獎品
+- 修正：史萊姆還沒打完小隻的就先給獎品
+- 修正：大魚和冒煙的徵兆聲音一直重疊，現在每秒一次
+- 修正：魚靠近後把魚餌收起來，就不會扣魚餌
+
+Threats that vanish on their own no longer give a prize, slimes must be fully cleared, bobber sounds no longer pile up, and bait is always used.
+
 ## 1.3.0
 - 一竿只會上來一種東西：普通水花是原版漁獲，有徵兆就是那個東西，不會再兩個一起上來
 - 徵兆更明顯：特殊魚的泡泡更密，大魚特別密；怪物會讓浮標周圍的水色變暗

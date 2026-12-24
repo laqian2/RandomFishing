@@ -1,7 +1,7 @@
 # 插件靠這個檔案知道有沒有新版｜The plugin reads this to find new versions
-version: '1.3.0'
+version: '1.3.1'
 needs: '26.3'
-sha256: 7954ba998f2752c4e24b3fc609569b9f76b218aa0700f0fce76df40a4b6e8a4f
+sha256: 246d860b1ba6a0fbfbcbdfdd1e88bdd16df56040f6abb5ed035b51950da58c1b
 notes:
-  zh: [一竿只會上來一種東西，看浮標就知道是什麼, 修正 Spigot 上鐵砧雨和瓶中信壞掉]
-  en: ["Each cast brings up one thing, and the bobber tells you what", Fixed anvil rain and letters on Spigot]
+  zh: [修正怪自己消失也給獎品, 徵兆的聲音不再重疊, 魚餌一定會扣]
+  en: [No prize for threats that vanish on their own, Bobber sounds no longer pile up, Bait is always used]

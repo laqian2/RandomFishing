@@ -22,6 +22,8 @@ final class Scene {
     /** 中途死掉就沒有獎品。 */
     boolean died;
     boolean closed;
+    /** 怪都解決之後過了幾秒。 */
+    int quiet;
     /** 沒有怪的威脅，撐過這麼多秒才算活下來。 */
     int calm = 6;
 
