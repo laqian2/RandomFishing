@@ -1,5 +1,16 @@
 # 更新紀錄 Changelog
 
+## 1.3.0
+- 一竿只會上來一種東西：普通水花是原版漁獲，有徵兆就是那個東西，不會再兩個一起上來
+- 徵兆更明顯：特殊魚的泡泡更密，大魚特別密；怪物會讓浮標周圍的水色變暗
+- 想要兩個都給，把 `config.yml` 的 `instead-of-vanilla` 改成 `false`
+- 修正：Spigot 上鐵砧雨不會掉、瓶中信釣不到
+- 正式支援 Spigot 26.3
+- 修正：在室內或天花板低的地方，鐵砧雨不會掉、河豚雨和幻翼會生在屋頂上。現在會從天花板底下出現
+- 鐵砧落地會碎開，看得出來砸在哪
+
+Each cast now brings up one thing, and the signs around the bobber are clearer. Set `instead-of-vanilla: false` to get both. Fixed anvil rain and letters in bottles on Spigot, which is now supported. Anvil rain, pufferfish rain and phantoms now work indoors and under low ceilings, and anvils shatter on landing.
+
 ## 1.2.0
 - 自動更新：開機和每天檢查一次 GitHub，有新版會通知管理員，打 `/fishing update` 下載，重開伺服器換上
 - `config.yml` 新增 `updates`：`notify` 只通知（預設）、`auto` 自動下載、`off` 不檢查

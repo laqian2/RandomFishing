@@ -152,16 +152,15 @@ final class Actions {
             case "anvils" -> {
                 for (int i = 0; i < a.num("anvils", 10); i++) Bukkit.getScheduler().runTaskLater(plugin, () -> {
                     if (!s.near(80)) return;
-                    Location at = s.player.getLocation().add(rng.nextGaussian() * 2.2, 11, rng.nextGaussian() * 2.2);
-                    // 屋頂下面就不砸了
-                    if (!at.getBlock().isPassable()) return;
-                    FallingBlock f = w.spawn(at, FallingBlock.class, x -> {
-                        x.setBlockData(Material.ANVIL.createBlockData());
-                        x.setDropItem(false);
-                        x.setHurtEntities(true);
-                        x.setDamagePerBlock((float) (1.6 * plugin.danger()));
-                        x.setMaxDamage((int) Math.max(1, a.dec("damage", 16) * plugin.danger()));
-                    });
+                    Location at = above(s.player, 2.2, 11);
+                    // 天花板低的時候掉得短，所以每格的傷害要高一點，才不會不痛不癢
+                    double fall = Math.max(1, at.getY() - s.player.getLocation().getY() - 1), most = a.dec("damage", 16);
+                    // 只用 Spigot 也有的做法
+                    FallingBlock f = w.spawnFallingBlock(at, Material.ANVIL.createBlockData());
+                    f.setDropItem(false);
+                    f.setHurtEntities(true);
+                    f.setDamagePerBlock((float) (Math.max(1.6, most * 0.8 / fall) * plugin.danger()));
+                    f.setMaxDamage((int) Math.max(1, most * plugin.danger()));
                     plugin.beasts.track(f, s, 10, false);
                 }, i * 5L + 1);
             }
@@ -256,7 +255,7 @@ final class Actions {
 
     private Location launch(Scene s, Args a, int i) {
         return switch (a.text("from", "water")) {
-            case "sky" -> s.player.getLocation().add(rng.nextGaussian() * 3, a.dec("height", 8) + rng.nextDouble() * 3, rng.nextGaussian() * 3);
+            case "sky" -> above(s.player, 3, a.dec("height", 8) + rng.nextDouble() * 3);
             case "around" -> {
                 double turn = Math.PI * 2 * i / Math.max(1, a.num("count", 1)) + rng.nextDouble();
                 Location at = s.player.getLocation().add(Math.cos(turn) * 4, 0, Math.sin(turn) * 4);
@@ -265,6 +264,20 @@ final class Actions {
             }
             default -> s.water.clone().add(0, 0.4, 0);
         };
+    }
+
+    /** 頭頂上方附近的一個空位。有天花板就停在天花板底下，不會生在屋頂上或牆裡。 */
+    private Location above(Player p, double spread, double height) {
+        Location feet = p.getLocation(), side = feet.clone().add(rng.nextGaussian() * spread, 0, rng.nextGaussian() * spread);
+        // 旁邊是牆就改成正上方
+        Location base = clear(side, 2) >= 2 ? side : feet;
+        return base.clone().add(0, Math.max(1.9, clear(base, height)), 0);
+    }
+
+    /** 從腳往上數，有幾格是空的，最多數到 height。 */
+    private static double clear(Location feet, double height) {
+        for (int up = 1; up <= Math.ceil(height); up++) if (!feet.clone().add(0, up, 0).getBlock().isPassable()) return Math.min(height, up - 1);
+        return height;
     }
 
     private void mob(Scene s, Args a, int i) {

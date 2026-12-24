@@ -1,7 +1,7 @@
 # 插件靠這個檔案知道有沒有新版｜The plugin reads this to find new versions
-version: '1.2.0'
+version: '1.3.0'
 needs: '26.3'
-sha256: 57f374ef2e861597f03abb6d01f1631ca2e40d31151d1041cc0b79fc49a3abbf
+sha256: 7954ba998f2752c4e24b3fc609569b9f76b218aa0700f0fce76df40a4b6e8a4f
 notes:
-  zh: [特殊魚增加到 153 種，每種地形都有自己的魚, 自動更新：打 /fishing update 就會下載新版]
-  en: ["153 special fish, with their own for every terrain", "Updates itself: type /fishing update to download"]
+  zh: [一竿只會上來一種東西，看浮標就知道是什麼, 修正 Spigot 上鐵砧雨和瓶中信壞掉]
+  en: ["Each cast brings up one thing, and the bobber tells you what", Fixed anvil rain and letters on Spigot]

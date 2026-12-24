@@ -2,7 +2,7 @@
 
 [中文](#中文) | [English](#english)
 
-支援 Paper 26.3｜For Paper 26.3
+支援 Paper、Spigot 26.3｜Supports Paper and Spigot 26.3
 
 作者 Author：qian2
 
@@ -12,14 +12,24 @@
 
 釣魚會釣到更多東西：特別的魚、一封信、一群苦力怕，或是一頭很大的牛。
 
-原版釣得到的東西一樣都沒少，這些全部是額外多出來的。玩家不用裝任何東西。拔掉插件後，釣到的魚照樣能吃能烤，存檔不受影響。
+原版釣得到的東西都還釣得到，大約七成的竿就是原版漁獲，機率也沒改。玩家不用裝任何東西。拔掉插件後，釣到的魚照樣能吃能烤，存檔不受影響。
 
 ### 特色
 
 **看浮標決定拉不拉**
 
-- 冒煙、水色變暗、發亮、怪怪的，咬鉤前都會有徵兆
-- 覺得不對勁就不要拉，或切換快捷欄斷線
+一竿只會上來一種東西，咬鉤前看浮標就知道：
+
+| 徵兆 | 可能是 |
+| --- | --- |
+| 普通水花 | 原版漁獲 |
+| 泡泡很密 | 特殊魚，特別密就是大魚 |
+| 冒煙、嘶嘶聲 | TNT 這類會爆的 |
+| 浮標周圍水色變暗 | 怪物 |
+| 發亮 | 驚喜 |
+| 音符和紫煙 | 離譜的東西 |
+
+覺得不對勁就不要拉，或切換快捷欄斷線。
 
 **釣得到什麼**
 
@@ -40,7 +50,7 @@
 **放心玩**
 
 - 怪物、TNT、鐵砧都不會破壞方塊，也不傷動物、村民和擺設
-- 只在開放水域出現，自動釣魚機維持原版產出
+- 特別的東西只在開放水域出現，自動釣魚機維持原版產出
 - 瓶中信的箱子只埋在自然地面，會避開建築，還能自己畫禁區
 
 **搭配旅行商團**
@@ -80,7 +90,7 @@
 | `/fishing update` | 檢查並下載新版 |
 | `/fishing reload` | 重新載入設定檔 |
 
-不想讓某些人釣到額外的東西，就拿掉他們的 `fishing.use` 權限。
+不想讓某些人釣到這些東西，就拿掉他們的 `fishing.use` 權限。
 
 ### 設定檔
 
@@ -94,14 +104,24 @@
 
 Fishing brings up more than fish: rare species, a letter, a crowd of creepers, or one very large cow.
 
-Nothing from vanilla fishing is removed. Everything here comes on top. Players install nothing, and your catches can still be eaten and cooked if the plugin is removed. Your world is not affected.
+Everything from vanilla fishing can still be caught. About 70% of casts are plain vanilla catches with the usual odds. Players install nothing, and your catches can still be eaten and cooked if the plugin is removed. Your world is not affected.
 
 ### Features
 
 **Read the bobber**
 
-- Smoke, dark water, a glow or something odd: there is always a sign before the bite
-- Don't like it? Don't reel in, or switch hotbar slots to cut the line
+Each cast brings up one thing, and the bobber tells you what before the bite:
+
+| Sign | Probably |
+| --- | --- |
+| Plain splash | Vanilla catch |
+| Thick bubbles | Special fish. Extra thick means a big one |
+| Smoke and hissing | TNT or something else explosive |
+| Water darkens around the bobber | Monsters |
+| A glow | A surprise |
+| Notes and purple smoke | Something absurd |
+
+Don't like it? Don't reel in, or switch hotbar slots to cut the line.
 
 **What you can catch**
 

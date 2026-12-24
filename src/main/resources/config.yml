@@ -7,16 +7,22 @@
 # 改壞了？刪掉這個檔案再 reload，就會變回預設
 # Broke something? Delete this file and reload
 #
-# 原版釣得到的東西完全不受影響，下面全部是「額外」多出來的
-# Vanilla catches are never touched. Everything below comes on top of them
+# 一竿只會上來一種東西。咬鉤前看浮標就知道是什麼：
+# Each cast brings up one thing. The bobber tells you what before the bite:
+#   普通水花 原版漁獲        plain splash: vanilla catch
+#   很密的泡泡 特殊魚、大魚    thick bubbles: special or big fish
+#   冒煙、嘶嘶聲 會爆炸       smoke and hissing: something explosive
+#   水色變暗 怪物            dark water: monsters
+#   發亮 驚喜               a glow: a surprise
+#   音符和紫煙 離譜的東西      notes and purple smoke: something absurd
 
 
 # 語言  Language
 # zh_tw 中文   en_us English
 language: zh_tw
 
-# 每次釣到東西時，額外多出這些的機率（%）
-# Chance (%) of something extra each time you catch something
+# 每一竿是這些東西的機率（%），剩下的都是原版漁獲（預設大約七成）
+# Chance (%) that a cast is one of these. The rest, about 70% by default, are vanilla catches
 chance:
   # 特殊魚  Special fish
   fish: 20
@@ -38,13 +44,17 @@ danger: 1
 #   true 開  on      false 關  off
 # ------------------------------------------
 
-# 只有開放水域才有額外的東西（和原版釣寶藏的條件一樣），自動釣魚機就只有原版漁獲
-# Extras only in open water, the same rule as vanilla treasure, so fish farms keep vanilla loot only
+# 只有開放水域才有這些東西（和原版釣寶藏的條件一樣），自動釣魚機就只有原版漁獲
+# Only in open water, the same rule as vanilla treasure, so fish farms keep vanilla loot only
 open-water-only: true
 
-# 咬鉤前浮標旁邊會有徵兆，覺得不對勁可以不要拉
-# Signs around the bobber before the bite, so you can choose not to reel in
+# 浮標旁邊的徵兆，覺得不對勁可以不要拉
+# Signs around the bobber, so you can choose not to reel in
 signs: true
+
+# 釣到這些東西時，取代那一竿的原版漁獲。改成 false 就兩個都給
+# These take the place of that cast's vanilla catch. Set to false to get both
+instead-of-vanilla: true
 
 # 破大魚紀錄、釣到離譜的東西時通知大家
 # Tell everyone about record fish and absurd catches

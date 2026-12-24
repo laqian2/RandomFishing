@@ -18,7 +18,6 @@ import org.bukkit.event.EventPriority;
 import org.bukkit.event.Listener;
 import org.bukkit.event.block.BlockBreakEvent;
 import org.bukkit.event.inventory.InventoryOpenEvent;
-import org.bukkit.generator.BiomeProvider;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.persistence.PersistentDataType;
 
@@ -50,18 +49,17 @@ final class Letters implements Listener {
     static boolean earth(Material m) { return EARTH.matcher(m.name()).matches(); }
     static boolean natural(Material m) { return earth(m) || !m.name().startsWith("STRIPPED") && WILD.matcher(m.name()).matches(); }
 
-    /** 挑一個不在海中間的地點，寫成信。查生態域用的是地形產生器，不會載入區塊。 */
+    /** 挑一個不在海中間的地點，寫成信。沒載入的地方會直接用地形產生器算，不會載入區塊。 */
     void write(Player p, Location water) {
         World w = water.getWorld();
         ConfigurationSection c = plugin.settings().getConfigurationSection("letter");
         List<Integer> d = c.getIntegerList("distance");
         int near = d.size() == 2 ? d.get(0) : 100, far = d.size() == 2 ? d.get(1) : 400, x = 0, z = 0;
-        BiomeProvider biomes = w.vanillaBiomeProvider();
         for (int i = 0; i < 60; i++) {
             double a = rng.nextDouble() * Math.PI * 2, r = near + rng.nextDouble() * Math.max(1, far - near);
             x = (int) Math.round(water.getX() + Math.cos(a) * r);
             z = (int) Math.round(water.getZ() + Math.sin(a) * r);
-            String b = biomes.getBiome(w, x, w.getSeaLevel(), z).getKey().getKey();
+            String b = w.getBiome(x, w.getSeaLevel(), z).getKey().getKey();
             if (!b.contains("ocean") && !b.contains("river") && !keepOut(w.getName(), x, z, 0) && w.getWorldBorder().isInside(new Location(w, x, w.getSeaLevel(), z))) break;
         }
         int id = data.getInt("letters.next", 1);

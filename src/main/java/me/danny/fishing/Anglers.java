@@ -1,11 +1,12 @@
 package me.danny.fishing;
 
 import org.bukkit.Bukkit;
+import org.bukkit.Color;
 import org.bukkit.Location;
 import org.bukkit.Particle;
 import org.bukkit.configuration.ConfigurationSection;
-import org.bukkit.entity.Entity;
 import org.bukkit.entity.FishHook;
+import org.bukkit.entity.Item;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.EventPriority;
@@ -21,12 +22,12 @@ import java.util.Random;
 import java.util.UUID;
 
 /**
- * 釣魚本身。原版那份漁獲完全不動，這裡只決定「額外多出什麼」。
- * 魚開始靠近時就先決定好，並在浮標旁邊給徵兆；玩家可以選擇不拉。
+ * 釣魚本身。一竿只會上來一種東西：沒有徵兆就是原版漁獲，完全不動；有徵兆就是那個東西。
+ * 魚開始靠近時就先決定好，玩家看浮標決定要不要拉。
  */
 final class Anglers implements Listener {
-    /** event 為 null 代表是特殊魚；兩個都是 null 代表這次沒有額外的東西。 */
-    record Plan(FishHook hook, Fish fish, Happening event) {
+    /** event 為 null 代表是特殊魚；兩個都是 null 代表這竿是原版漁獲。big 是大魚，泡泡會更多。 */
+    record Plan(FishHook hook, Fish fish, double cm, boolean big, Happening event) {
         boolean nothing() { return fish == null && event == null; }
 
         String sign() { return nothing() ? "none" : event == null ? "bubbles" : event.sign(); }
@@ -44,7 +45,7 @@ final class Anglers implements Listener {
         this.rng = rng;
     }
 
-    @EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
+    @EventHandler(priority = EventPriority.HIGH, ignoreCancelled = true)
     public void onFish(PlayerFishEvent e) {
         FishHook hook = e.getHook();
         switch (e.getState()) {
@@ -61,7 +62,7 @@ final class Anglers implements Listener {
             }
             case CAUGHT_FISH -> {
                 Plan p = plans.remove(hook.getUniqueId());
-                if (p != null && !p.nothing() && fits(hook)) land(e.getPlayer(), hook.getLocation(), p);
+                if (p != null && !p.nothing() && fits(hook)) land(e, p);
             }
             // 沒拉到、收竿、勾到別的：這次就算了，下一條重新決定
             default -> plans.remove(hook.getUniqueId());
@@ -79,7 +80,7 @@ final class Anglers implements Listener {
 
     private Plan plan(Player p, FishHook hook) {
         // 沒中也要記下來，不然咬鉤時又會多抽一次
-        Plan nothing = new Plan(hook, null, null);
+        Plan nothing = new Plan(hook, null, 0, false, null);
         if (!allowed(p) || !fits(hook)) return nothing;
         ConfigurationSection bait = bait(p);
         Fish.Spot at = Fish.Spot.of(hook.getWorld(), hook.getLocation().getBlock().getBiome());
@@ -93,13 +94,15 @@ final class Anglers implements Listener {
             double chance = plugin.settings().getDouble("chance." + key, 5) * times(bait, key);
             if (roll < chance) {
                 Happening h = plugin.happens(k, at, rng);
-                return h == null ? nothing : new Plan(hook, null, h);
+                return h == null ? nothing : new Plan(hook, null, 0, false, h);
             }
             roll -= chance;
         }
         if (roll >= plugin.settings().getDouble("chance.fish", 20) * times(bait, "fish")) return nothing;
         Fish f = plugin.randomFish(at, null, times(bait, "rare"));
-        return f == null ? nothing : new Plan(hook, f, null);
+        if (f == null) return nothing;
+        double cm = f.grow(rng, times(bait, "size"));
+        return new Plan(hook, f, cm, f.grade(cm) >= plugin.settings().getDouble("big-from", 0.7), null);
     }
 
     private static double times(ConfigurationSection bait, String key) { return bait == null ? 1 : bait.getDouble(key, 1); }
@@ -110,12 +113,27 @@ final class Anglers implements Listener {
         return k.startsWith("bait:") ? plugin.settings().getConfigurationSection("baits." + k.substring(5)) : null;
     }
 
-    private void land(Player p, Location water, Plan plan) {
+    private void land(PlayerFishEvent e, Plan plan) {
+        Player p = e.getPlayer();
+        Location water = plan.hook.getLocation();
+        boolean instead = plugin.settings().getBoolean("instead-of-vanilla", true);
         ConfigurationSection bait = bait(p);
-        // 有釣到特別的才扣一個餌
+        // 釣到特別的才扣一個餌
         if (bait != null) p.getInventory().getItemInOffHand().setAmount(p.getInventory().getItemInOffHand().getAmount() - 1);
-        if (plan.event != null) happen(p, water, plan.event);
-        else catchFish(p, water, plan.fish, times(bait, "size"));
+        if (plan.event != null) {
+            if (instead) {
+                // 取消這次收竿，原版就不會給漁獲；浮標要自己收
+                e.setCancelled(true);
+                plan.hook.remove();
+            }
+            happen(p, water, plan.event);
+            return;
+        }
+        ItemStack i = plugin.items.fish(plan.fish, plan.big ? plan.cm : 0);
+        // 直接換掉原版那條，飛上岸的樣子和經驗都跟原版一樣
+        if (instead && e.getCaught() instanceof Item vanilla) vanilla.setItemStack(i);
+        else plugin.toss(p, water, i);
+        caught(p, plan);
     }
 
     void happen(Player p, Location water, Happening h) {
@@ -128,14 +146,10 @@ final class Anglers implements Listener {
         plugin.actions.play(new Scene(h, p, water.clone(), Fish.Spot.of(water.getWorld(), water.getBlock().getBiome())));
     }
 
-    void catchFish(Player p, Location water, Fish f, double luck) {
-        double cm = f.grow(rng, luck), big = plugin.settings().getDouble("big-from", 0.7);
-        boolean huge = f.grade(cm) >= big;
-        ItemStack i = plugin.items.fish(f, huge ? cm : 0);
-        plugin.toss(p, water, i);
-        Text.send(p, huge ? "caught-big" : "caught", Text.pick(f.name()), cm);
-        if (huge) p.playSound(p.getLocation(), "minecraft:entity.player.levelup", 0.5f, 1.6f);
-        plugin.records.caught(p, f, cm, huge);
+    private void caught(Player p, Plan plan) {
+        Text.send(p, plan.big ? "caught-big" : "caught", Text.pick(plan.fish.name()), plan.cm);
+        if (plan.big) p.playSound(p.getLocation(), "minecraft:entity.player.levelup", 0.5f, 1.6f);
+        plugin.records.caught(p, plan.fish, plan.cm, plan.big);
     }
 
     // ==================== 徵兆 ====================
@@ -151,6 +165,8 @@ final class Anglers implements Listener {
             s.at.getWorld().spawnParticle(Particle.SPLASH, s.at.clone().add(Math.cos(a) * r, 0.2, Math.sin(a) * r), 6, 0.2, 0.1, 0.2, 0);
         }
     }
+
+    private static final Particle.DustOptions DARK = new Particle.DustOptions(Color.fromRGB(0x14202E), 1.8f);
 
     /** strong 是咬鉤的那一下，會有聲音。 */
     private void sign(Plan p, boolean strong) {
@@ -172,9 +188,16 @@ final class Anglers implements Listener {
                 Actions.particle(at, "witch", 3 * n, 0.3);
                 if (strong) at.getWorld().playSound(at, "minecraft:entity.chicken.egg", 1f, 0.5f);
             }
-            case "bubbles" -> Actions.particle(at, "bubble_pop", 6 * n, 0.35);
+            case "bubbles" -> {
+                // 很密的泡泡；大魚更誇張，還會濺水
+                Actions.particle(at, "bubble_pop", (p.big ? 22 : 12) * (strong ? 3 : 1), p.big ? 0.6 : 0.4);
+                Actions.particle(at, "splash", (p.big ? 14 : 4) * n, p.big ? 0.6 : 0.35);
+                if (p.big || strong) at.getWorld().playSound(at, "minecraft:block.bubble_column.upwards_ambient", p.big ? 0.7f : 0.4f, p.big ? 0.6f : 1.2f);
+            }
             default -> {
-                Actions.particle(at, "squid_ink", 2 * n, 0.3);
+                // 浮標周圍一圈水色變深
+                at.getWorld().spawnParticle(Particle.DUST, at, 14 * (strong ? 2 : 1), 0.75, 0.03, 0.75, 0, DARK);
+                Actions.particle(at, "squid_ink", n, 0.3);
                 if (strong) at.getWorld().playSound(at, "minecraft:entity.elder_guardian.ambient", 0.5f, 0.6f);
             }
         }

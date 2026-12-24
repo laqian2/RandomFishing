@@ -240,7 +240,8 @@ final class Beasts implements Listener {
         e.setCancelled(true);
         if (e.getEntity() instanceof FallingBlock f) {
             f.getWorld().playSound(f.getLocation(), "minecraft:block.anvil.land", 0.5f, 1f);
-            f.getWorld().spawnParticle(Particle.CLOUD, f.getLocation(), 4, 0.2, 0.1, 0.2, 0.02);
+            // 碎掉的樣子，才看得出來砸過
+            f.getWorld().spawnParticle(Particle.BLOCK, f.getLocation().add(0, 0.4, 0), 40, 0.35, 0.3, 0.35, 0, f.getBlockData());
             f.remove();
         }
     }
