@@ -1,7 +1,7 @@
 # 插件靠這個檔案知道有沒有新版｜The plugin reads this to find new versions
-version: '1.3.1'
+version: '1.3.2'
 needs: '26.3'
-sha256: 246d860b1ba6a0fbfbcbdfdd1e88bdd16df56040f6abb5ed035b51950da58c1b
+sha256: 6c56f141dddd825e6d8aad0030ec79f0a7cb50f4aa91440953173ed5c674cd00
 notes:
-  zh: [修正怪自己消失也給獎品, 徵兆的聲音不再重疊, 魚餌一定會扣]
-  en: [No prize for threats that vanish on their own, Bobber sounds no longer pile up, Bait is always used]
+  zh: [釣到傳說魚都會全服公告]
+  en: [Every legendary catch is announced]

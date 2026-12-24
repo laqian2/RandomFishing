@@ -56,8 +56,8 @@ signs: true
 # These take the place of that cast's vanilla catch. Set to false to get both
 instead-of-vanilla: true
 
-# 破大魚紀錄、釣到離譜的東西時通知大家
-# Tell everyone about record fish and absurd catches
+# 釣到傳說魚、破大魚紀錄、釣到離譜的東西時通知大家
+# Tell everyone about legendary fish, record fish and absurd catches
 announce: true
 
 # 旅行商團多一位魚販（要裝 RandomCaravan 2.19.0 以上）

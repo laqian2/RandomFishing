@@ -29,13 +29,19 @@ final class Records {
         data.set(mine, Math.max(cm, data.getDouble(mine, 0)));
         String best = "best." + f.id();
         double before = data.getDouble(best + ".cm", 0);
+        boolean tell = plugin.settings().getBoolean("announce", true), told = false;
         if (cm > before) {
             data.set(best + ".cm", cm);
             data.set(best + ".who", p.getName());
             // 小魚破紀錄不用吵大家
-            if (big && before > 0 && plugin.settings().getBoolean("announce", true)) {
+            if (big && before > 0 && tell) {
+                told = true;
                 for (Player o : Bukkit.getOnlinePlayers()) Text.send(o, "record", p.getName(), Text.pick(f.name()), cm);
             }
+        }
+        // 傳說魚每次都公告；已經用破紀錄講過就不重複
+        if (tell && !told && f.rarity() == Fish.Rarity.LEGENDARY) {
+            for (Player o : Bukkit.getOnlinePlayers()) Text.send(o, "legendary", p.getName(), Text.pick(f.name()), cm);
         }
         plugin.changed = true;
         // 魚販照這個決定要收什麼

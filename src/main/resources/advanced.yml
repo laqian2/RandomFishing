@@ -177,6 +177,7 @@ messages:
   caught-big: "好大的%s！%.1f 公分 | A big one! %s, %.1f cm"
   new-fish: "圖鑑新增：%s | New in your book: %s"
   record: "%s 釣到 %3$.1f 公分的%2$s，全服最大 | %s caught a %3$.1f cm %2$s, the biggest on the server"
+  legendary: "%s 釣到了傳說魚：%s，%.1f 公分 | %s caught a legendary fish: %s, %.1f cm"
   announce: "%s 釣到了%s | %s fished up: %s"
   survived: "撐過了%s | You made it through: %s"
   length: "長 %.1f 公分 | %.1f cm long"
