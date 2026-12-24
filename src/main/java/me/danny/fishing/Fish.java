@@ -4,14 +4,16 @@ import org.bukkit.World;
 import org.bukkit.block.Biome;
 import org.bukkit.configuration.ConfigurationSection;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
+import java.util.Map;
 import java.util.Random;
 import java.util.regex.Pattern;
 
-/** 一種特殊魚，來自 fish.yml。不碰世界，方便獨立測試。 */
+/** 一種特殊魚，來自 fish.yml。不碰世界，方便獨立測試。places 是住的地方，空的代表到處都有。 */
 record Fish(String id, String name, String lore, String hint, String item, String model, Rarity rarity, double min, double max,
-            List<Pattern> where, String world, String time, String weather, boolean glint) {
+            List<Place> places, List<Pattern> where, String world, String time, String weather, boolean glint) {
 
     enum Rarity {
         COMMON("common"), UNCOMMON("uncommon"), RARE("rare"), LEGENDARY("epic");
@@ -22,6 +24,17 @@ record Fish(String id, String name, String lore, String hint, String item, Strin
         Rarity(String vanilla) { this.vanilla = vanilla; }
 
         String key() { return name().toLowerCase(Locale.ROOT); }
+    }
+
+    /** advanced.yml 的 places：一種地形，也是圖鑑的一章。 */
+    record Place(String id, String name, String world, List<Pattern> biomes) {
+        static Place parse(String id, ConfigurationSection s) {
+            return new Place(id, s.getString("name", id), s.getString("world", "overworld"), s.getStringList("biomes").stream().map(Pattern::compile).toList());
+        }
+
+        boolean has(Spot at) {
+            return (world.equals("any") || world.equals(at.world)) && (biomes.isEmpty() || biomes.stream().anyMatch(p -> p.matcher(at.biome).matches()));
+        }
     }
 
     /** 某個釣點現在的狀況。 */
@@ -35,17 +48,23 @@ record Fish(String id, String name, String lore, String hint, String item, Strin
         }
     }
 
-    static Fish parse(String id, ConfigurationSection s) {
+    static Fish parse(String id, ConfigurationSection s, Map<String, Place> known) {
         List<Double> cm = s.getDoubleList("length");
         if (cm.size() != 2 || cm.get(0) <= 0 || cm.get(1) <= cm.get(0)) throw new IllegalArgumentException("length 要寫成 [最小, 最大]｜length must be [min, max]");
+        List<Place> places = new ArrayList<>();
+        for (String p : s.isList("place") ? s.getStringList("place") : s.contains("place") ? List.of(s.getString("place")) : List.<String>of()) {
+            if (!known.containsKey(p)) throw new IllegalArgumentException("沒有這個地點｜unknown place: " + p);
+            places.add(known.get(p));
+        }
         return new Fish(id, s.getString("name", id), s.getString("lore", ""), s.getString("hint", ""), s.getString("item", "cod"), s.getString("model"),
-                Rarity.valueOf(s.getString("rarity", "common").toUpperCase(Locale.ROOT)), cm.get(0), cm.get(1),
-                s.getStringList("where").stream().map(Pattern::compile).toList(), s.getString("world", "overworld"),
+                Rarity.valueOf(s.getString("rarity", "common").toUpperCase(Locale.ROOT)), cm.get(0), cm.get(1), List.copyOf(places),
+                s.getStringList("where").stream().map(Pattern::compile).toList(), s.getString("world", places.isEmpty() ? "overworld" : "any"),
                 s.getString("time", "any"), s.getString("weather", "any"), s.getBoolean("glint", false));
     }
 
     boolean lives(Spot at) {
         if (!world.equals("any") && !world.equals(at.world)) return false;
+        if (!places.isEmpty() && places.stream().noneMatch(p -> p.has(at))) return false;
         if (!where.isEmpty() && where.stream().noneMatch(p -> p.matcher(at.biome).matches())) return false;
         if (time.equals("day") && !at.day || time.equals("night") && at.day) return false;
         // 雷雨也算下雨
@@ -55,6 +74,9 @@ record Fish(String id, String name, String lore, String hint, String item, Strin
             default -> true;
         };
     }
+
+    /** 不是到處都有的魚。在當地比較容易釣到。 */
+    boolean local() { return !where.isEmpty() || places.stream().anyMatch(p -> !p.biomes.isEmpty()); }
 
     /** 大多偏小，偶爾很大。luck 是魚餌的加成，1 為平常。 */
     double grow(Random rng, double luck) {

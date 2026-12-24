@@ -9,15 +9,16 @@
 # model         外觀換成別的物品（可省略）  Look like another item (optional)
 # rarity        common 普通  uncommon 少見  rare 稀有  legendary 傳說
 # length        [最小, 最大] 公分  cm
-# where         生態域，可寫 .* 代表任何字，不寫就是到處都有  Biomes, .* matches anything. Leave out for everywhere
-# hint          圖鑑裡寫的地點提示（有寫 where 就寫一下）  Where to find it, shown in the book
-# world         overworld（預設 default）、nether、end、any。地獄放不了水，所以預設沒有地獄魚
+# place         住在哪裡：ocean、river、swamp……可以寫好幾個，不寫就是到處都有。圖鑑的章節和提示都照這個
+#               地點列在 advanced.yml 的 places，可以自己加
+#               Where it lives, one or more. Leave out for anywhere. The book uses it for chapters and hints
+#               Places are listed under places in advanced.yml. Add your own there
 # time          day、night、any（預設 default）
 # weather       clear、rain、thunder、any（預設 default）
 # enabled       false 就不會出現  false turns it off
 
 
-# ---------- 普通 Common ----------
+# ---------- 到處都有 Anywhere ----------
 
 pebble_goby:
   name: "石頭蝦虎 | Pebble Goby"
@@ -26,53 +27,20 @@ pebble_goby:
   rarity: common
   length: [6, 18]
 
-silver_dace:
-  name: "銀鱗魚 | Silver Dace"
-  lore: "一次一群，很少單獨行動 | Never goes anywhere alone"
-  hint: "河流、平原和森林的水邊 | Rivers, plains and forests"
+puddle_minnow:
+  name: "水窪小魚 | Puddle Minnow"
+  lore: "只要有水，牠就有辦法 | Add water and it will manage"
   item: salmon
   rarity: common
-  length: [12, 34]
-  where: [river, frozen_river, ".*forest.*", ".*plains.*", meadow, ".*taiga.*", ".*grove", ".*hills.*", ".*savanna.*"]
+  length: [3, 9]
 
-sea_bream:
-  name: "真鯛 | Sea Bream"
-  lore: "過年的時候很忙 | Very busy around New Year"
-  hint: "海洋和海邊 | Oceans and shores"
+drizzle_loach:
+  name: "毛毛雨鰍 | Drizzle Loach"
+  lore: "雨越小，牠越興奮 | The lighter the rain, the happier it gets"
   item: cod
   rarity: common
-  length: [25, 90]
-  where: [".*ocean.*", beach, stony_shore]
-
-mud_loach:
-  name: "泥鰍 | Mud Loach"
-  lore: "握得越緊，跑得越快 | The tighter you hold, the faster it goes"
-  hint: "沼澤、叢林、河流 | Swamps, jungles and rivers"
-  item: cod
-  rarity: common
-  length: [8, 24]
-  where: [swamp, mangrove_swamp, ".*jungle.*", ".*river"]
-
-ice_smelt:
-  name: "冰魚 | Ice Smelt"
-  lore: "摸起來比水還冷 | Colder than the water it came from"
-  hint: "寒冷和下雪的地方 | Cold and snowy places"
-  item: salmon
-  rarity: common
-  length: [8, 22]
-  where: [".*frozen.*", ".*snowy.*", ".*cold.*", ice_spikes, ".*slopes", ".*peaks"]
-
-parrot_wrasse:
-  name: "鸚哥魚 | Parrot Wrasse"
-  lore: "整天在咬珊瑚，牙齒很好 | Chews coral all day. Great teeth"
-  hint: "溫暖的海和海灘 | Warm seas and beaches"
-  item: tropical_fish
-  rarity: common
-  length: [18, 60]
-  where: [".*warm_ocean", ".*lukewarm_ocean", beach]
-
-
-# ---------- 少見 Uncommon ----------
+  length: [8, 26]
+  weather: rain
 
 moonfish:
   name: "月光魚 | Moonfish"
@@ -90,24 +58,6 @@ rain_carp:
   length: [25, 85]
   weather: rain
 
-sakura_trout:
-  name: "櫻鱒 | Sakura Trout"
-  lore: "身上的斑點像落在水面的花瓣 | Spotted like petals on water"
-  hint: "櫻花林、草甸、河流 | Cherry groves, meadows and rivers"
-  item: salmon
-  rarity: uncommon
-  length: [20, 65]
-  where: [cherry_grove, ".*river", flower_forest, meadow]
-
-lantern_eel:
-  name: "提燈鰻 | Lantern Eel"
-  lore: "自己帶燈，不用等天亮 | Brings its own light"
-  hint: "深海、沼澤 | Deep oceans and swamps"
-  item: cod
-  rarity: uncommon
-  length: [40, 140]
-  where: ["deep_.*", mangrove_swamp, swamp]
-
 noon_perch:
   name: "午睡鱸 | Noon Perch"
   lore: "中午會浮在水面睡覺 | Naps on the surface at midday"
@@ -117,35 +67,14 @@ noon_perch:
   time: day
   weather: clear
 
-coral_sage:
-  name: "珊瑚長老 | Coral Elder"
-  lore: "看著那片珊瑚長大的 | Watched that reef grow up"
-  hint: "溫暖的海 | Warm seas"
+night_market_snapper:
+  name: "夜市紅鯛 | Night Market Snapper"
+  lore: "越晚越有精神 | Gets livelier as the night goes on"
   item: tropical_fish
   rarity: uncommon
-  length: [30, 95]
-  where: [".*warm_ocean", ".*lukewarm_ocean"]
-
-frost_pike:
-  name: "霜背狗魚 | Frostback Pike"
-  lore: "背鰭上的霜從來沒化過 | The frost on its back has never melted"
-  hint: "寒冷和下雪的地方 | Cold and snowy places"
-  item: salmon
-  rarity: uncommon
-  length: [45, 130]
-  where: [".*frozen.*", ".*snowy.*", ".*cold.*", ice_spikes, grove]
-
-jungle_archer:
-  name: "射水魚 | Archerfish"
-  lore: "會對你的臉噴水，準度很高 | Spits at your face with great accuracy"
-  hint: "叢林、紅樹林沼澤 | Jungles and mangrove swamps"
-  item: tropical_fish
-  rarity: uncommon
-  length: [12, 40]
-  where: [".*jungle.*", mangrove_swamp]
-
-
-# ---------- 稀有 Rare ----------
+  length: [20, 64]
+  time: night
+  weather: clear
 
 thunder_catfish:
   name: "雷鯰 | Thunder Catfish"
@@ -154,62 +83,6 @@ thunder_catfish:
   rarity: rare
   length: [60, 210]
   weather: thunder
-
-old_boot_carp:
-  name: "住在靴子裡的鯉魚 | Carp Living in a Boot"
-  lore: "靴子是租的 | The boot is rented"
-  item: salmon
-  model: leather_boots
-  rarity: rare
-  length: [18, 44]
-
-glass_ray:
-  name: "玻璃魟 | Glass Ray"
-  lore: "放在水裡就看不見了 | Put it back in the water and it is gone"
-  hint: "海洋 | Oceans"
-  item: cod
-  model: glass_pane
-  rarity: rare
-  length: [50, 180]
-  where: [".*ocean.*"]
-
-petal_koi:
-  name: "錦鯉將軍 | General Koi"
-  lore: "池塘裡的大家都聽牠的 | Everyone in the pond answers to it"
-  hint: "櫻花林、竹林、平原 | Cherry groves, bamboo and plains"
-  item: tropical_fish
-  rarity: rare
-  length: [40, 100]
-  where: [cherry_grove, bamboo_jungle, flower_forest, meadow, ".*plains.*"]
-
-pale_blindfish:
-  name: "蒼白盲魚 | Pale Blindfish"
-  lore: "沒有眼睛，但牠知道你在這裡 | No eyes, but it knows you are here"
-  hint: "黑森林、蒼白之園、洞穴 | Dark forests, pale gardens and caves"
-  item: cod
-  rarity: rare
-  length: [20, 70]
-  where: [pale_garden, ".*dark_forest", ".*caves", deep_dark]
-
-fried_fish:
-  name: "已經煎好的魚 | Pre-Fried Fish"
-  lore: "釣上來的時候就這樣了 | It was like this when it came up"
-  item: cooked_salmon
-  rarity: rare
-  length: [20, 60]
-
-sunken_clock:
-  name: "吞了時鐘的石斑 | Clock-Eating Grouper"
-  lore: "肚子裡滴答響，比你準時 | It ticks, and it is more punctual than you"
-  hint: "海洋 | Oceans"
-  item: cod
-  model: clock
-  rarity: rare
-  length: [55, 190]
-  where: ["deep_.*", ".*ocean"]
-
-
-# ---------- 傳說 Legendary ----------
 
 starlight_sturgeon:
   name: "星河鱘 | Starlight Sturgeon"
@@ -230,16 +103,6 @@ storm_dragonfish:
   weather: thunder
   glint: true
 
-abyss_king:
-  name: "深淵魚王 | King of the Deep"
-  lore: "牠讓你釣到的 | It let you catch it"
-  hint: "深海 | Deep oceans"
-  item: cod
-  rarity: legendary
-  length: [200, 620]
-  where: ["deep_.*"]
-  glint: true
-
 gold_koi:
   name: "許願金鯉 | Wishing Koi"
   lore: "吞過太多硬幣，現在很值錢 | Swallowed so many coins it is worth a fortune"
@@ -250,7 +113,1240 @@ gold_koi:
   glint: true
 
 
-# ---------- 終界：在終界自己放水釣 The End: bring your own water ----------
+# ---------- 海洋 Oceans ----------
+
+sea_bream:
+  name: "真鯛 | Sea Bream"
+  lore: "過年的時候很忙 | Very busy around New Year"
+  item: cod
+  rarity: common
+  length: [25, 90]
+  place: [ocean, shore]
+
+sardine:
+  name: "沙丁魚 | Sardine"
+  lore: "習慣擁擠的環境 | Used to tight spaces"
+  item: salmon
+  rarity: common
+  length: [9, 24]
+  place: [ocean]
+
+mackerel:
+  name: "鯖魚 | Mackerel"
+  lore: "游很快，因為遲到了 | Swims fast because it is late"
+  item: cod
+  rarity: common
+  length: [22, 60]
+  place: [ocean]
+
+sea_robin:
+  name: "角魚 | Sea Robin"
+  lore: "有腳，但牠不想解釋 | It has legs and would rather not discuss it"
+  item: cod
+  rarity: uncommon
+  length: [18, 52]
+  place: [ocean]
+
+tuna:
+  name: "黑鮪 | Bluefin Tuna"
+  lore: "停下來就會睡著，所以從來不停 | If it stops it falls asleep, so it never stops"
+  item: salmon
+  rarity: uncommon
+  length: [90, 260]
+  place: [ocean]
+
+flying_fish:
+  name: "飛魚 | Flying Fish"
+  lore: "牠認真考慮過當鳥 | It seriously considered being a bird"
+  item: salmon
+  model: feather
+  rarity: uncommon
+  length: [15, 45]
+  place: [ocean, warm]
+  time: day
+
+glass_ray:
+  name: "玻璃魟 | Glass Ray"
+  lore: "放在水裡就看不見了 | Put it back in the water and it is gone"
+  item: cod
+  model: glass_pane
+  rarity: rare
+  length: [50, 180]
+  place: [ocean]
+
+sunken_clock:
+  name: "吞了時鐘的石斑 | Clock-Eating Grouper"
+  lore: "肚子裡滴答響，比你準時 | It ticks, and it is more punctual than you"
+  item: cod
+  model: clock
+  rarity: rare
+  length: [55, 190]
+  place: [ocean]
+
+captains_marlin:
+  name: "船長的旗魚 | Captain's Marlin"
+  lore: "鼻子上還卡著一頂帽子 | Still has a hat stuck on its nose"
+  item: cod
+  rarity: rare
+  length: [140, 430]
+  place: [ocean]
+
+whale_fry:
+  name: "自稱鯨魚的魚 | Fish Who Says It Is a Whale"
+  lore: "越說越像 | More convincing every time"
+  item: salmon
+  rarity: legendary
+  length: [180, 700]
+  place: [ocean]
+  glint: true
+
+
+# ---------- 深海 Deep oceans ----------
+
+lantern_eel:
+  name: "提燈鰻 | Lantern Eel"
+  lore: "自己帶燈，不用等天亮 | Brings its own light"
+  item: cod
+  rarity: uncommon
+  length: [40, 140]
+  place: [deep, swamp]
+
+softfish:
+  name: "黑柔魚 | Black Softfish"
+  lore: "壓力很大，但是習慣了 | Under a lot of pressure, but used to it"
+  item: cod
+  rarity: common
+  length: [12, 36]
+  place: [deep]
+
+hatchetfish:
+  name: "斧頭魚 | Hatchetfish"
+  lore: "很薄，側面才看得出是魚 | So thin you only notice from the side"
+  item: salmon
+  model: iron_nugget
+  rarity: common
+  length: [4, 12]
+  place: [deep]
+
+gulper:
+  name: "大嘴鰻 | Gulper Eel"
+  lore: "先吞再說 | Swallow first, ask later"
+  item: cod
+  rarity: uncommon
+  length: [50, 170]
+  place: [deep]
+
+anglerfish:
+  name: "鮟鱇 | Anglerfish"
+  lore: "牠也在釣魚 | It was fishing too"
+  item: cod
+  model: glow_ink_sac
+  rarity: rare
+  length: [30, 120]
+  place: [deep]
+
+giant_isopod:
+  name: "大王具足蟲 | Giant Isopod"
+  lore: "牠說牠算魚 | It says it counts as a fish"
+  item: cod
+  model: armadillo_scute
+  rarity: rare
+  length: [18, 50]
+  place: [deep]
+
+abyss_king:
+  name: "深淵魚王 | King of the Deep"
+  lore: "牠讓你釣到的 | It let you catch it"
+  item: cod
+  rarity: legendary
+  length: [200, 620]
+  place: [deep]
+  glint: true
+
+
+# ---------- 暖海 Warm seas ----------
+
+parrot_wrasse:
+  name: "鸚哥魚 | Parrot Wrasse"
+  lore: "整天在咬珊瑚，牙齒很好 | Chews coral all day. Great teeth"
+  item: tropical_fish
+  rarity: common
+  length: [18, 60]
+  place: [warm, shore]
+
+clown_goby:
+  name: "小丑蝦虎 | Clown Goby"
+  lore: "笑話不好笑，但是牠很努力 | The jokes are bad but it tries hard"
+  item: tropical_fish
+  rarity: common
+  length: [3, 9]
+  place: [warm]
+
+butterfly_fish:
+  name: "蝶魚 | Butterflyfish"
+  lore: "成雙成對，看了很火大 | Always in pairs. Annoying, really"
+  item: tropical_fish
+  rarity: common
+  length: [8, 22]
+  place: [warm]
+  time: day
+
+coral_sage:
+  name: "珊瑚長老 | Coral Elder"
+  lore: "看著那片珊瑚長大的 | Watched that reef grow up"
+  item: tropical_fish
+  rarity: uncommon
+  length: [30, 95]
+  place: [warm]
+
+box_puffer:
+  name: "方形河豚 | Boxfish"
+  lore: "終於有一條長得像這個世界的魚 | At last, a fish that fits this world"
+  item: pufferfish
+  rarity: uncommon
+  length: [10, 34]
+  place: [warm]
+
+surgeonfish:
+  name: "刺尾鯛 | Surgeonfish"
+  lore: "有執照，但是已經過期 | Licensed, though it has expired"
+  item: tropical_fish
+  rarity: uncommon
+  length: [16, 48]
+  place: [warm]
+
+seahorse_knight:
+  name: "海馬騎士 | Seahorse Knight"
+  lore: "少了一位騎士 | Missing its knight"
+  item: tropical_fish
+  model: golden_horse_armor
+  rarity: rare
+  length: [8, 28]
+  place: [warm]
+
+sunset_mola:
+  name: "夕陽翻車魚 | Sunset Mola"
+  lore: "看起來只有半條，其實是完整的 | Looks like half a fish. That is all of it"
+  item: tropical_fish
+  rarity: rare
+  length: [100, 330]
+  place: [warm]
+  time: day
+  weather: clear
+
+reef_queen:
+  name: "礁石女王 | Queen of the Reef"
+  lore: "整片珊瑚都是牠的衣櫃 | The whole reef is her wardrobe"
+  item: tropical_fish
+  rarity: legendary
+  length: [70, 210]
+  place: [warm]
+  glint: true
+
+
+# ---------- 冰海 Icy seas ----------
+
+ice_smelt:
+  name: "冰魚 | Ice Smelt"
+  lore: "摸起來比水還冷 | Colder than the water it came from"
+  item: salmon
+  rarity: common
+  length: [8, 22]
+  place: [icy, snow]
+
+arctic_cod:
+  name: "北極鱈 | Arctic Cod"
+  lore: "血液裡有防凍劑 | Has antifreeze in its blood"
+  item: cod
+  rarity: common
+  length: [24, 70]
+  place: [icy]
+
+frost_pike:
+  name: "霜背狗魚 | Frostback Pike"
+  lore: "背鰭上的霜從來沒化過 | The frost on its back has never melted"
+  item: salmon
+  rarity: uncommon
+  length: [45, 130]
+  place: [icy, snow]
+
+halibut:
+  name: "大比目魚 | Halibut"
+  lore: "兩隻眼睛擠在同一邊，看得很專心 | Both eyes on one side. Very focused"
+  item: cod
+  rarity: uncommon
+  length: [60, 230]
+  place: [icy]
+
+icicle_gar:
+  name: "冰柱雀鱔 | Icicle Gar"
+  lore: "掛在屋簷下可以撐到春天 | Hangs from the eaves until spring"
+  item: salmon
+  model: blue_ice
+  rarity: rare
+  length: [50, 160]
+  place: [icy]
+
+narwhal_cousin:
+  name: "獨角鯨的遠房表弟 | Narwhal's Distant Cousin"
+  lore: "角是借的，要還 | The horn is borrowed and due back"
+  item: cod
+  model: pointed_dripstone
+  rarity: rare
+  length: [110, 340]
+  place: [icy]
+
+aurora_char:
+  name: "極光紅點鮭 | Aurora Char"
+  lore: "鱗片的顏色跟著天空一起變 | Its scales change along with the sky"
+  item: salmon
+  rarity: legendary
+  length: [60, 190]
+  place: [icy, snow]
+  time: night
+  weather: clear
+  glint: true
+
+
+# ---------- 海邊 Shores ----------
+
+sand_lance:
+  name: "沙鑽 | Sand Lance"
+  lore: "一緊張就把自己埋起來 | Buries itself when nervous"
+  item: cod
+  rarity: common
+  length: [8, 24]
+  place: [shore]
+
+mudskipper:
+  name: "彈塗魚 | Mudskipper"
+  lore: "走路來的 | It walked here"
+  item: cod
+  rarity: common
+  length: [7, 20]
+  place: [shore, swamp]
+
+flounder:
+  name: "比目魚 | Flounder"
+  lore: "躺平專家 | A professional at lying flat"
+  item: cod
+  rarity: common
+  length: [20, 58]
+  place: [shore]
+
+driftwood_bass:
+  name: "漂流木鱸 | Driftwood Bass"
+  lore: "假裝是木頭，已經三年了 | Has been pretending to be wood for three years"
+  item: cod
+  model: stick
+  rarity: uncommon
+  length: [28, 84]
+  place: [shore]
+
+message_bottle_fish:
+  name: "住在瓶子裡的魚 | Fish in a Bottle"
+  lore: "信呢？牠吃掉了 | The letter? It ate the letter"
+  item: salmon
+  model: glass_bottle
+  rarity: uncommon
+  length: [10, 30]
+  place: [shore]
+
+castle_keeper:
+  name: "沙堡守衛 | Sandcastle Guard"
+  lore: "漲潮的時候會很難過 | High tide makes it very sad"
+  item: tropical_fish
+  model: sandstone
+  rarity: rare
+  length: [14, 46]
+  place: [shore]
+  time: day
+
+tide_elder:
+  name: "潮汐老人 | Old Man Tide"
+  lore: "牠說漲就漲 | The tide comes in when it says so"
+  item: cod
+  rarity: legendary
+  length: [90, 270]
+  place: [shore]
+  glint: true
+
+
+# ---------- 河流 Rivers ----------
+
+silver_dace:
+  name: "銀鱗魚 | Silver Dace"
+  lore: "一次一群，很少單獨行動 | Never goes anywhere alone"
+  item: salmon
+  rarity: common
+  length: [12, 34]
+  place: [river, plains, forest]
+
+mud_loach:
+  name: "泥鰍 | Mud Loach"
+  lore: "握得越緊，跑得越快 | The tighter you hold, the faster it goes"
+  item: cod
+  rarity: common
+  length: [8, 24]
+  place: [swamp, jungle, river]
+
+ayu:
+  name: "香魚 | Sweetfish"
+  lore: "聞起來像小黃瓜，是真的 | It really does smell of cucumber"
+  item: salmon
+  rarity: common
+  length: [10, 30]
+  place: [river]
+
+crucian:
+  name: "鯽魚 | Crucian Carp"
+  lore: "刺很多，脾氣很好 | Many bones, gentle temper"
+  item: cod
+  rarity: common
+  length: [10, 36]
+  place: [river, swamp]
+
+trout:
+  name: "虹鱒 | Rainbow Trout"
+  lore: "往上游是有理由的，只是忘了 | There was a reason to swim upstream. It forgot"
+  item: salmon
+  rarity: uncommon
+  length: [25, 80]
+  place: [river, mountain]
+
+sakura_trout:
+  name: "櫻鱒 | Sakura Trout"
+  lore: "身上的斑點像落在水面的花瓣 | Spotted like petals on water"
+  item: salmon
+  rarity: uncommon
+  length: [20, 65]
+  place: [cherry, river]
+
+river_eel:
+  name: "河鰻 | River Eel"
+  lore: "去過很遠的地方，不想提 | Has been very far away and will not talk about it"
+  item: cod
+  rarity: uncommon
+  length: [40, 120]
+  place: [river]
+  time: night
+
+old_boot_carp:
+  name: "住在靴子裡的鯉魚 | Carp Living in a Boot"
+  lore: "靴子是租的 | The boot is rented"
+  item: salmon
+  model: leather_boots
+  rarity: rare
+  length: [18, 44]
+  place: [river, swamp]
+
+toll_catfish:
+  name: "收過路費的鯰魚 | Toll-Taking Catfish"
+  lore: "這段河是牠的 | This stretch of river is its own"
+  item: cod
+  model: gold_nugget
+  rarity: rare
+  length: [50, 170]
+  place: [river]
+
+river_god:
+  name: "河神的坐騎 | The River God's Mount"
+  lore: "今天沒載人 | Off duty today"
+  item: salmon
+  rarity: legendary
+  length: [100, 310]
+  place: [river]
+  glint: true
+
+
+# ---------- 平原草甸 Plains and meadows ----------
+
+bitterling:
+  name: "鰟鮍 | Bitterling"
+  lore: "很小，但是有七種顏色 | Tiny, with seven colors"
+  item: tropical_fish
+  rarity: common
+  length: [4, 11]
+  place: [plains]
+
+grass_carp:
+  name: "草魚 | Grass Carp"
+  lore: "吃素，但是體格很好 | Vegetarian, and very well built"
+  item: cod
+  rarity: common
+  length: [35, 110]
+  place: [plains]
+
+wheat_barb:
+  name: "麥穗魚 | Wheat Barb"
+  lore: "收成的時候特別多 | Shows up at harvest time"
+  item: salmon
+  model: wheat
+  rarity: common
+  length: [8, 26]
+  place: [plains]
+  time: day
+
+sunflower_bass:
+  name: "向日葵鱸 | Sunflower Bass"
+  lore: "整天都面向太陽 | Faces the sun all day"
+  item: tropical_fish
+  model: sunflower
+  rarity: uncommon
+  length: [22, 66]
+  place: [plains]
+  time: day
+  weather: clear
+
+ladybug_puffer:
+  name: "瓢蟲河豚 | Ladybug Puffer"
+  lore: "背上剛好七個點 | Exactly seven spots"
+  item: pufferfish
+  rarity: uncommon
+  length: [8, 26]
+  place: [plains]
+
+petal_koi:
+  name: "錦鯉將軍 | General Koi"
+  lore: "池塘裡的大家都聽牠的 | Everyone in the pond answers to it"
+  item: tropical_fish
+  rarity: rare
+  length: [40, 100]
+  place: [plains, cherry, jungle]
+
+cow_fish:
+  name: "乳牛魚 | Dairy Fish"
+  lore: "不要問牠奶從哪裡來 | Do not ask where the milk comes from"
+  item: cod
+  model: milk_bucket
+  rarity: rare
+  length: [30, 100]
+  place: [plains]
+
+scarecrow_pike:
+  name: "稻草人狗魚 | Scarecrow Pike"
+  lore: "站在水裡看田，已經很多年了 | Has watched the fields from the water for years"
+  item: salmon
+  model: carved_pumpkin
+  rarity: legendary
+  length: [80, 240]
+  place: [plains]
+  time: night
+  glint: true
+
+
+# ---------- 森林 Forests ----------
+
+leaf_fish:
+  name: "枯葉魚 | Leaf Fish"
+  lore: "秋天會認錯親戚 | Mistakes strangers for family in autumn"
+  item: cod
+  model: leaf_litter
+  rarity: common
+  length: [5, 14]
+  place: [forest]
+
+acorn_darter:
+  name: "橡實鏢鱸 | Acorn Darter"
+  lore: "會藏東西，也會忘記藏在哪 | Hides things, forgets where"
+  item: salmon
+  rarity: common
+  length: [4, 12]
+  place: [forest]
+
+birch_whitefish:
+  name: "白樺白魚 | Birch Whitefish"
+  lore: "站直的時候完全看不出來 | Invisible when standing straight"
+  item: cod
+  model: birch_log
+  rarity: common
+  length: [16, 46]
+  place: [forest]
+
+mushroom_carp:
+  name: "蕈菇鯉 | Mushroom Carp"
+  lore: "雨後會長大一點 | Grows a little after rain"
+  item: salmon
+  model: brown_mushroom
+  rarity: uncommon
+  length: [18, 58]
+  place: [forest, mushroom]
+
+fox_trout:
+  name: "狐鱒 | Fox Trout"
+  lore: "聰明到知道這是魚餌，但是牠餓了 | Clever enough to know it is bait. But hungry"
+  item: salmon
+  rarity: uncommon
+  length: [24, 72]
+  place: [forest]
+  time: night
+
+beehive_barb:
+  name: "蜂蜜鯽 | Honey Barb"
+  lore: "很甜，會黏手 | Sweet, and sticky"
+  item: tropical_fish
+  model: honeycomb
+  rarity: uncommon
+  length: [9, 28]
+  place: [forest]
+  time: day
+
+antler_sturgeon:
+  name: "鹿角鱘 | Antlered Sturgeon"
+  lore: "冬天會掉，春天再長 | Shed in winter, regrown by spring"
+  item: cod
+  rarity: rare
+  length: [80, 250]
+  place: [forest]
+
+forest_spirit:
+  name: "森之主 | Lord of the Forest"
+  lore: "牠離開的地方會長出苔蘚 | Moss grows wherever it has been"
+  item: salmon
+  model: oak_sapling
+  rarity: legendary
+  length: [30, 110]
+  place: [forest]
+  glint: true
+
+
+# ---------- 櫻花林 Cherry groves ----------
+
+petal_minnow:
+  name: "花瓣魚 | Petal Minnow"
+  lore: "風大的時候會被吹走 | Blows away on windy days"
+  item: tropical_fish
+  model: pink_petals
+  rarity: common
+  length: [3, 10]
+  place: [cherry]
+
+hanami_gudgeon:
+  name: "賞花鮈 | Hanami Gudgeon"
+  lore: "佔位子佔得很早 | Arrives early to save a spot"
+  item: salmon
+  rarity: common
+  length: [8, 22]
+  place: [cherry]
+  time: day
+
+sake_carp:
+  name: "微醺鯉 | Tipsy Carp"
+  lore: "游得歪歪的，但是很開心 | Swims crooked, but happily"
+  item: salmon
+  rarity: uncommon
+  length: [26, 80]
+  place: [cherry]
+  time: night
+
+paper_lantern_koi:
+  name: "燈籠錦鯉 | Paper Lantern Koi"
+  lore: "祭典結束了，牠還亮著 | The festival is over and it is still lit"
+  item: tropical_fish
+  model: lantern
+  rarity: rare
+  length: [34, 96]
+  place: [cherry]
+  time: night
+
+thousand_year_sakura:
+  name: "千年櫻鯛 | Thousand-Year Sakura Bream"
+  lore: "每年春天忘記一件事 | Forgets one thing every spring"
+  item: tropical_fish
+  model: cherry_sapling
+  rarity: legendary
+  length: [60, 180]
+  place: [cherry]
+  glint: true
+
+
+# ---------- 沼澤 Swamps ----------
+
+bog_minnow:
+  name: "泥沼小魚 | Bog Minnow"
+  lore: "視線不好，都用猜的 | Cannot see much. Mostly guesses"
+  item: cod
+  rarity: common
+  length: [4, 13]
+  place: [swamp]
+
+snakehead:
+  name: "鱧魚 | Snakehead"
+  lore: "離開水也能活，順便去散步 | Lives out of water, goes for walks"
+  item: cod
+  rarity: common
+  length: [28, 92]
+  place: [swamp]
+
+lily_gourami:
+  name: "睡蓮攀鱸 | Lily Gourami"
+  lore: "在葉子底下偷聽 | Eavesdrops from under the pads"
+  item: tropical_fish
+  model: lily_pad
+  rarity: uncommon
+  length: [10, 32]
+  place: [swamp]
+
+slime_eel:
+  name: "黏液鰻 | Slime Eel"
+  lore: "放下牠之後，牠還在你手上 | You put it down and it is still in your hand"
+  item: cod
+  model: slime_ball
+  rarity: uncommon
+  length: [30, 96]
+  place: [swamp]
+  time: night
+
+witch_kettle_fish:
+  name: "女巫鍋裡逃出來的魚 | Fish That Escaped the Cauldron"
+  lore: "差兩樣材料就煮好了 | Two ingredients short of being soup"
+  item: cod
+  model: cauldron
+  rarity: rare
+  length: [16, 54]
+  place: [swamp]
+
+root_guardian:
+  name: "紅樹根守衛 | Mangrove Root Warden"
+  lore: "數過每一條根 | Has counted every root"
+  item: salmon
+  model: mangrove_propagule
+  rarity: rare
+  length: [40, 130]
+  place: [swamp]
+
+swamp_oracle:
+  name: "沼澤占卜師 | Swamp Oracle"
+  lore: "牠早就知道今天會被你釣到 | It knew you would catch it today"
+  item: cod
+  rarity: legendary
+  length: [70, 230]
+  place: [swamp]
+  glint: true
+
+
+# ---------- 叢林 Jungles ----------
+
+jungle_archer:
+  name: "射水魚 | Archerfish"
+  lore: "會對你的臉噴水，準度很高 | Spits at your face with great accuracy"
+  item: tropical_fish
+  rarity: uncommon
+  length: [12, 40]
+  place: [jungle, swamp]
+
+piranha:
+  name: "食人魚 | Piranha"
+  lore: "其實比較喜歡水果 | Honestly prefers fruit"
+  item: tropical_fish
+  rarity: common
+  length: [12, 34]
+  place: [jungle]
+
+neon_tetra:
+  name: "霓虹燈魚 | Neon Tetra"
+  lore: "關燈之後還是看得到 | Visible with the lights off"
+  item: tropical_fish
+  rarity: common
+  length: [2, 6]
+  place: [jungle]
+
+bamboo_eel:
+  name: "竹節鰻 | Bamboo Eel"
+  lore: "一節一節的，可以數年紀 | Count the segments to learn its age"
+  item: cod
+  model: bamboo
+  rarity: common
+  length: [24, 78]
+  place: [jungle]
+
+melon_puffer:
+  name: "西瓜河豚 | Melon Puffer"
+  lore: "敲起來聲音很清脆 | Knock on it. Nice and ripe"
+  item: pufferfish
+  model: melon_slice
+  rarity: uncommon
+  length: [10, 34]
+  place: [jungle]
+
+arapaima:
+  name: "象魚 | Arapaima"
+  lore: "鱗片可以拿來當磨刀石 | Its scales would sharpen a knife"
+  item: salmon
+  rarity: rare
+  length: [120, 360]
+  place: [jungle]
+
+temple_idol_fish:
+  name: "神廟供奉的魚 | Temple Idol Fish"
+  lore: "被拜了很久，有點驕傲 | Worshipped for ages, and a bit smug"
+  item: cod
+  model: gold_ingot
+  rarity: rare
+  length: [24, 76]
+  place: [jungle]
+
+jaguar_catfish:
+  name: "豹紋王鯰 | Jaguar King Catfish"
+  lore: "整片叢林安靜下來的時候，就是牠來了 | When the jungle goes quiet, it is here"
+  item: cod
+  rarity: legendary
+  length: [90, 280]
+  place: [jungle]
+  time: night
+  glint: true
+
+
+# ---------- 乾熱地帶 Hot and dry lands ----------
+
+sand_loach:
+  name: "沙漠鰍 | Desert Loach"
+  lore: "上次下雨牠還記得，是大前年 | Remembers the last rain. It was years ago"
+  item: cod
+  model: sandstone
+  rarity: common
+  length: [7, 21]
+  place: [hot]
+
+cactus_puffer:
+  name: "仙人掌河豚 | Cactus Puffer"
+  lore: "兩種理由都不該摸 | Two good reasons not to touch it"
+  item: pufferfish
+  model: cactus
+  rarity: common
+  length: [8, 27]
+  place: [hot]
+
+lungfish:
+  name: "肺魚 | Lungfish"
+  lore: "可以睡到下次下雨 | Can sleep until it rains again"
+  item: cod
+  rarity: uncommon
+  length: [40, 130]
+  place: [hot]
+
+terracotta_tilapia:
+  name: "陶土吳郭魚 | Terracotta Tilapia"
+  lore: "烤過了，兩面都是 | Baked on both sides"
+  item: tropical_fish
+  model: terracotta
+  rarity: uncommon
+  length: [16, 52]
+  place: [hot]
+
+mirage_carp:
+  name: "海市蜃樓鯉 | Mirage Carp"
+  lore: "走近一點，牠就在更遠的地方 | Step closer and it is farther away"
+  item: salmon
+  rarity: rare
+  length: [30, 96]
+  place: [hot]
+  time: day
+  weather: clear
+
+pharaoh_perch:
+  name: "法老鱸 | Pharaoh's Perch"
+  lore: "陪葬的，後來自己跑出來 | Buried with the king. Let itself out"
+  item: cod
+  model: gold_block
+  rarity: rare
+  length: [60, 190]
+  place: [hot]
+
+buried_sun:
+  name: "沉在沙裡的太陽 | The Sun Under the Sand"
+  lore: "晚上牠就睡了，所以天才會黑 | It sleeps at night. That is why it gets dark"
+  item: tropical_fish
+  model: blaze_powder
+  rarity: legendary
+  length: [50, 170]
+  place: [hot]
+  time: day
+  glint: true
+
+
+# ---------- 雪地 Snowy lands ----------
+
+snow_sculpin:
+  name: "雪球杜父魚 | Snowball Sculpin"
+  lore: "圓的，滾得比游得快 | Round. Rolls faster than it swims"
+  item: cod
+  model: snowball
+  rarity: common
+  length: [6, 18]
+  place: [snow]
+
+mitten_grayling:
+  name: "手套茴魚 | Mitten Grayling"
+  lore: "只有一隻，另一隻不見了 | There is only one. The other got lost"
+  item: salmon
+  rarity: common
+  length: [18, 52]
+  place: [snow]
+
+snow_globe_fish:
+  name: "雪花球裡的魚 | Snow Globe Fish"
+  lore: "搖一搖牠會生氣 | Shaking it makes it angry"
+  item: tropical_fish
+  model: glass
+  rarity: uncommon
+  length: [6, 20]
+  place: [snow]
+
+yeti_catfish:
+  name: "雪怪鯰 | Yeti Catfish"
+  lore: "只有模糊的照片 | Only blurry photos exist"
+  item: cod
+  model: white_wool
+  rarity: rare
+  length: [70, 220]
+  place: [snow]
+
+hibernating_bass:
+  name: "還在冬眠的鱸魚 | Still-Hibernating Bass"
+  lore: "拜託小聲一點 | Please keep it down"
+  item: salmon
+  rarity: rare
+  length: [40, 120]
+  place: [snow]
+  time: night
+
+winter_monarch:
+  name: "冬之王 | Winter Monarch"
+  lore: "牠一走，雪就開始融 | When it leaves, the thaw begins"
+  item: salmon
+  model: diamond
+  rarity: legendary
+  length: [90, 280]
+  place: [snow]
+  glint: true
+
+
+# ---------- 高山 Mountains ----------
+
+stream_sculpin:
+  name: "溪哥 | Stream Chub"
+  lore: "住得越高，水越好喝 | The higher you live, the better the water"
+  item: cod
+  rarity: common
+  length: [5, 16]
+  place: [mountain]
+
+cliff_goby:
+  name: "攀岩蝦虎 | Climbing Goby"
+  lore: "爬瀑布當運動 | Climbs waterfalls for exercise"
+  item: cod
+  model: stone
+  rarity: common
+  length: [4, 14]
+  place: [mountain]
+
+cloud_trout:
+  name: "雲霧鱒 | Cloud Trout"
+  lore: "分不清楚哪邊是水，哪邊是雲 | Cannot tell water from cloud"
+  item: salmon
+  rarity: uncommon
+  length: [24, 76]
+  place: [mountain]
+
+goat_fish:
+  name: "山羊魚 | Goatfish"
+  lore: "有鬍子，也會撞人 | Has a beard, and headbutts"
+  item: cod
+  model: goat_horn
+  rarity: uncommon
+  length: [18, 56]
+  place: [mountain]
+
+echo_char:
+  name: "回音鮭 | Echo Char"
+  lore: "叫牠一聲，牠會晚一點回你 | Call it and it answers a little late"
+  item: salmon
+  rarity: rare
+  length: [36, 110]
+  place: [mountain]
+
+emerald_scale:
+  name: "翡翠鱗 | Emerald Scale"
+  lore: "村民看到牠會很激動 | Villagers get very excited about it"
+  item: cod
+  model: emerald
+  rarity: rare
+  length: [20, 70]
+  place: [mountain]
+
+sky_carp:
+  name: "快要變成龍的鯉魚 | Carp Almost a Dragon"
+  lore: "還差一座瀑布 | One waterfall to go"
+  item: salmon
+  rarity: legendary
+  length: [110, 330]
+  place: [mountain]
+  glint: true
+
+
+# ---------- 洞穴 Caves ----------
+
+blind_tetra:
+  name: "盲眼燈魚 | Blind Cave Tetra"
+  lore: "不用眼睛，也不會迷路 | No eyes, and never lost"
+  item: cod
+  rarity: common
+  length: [4, 12]
+  place: [cave]
+
+moss_loach:
+  name: "苔蘚鰍 | Moss Loach"
+  lore: "很久沒動，就長滿了 | It sat still for a while"
+  item: cod
+  model: moss_block
+  rarity: common
+  length: [8, 25]
+  place: [cave]
+
+glowberry_fish:
+  name: "發光漿果魚 | Glow Berry Fish"
+  lore: "不要跟真的漿果放在一起 | Do not store with actual berries"
+  item: tropical_fish
+  model: glow_berries
+  rarity: uncommon
+  length: [6, 20]
+  place: [cave]
+
+dripstone_gar:
+  name: "鐘乳雀鱔 | Dripstone Gar"
+  lore: "一百年長一公分，牠很有耐心 | Grows one centimeter a century. Patient"
+  item: cod
+  model: dripstone_block
+  rarity: uncommon
+  length: [40, 125]
+  place: [cave]
+
+sulfur_eel:
+  name: "硫磺鰻 | Sulfur Eel"
+  lore: "味道不是牠的錯 | The smell is not its fault"
+  item: cod
+  rarity: uncommon
+  length: [30, 100]
+  place: [sulfur]
+
+amethyst_tang:
+  name: "紫晶刺尾魚 | Amethyst Tang"
+  lore: "游過去的時候叮叮噹噹 | Chimes as it swims by"
+  item: tropical_fish
+  model: amethyst_shard
+  rarity: rare
+  length: [14, 44]
+  place: [cave]
+
+axolotl_dad:
+  name: "美西螈他爸 | The Axolotl's Dad"
+  lore: "不像吧 | No resemblance at all"
+  item: tropical_fish
+  model: axolotl_bucket
+  rarity: rare
+  length: [10, 30]
+  place: [cave]
+
+sculk_lurker:
+  name: "幽匿潛伏者 | Sculk Lurker"
+  lore: "不要出聲 | Do not make a sound"
+  item: cod
+  model: sculk
+  rarity: legendary
+  length: [60, 210]
+  place: [cave]
+  glint: true
+
+
+# ---------- 陰森地帶 Dark places ----------
+
+pale_blindfish:
+  name: "蒼白盲魚 | Pale Blindfish"
+  lore: "沒有眼睛，但牠知道你在這裡 | No eyes, but it knows you are here"
+  item: cod
+  rarity: rare
+  length: [20, 70]
+  place: [dark, cave]
+
+shade_carp:
+  name: "影子鯉 | Shade Carp"
+  lore: "本體在別的地方 | The real one is somewhere else"
+  item: cod
+  rarity: common
+  length: [14, 44]
+  place: [dark]
+
+resin_minnow:
+  name: "樹脂小魚 | Resin Minnow"
+  lore: "卡住過一次，後來就喜歡上了 | Got stuck once and came to enjoy it"
+  item: salmon
+  model: resin_clump
+  rarity: common
+  length: [4, 13]
+  place: [dark]
+
+bone_pike:
+  name: "骨頭狗魚 | Bone Pike"
+  lore: "很瘦，但是很開朗 | Thin, but cheerful"
+  item: cod
+  model: bone
+  rarity: uncommon
+  length: [40, 120]
+  place: [dark]
+  time: night
+
+whispering_eel:
+  name: "耳語鰻 | Whispering Eel"
+  lore: "牠在講你的事 | It is talking about you"
+  item: cod
+  rarity: uncommon
+  length: [34, 108]
+  place: [dark]
+
+eyeblossom_koi:
+  name: "眼眸花錦鯉 | Eyeblossom Koi"
+  lore: "白天是閉著的 | Closed during the day"
+  item: tropical_fish
+  model: open_eyeblossom
+  rarity: rare
+  length: [26, 82]
+  place: [dark]
+  time: night
+
+mansion_heir:
+  name: "林間府邸的繼承人 | Heir to the Woodland Mansion"
+  lore: "房子有點漏水，牠很滿意 | The house leaks. It is delighted"
+  item: cod
+  rarity: legendary
+  length: [80, 240]
+  place: [dark]
+  glint: true
+
+
+# ---------- 蘑菇島 Mushroom fields ----------
+
+spore_puffer:
+  name: "孢子河豚 | Spore Puffer"
+  lore: "打噴嚏會長出東西 | Things grow where it sneezes"
+  item: pufferfish
+  model: red_mushroom
+  rarity: common
+  length: [7, 23]
+  place: [mushroom]
+
+mooshroom_fish:
+  name: "蘑菇牛魚 | Mooshroom Fish"
+  lore: "可以剪毛，但是沒有毛 | Can be sheared, though it has no wool"
+  item: cod
+  model: mushroom_stew
+  rarity: uncommon
+  length: [24, 80]
+  place: [mushroom]
+
+castaway_cod:
+  name: "荒島漂流鱈 | Castaway Cod"
+  lore: "在這裡住很久了，不想被救 | Has lived here for years. Does not want rescuing"
+  item: cod
+  model: filled_map
+  rarity: rare
+  length: [30, 90]
+  place: [mushroom]
+
+mycelium_emperor:
+  name: "菌絲大帝 | Mycelium Emperor"
+  lore: "整座島都是牠的一部分 | The whole island is part of it"
+  item: salmon
+  rarity: legendary
+  length: [70, 220]
+  place: [mushroom]
+  glint: true
+
+
+# ---------- 怪東西，哪裡都可能釣到 Oddballs, anywhere ----------
+
+fried_fish:
+  name: "已經煎好的魚 | Pre-Fried Fish"
+  lore: "釣上來的時候就這樣了 | It was like this when it came up"
+  item: cooked_salmon
+  rarity: rare
+  length: [20, 60]
+  place: [odd]
+
+upside_cod:
+  name: "游反的鱈魚 | Backwards Cod"
+  lore: "牠覺得是大家游反了 | Thinks everyone else is backwards"
+  item: cod
+  rarity: uncommon
+  length: [20, 70]
+  place: [odd]
+
+invisible_fish:
+  name: "隱形魚 | Invisible Fish"
+  lore: "你確定有釣到嗎 | Are you sure you caught something"
+  item: cod
+  model: light_gray_stained_glass_pane
+  rarity: uncommon
+  length: [10, 40]
+  place: [odd]
+
+cardboard_fish:
+  name: "紙板做的魚 | Cardboard Fish"
+  lore: "有人花了不少時間 | Somebody put real time into this"
+  item: cod
+  model: paper
+  rarity: uncommon
+  length: [15, 50]
+  place: [odd]
+
+rubber_duck:
+  name: "黃色小鴨 | Rubber Duck"
+  lore: "不是魚，但是牠很堅持 | Not a fish. It insists otherwise"
+  item: cod
+  model: yellow_wool
+  rarity: rare
+  length: [8, 20]
+  place: [odd]
+
+business_fish:
+  name: "在上班的魚 | Fish at Work"
+  lore: "現在不方便講話 | Cannot talk right now"
+  item: salmon
+  model: writable_book
+  rarity: rare
+  length: [25, 75]
+  place: [odd]
+
+your_other_sock:
+  name: "你不見的那隻襪子 | Your Missing Sock"
+  lore: "原來在這裡 | So this is where it went"
+  item: cod
+  model: white_carpet
+  rarity: rare
+  length: [12, 30]
+  place: [odd]
+
+fish_with_hat:
+  name: "戴帽子的魚 | Fish with a Hat"
+  lore: "帽子不賣 | The hat is not for sale"
+  item: salmon
+  model: leather_helmet
+  rarity: rare
+  length: [22, 66]
+  place: [odd]
+
+developer_fish:
+  name: "沒做完的魚 | Unfinished Fish"
+  lore: "待辦：補上說明 | TODO: write a description"
+  item: cod
+  model: command_block
+  rarity: legendary
+  length: [40, 130]
+  place: [odd]
+  glint: true
+
+
+# ---------- 終界 The End ----------
 
 void_minnow:
   name: "虛空小魚 | Void Minnow"
@@ -258,16 +1354,43 @@ void_minnow:
   item: cod
   rarity: common
   length: [5, 20]
-  world: end
+  place: [end]
+
+pearl_goby:
+  name: "珍珠蝦虎 | Pearl Goby"
+  lore: "丟出去之後，換你在牠的位置 | Throw it and you trade places"
+  item: cod
+  model: ender_pearl
+  rarity: common
+  length: [4, 15]
+  place: [end]
+
+endstone_flounder:
+  name: "終界石比目魚 | End Stone Flounder"
+  lore: "躺在那裡一萬年，沒人發現 | Lay there ten thousand years unnoticed"
+  item: cod
+  model: end_stone
+  rarity: common
+  length: [18, 56]
+  place: [end]
 
 chorus_puffer:
   name: "歌萊河豚 | Chorus Puffer"
   lore: "受到驚嚇會出現在別的地方 | Shows up somewhere else when startled"
-  item: tropical_fish
+  item: pufferfish
   model: chorus_fruit
   rarity: uncommon
   length: [14, 48]
-  world: end
+  place: [end]
+
+shulker_bass:
+  name: "界伏鱸 | Shulker Bass"
+  lore: "殼裡還裝著你的東西 | Your stuff is still in its shell"
+  item: cod
+  model: shulker_shell
+  rarity: uncommon
+  length: [20, 64]
+  place: [end]
 
 ender_oarfish:
   name: "終界帶魚 | Ender Oarfish"
@@ -275,7 +1398,16 @@ ender_oarfish:
   item: cod
   rarity: rare
   length: [150, 520]
-  world: end
+  place: [end]
+
+elytra_ray:
+  name: "鞘翅魟 | Elytra Ray"
+  lore: "滑翔比游泳拿手 | Better at gliding than swimming"
+  item: salmon
+  model: elytra
+  rarity: rare
+  length: [60, 190]
+  place: [end]
 
 dragon_fry:
   name: "龍門前的小魚 | Fry Before the Dragon Gate"
@@ -283,5 +1415,5 @@ dragon_fry:
   item: salmon
   rarity: legendary
   length: [40, 130]
-  world: end
+  place: [end]
   glint: true

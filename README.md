@@ -23,7 +23,7 @@
 
 **釣得到什麼**
 
-- 29 種特殊魚：看地點、時間、天氣，每條都有體長
+- 153 種特殊魚：每種地形都有自己的魚，也看時間和天氣，每條都有體長
 - 20 種威脅：TNT、沒有人的靴子、電鰻、海妖的歌、深海巨物……
 - 17 種驚喜：瓶中信、魚群、偷魚賊、漁夫的便當……
 - 13 種離譜的東西：苦力怕團體票、超巨大河豚、另一個你……
@@ -31,8 +31,9 @@
 **圖鑑**
 
 - 打 `/fishing` 翻開一本書，記錄你釣過最大的、遇過的每件事
-- 沒釣過的會提示哪裡找得到
-- 收集到 5、10、20 種和全部都有獎勵
+- 照地點分章，沒釣過的會提示哪裡找得到
+- 打 `/fishing here` 看現在腳下這裡釣得到什麼
+- 收集到 10、25、50、80、120 種和全部都有獎勵
 
 ![圖鑑 Fishing book](docs/book.png)
 
@@ -63,6 +64,7 @@
 | 指令 | 用途 |
 | --- | --- |
 | `/fishing` | 翻開圖鑑 |
+| `/fishing here` | 這裡現在釣得到什麼 |
 | `/fishing top` | 全服最大紀錄 |
 
 管理員（權限 `fishing.admin`，預設是 OP）：
@@ -79,7 +81,7 @@
 
 - `config.yml`：機率、傷害、開關，看這個就夠了
 - `fish.yml`、`events.yml`、`trades.yml`：魚、奇遇、魚販，照格式就能加自己的
-- `advanced.yml`：魚餌、瓶中信、圖鑑獎勵、文字
+- `advanced.yml`：地點、魚餌、瓶中信、圖鑑獎勵、文字
 
 更多說明：[魚和奇遇總表](docs/ITEMS.md)、[自訂說明](docs/CUSTOMIZE.md)、[更新紀錄](CHANGELOG.md)
 
@@ -98,7 +100,7 @@ Nothing from vanilla fishing is removed. Everything here comes on top. Players i
 
 **What you can catch**
 
-- 29 special fish that depend on place, time and weather, each with its own length
+- 153 special fish. Every kind of terrain has its own, some only at certain times or weather, each with its own length
 - 20 threats: TNT, empty boots, an electric eel, a siren song, a giant of the deep...
 - 17 surprises: a letter in a bottle, a fish school, a fish thief, a fisher's lunch...
 - 13 absurdities: a creeper group ticket, a gigantic pufferfish, another you...
@@ -106,8 +108,9 @@ Nothing from vanilla fishing is removed. Everything here comes on top. Players i
 **The fishing book**
 
 - `/fishing` opens a book with your biggest catches and everything you have met
-- Fish you have not caught show a hint about where to look
-- Rewards at 5, 10, 20 and all kinds
+- Split by place, with hints for fish you have not caught
+- `/fishing here` shows what is biting where you stand
+- Rewards at 10, 25, 50, 80, 120 and all kinds
 
 **Safe for your builds**
 
@@ -136,6 +139,7 @@ To update, replace the jar and restart. Settings update themselves and keep your
 | Command | What it does |
 | --- | --- |
 | `/fishing` | Open your book |
+| `/fishing here` | What bites where you stand |
 | `/fishing top` | Server records |
 
 For admins (permission `fishing.admin`, ops by default):
@@ -152,6 +156,6 @@ Remove the `fishing.use` permission from anyone who should only get vanilla catc
 
 - `config.yml`: chances, damage and switches, enough for most servers
 - `fish.yml`, `events.yml`, `trades.yml`: add your own fish, events and trades
-- `advanced.yml`: bait, letters, book rewards and texts
+- `advanced.yml`: places, bait, letters, book rewards and texts
 
 More: [fish and events](docs/ITEMS.md), [customizing](docs/CUSTOMIZE.md), [changelog](CHANGELOG.md)

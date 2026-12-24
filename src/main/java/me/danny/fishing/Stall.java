@@ -14,7 +14,6 @@ import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.MerchantRecipe;
 
 import java.util.ArrayList;
-import java.util.Collections;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -45,8 +44,7 @@ final class Stall implements Listener {
         boolean sea = e.getTheme() != null && e.getTheme().matches(".*(ocean|beach|river|swamp|mangrove).*");
         sold.clear();
         ConfigurationSection c = plugin.trades;
-        List<Fish> liked = plugin.fish.values().stream().filter(f -> f.rarity() == Fish.Rarity.COMMON || f.rarity() == Fish.Rarity.UNCOMMON).toList();
-        Fish want = liked.isEmpty() ? null : liked.get(rng.nextInt(liked.size()));
+        Fish want = choose(rng.nextInt(3) == 0 ? Fish.Rarity.UNCOMMON : Fish.Rarity.COMMON);
         wanted = want == null ? null : want.id();
         plugin.data.set("wanted", wanted);
         plugin.changed = true;
@@ -84,6 +82,15 @@ final class Stall implements Listener {
         return r;
     }
 
+    /** 魚種太多，隨便挑會湊不到。大多從全服最近釣過的裡面挑。 */
+    private Fish choose(Fish.Rarity rarity) {
+        List<Fish> all = plugin.fish.values().stream().filter(f -> f.rarity() == rarity).toList();
+        java.util.Set<String> recent = plugin.records.recent();
+        List<Fish> known = all.stream().filter(f -> recent.contains(f.id())).toList();
+        if (!known.isEmpty() && rng.nextDouble() * 100 < plugin.trades.getDouble("recent-share", 80)) all = known;
+        return all.isEmpty() ? null : all.get(rng.nextInt(all.size()));
+    }
+
     private ItemStack cost(String text, Fish want) {
         String[] p = text.split("\\s+");
         int n = p.length > 1 ? Integer.parseInt(p[1]) : 1;
@@ -92,10 +99,9 @@ final class Stall implements Listener {
         else if (p[0].startsWith("fish:")) i = plugin.items.fish(plugin.fish.get(p[0].substring(5)));
         else {
             Fish.Rarity rarity = Fish.Rarity.valueOf(p[0].toUpperCase(java.util.Locale.ROOT));
-            List<Fish> pool = new ArrayList<>(plugin.fish.values().stream().filter(f -> f.rarity() == rarity).toList());
-            Collections.shuffle(pool, rng);
-            if (pool.isEmpty()) throw new IllegalArgumentException("沒有這種稀有度的魚｜no fish of this rarity");
-            i = plugin.items.fish(want != null ? want : pool.get(0));
+            Fish f = want != null ? want : choose(rarity);
+            if (f == null) throw new IllegalArgumentException("沒有這種稀有度的魚｜no fish of this rarity");
+            i = plugin.items.fish(f);
             if (want != null) n = (n + 1) / 2;
         }
         i.setAmount(Math.max(1, Math.min(i.getMaxStackSize(), n)));

@@ -1,5 +1,16 @@
 # 更新紀錄 Changelog
 
+## 1.1.0
+- 特殊魚 29 → 153 種，海洋、深海、河流、沼澤、叢林、沙漠、雪地、高山、洞穴、蘑菇島、終界……每種地形都有自己的魚
+- 原本的 29 種都還在，圖鑑和紀錄不受影響
+- 當地的魚比較容易釣到，走到不同地方釣才湊得齊
+- 圖鑑改成照地點分章，並多一頁「這裡現在釣得到」，也可以打 `/fishing here`
+- 收集獎勵改成 10、25、50、80、120 種和全部
+- 魚販大多要大家最近釣到的魚，需要的數量變少，每趟多擺 2 樣
+- 新的 `place` 寫法和 `advanced.yml` 的 `places`：加魚更簡單，也能放資料包的生態域
+
+Special fish go from 29 to 153, with their own species for every kind of terrain. The book is now split by place and shows what is biting where you stand. Rewards at 10, 25, 50, 80, 120 and all kinds. The fishmonger mostly asks for fish caught lately. Adding fish is easier with `place`.
+
 ## 1.0.0
 - 第一版：29 種特殊魚、20 種威脅、17 種驚喜、13 種離譜的東西
 - 原版漁獲完全不變，這些都是額外多出來的

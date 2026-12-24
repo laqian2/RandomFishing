@@ -14,6 +14,7 @@ Texts are written "Chinese | English" and `language` in `config.yml` picks a sid
 | 魚的名字、大小、哪裡釣 Fish names, sizes, places | `fish.yml` |
 | 威脅、驚喜、離譜 Threats, surprises, absurdities | `events.yml` |
 | 魚販換什麼 What the fishmonger trades | `trades.yml` |
+| 地點和圖鑑章節 Places and book chapters | `advanced.yml` → `places` |
 | 魚餌、瓶中信、圖鑑獎勵 Bait, letters, book rewards | `advanced.yml` |
 | 稀有度機率、怪物數量上限 Rarity odds, mob limits | `advanced.yml` |
 | 聊天文字 Chat messages | `advanced.yml` → `messages` |
@@ -27,12 +28,26 @@ A broken entry is skipped and the console says which one and why. Add `enabled: 
 my_fish:
   name: "我的魚 | My Fish"
   lore: "牠是我的 | It is mine"
-  hint: "只有沙漠 | Deserts only"
   item: cod
   rarity: rare
   length: [30, 90]
-  where: [desert]
+  place: [hot]
 ```
+
+`place` 是 `advanced.yml` 裡 `places` 的代號，可以寫好幾個。圖鑑會自動放進那一章，也會自動寫出哪裡釣得到。
+`place` uses the ids under `places` in `advanced.yml`, one or more. The book files it in that chapter and writes the hint for you.
+
+想加新地點，例如資料包的生態域 To add a place, such as a datapack biome:
+
+```yaml
+places:
+  volcano:
+    name: "火山 | Volcano"
+    biomes: [volcanic_crater, ".*lava.*"]
+```
+
+只有一種魚要特別的地方，也可以直接寫 `where: [desert]`，提示用 `hint` 寫。
+For a one-off spot, `where: [desert]` works too, with `hint` for the text.
 
 全部欄位寫在 `fish.yml` 最上面。Every field is explained at the top of `fish.yml`.
 

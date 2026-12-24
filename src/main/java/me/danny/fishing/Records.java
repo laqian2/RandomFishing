@@ -6,8 +6,11 @@ import org.bukkit.configuration.file.YamlConfiguration;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
 
+import java.util.ArrayList;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 
 /** 圖鑑和最大紀錄，存在 data.yml。 */
 final class Records {
@@ -35,8 +38,15 @@ final class Records {
             }
         }
         plugin.changed = true;
+        // 魚販照這個決定要收什麼
+        List<String> lately = new ArrayList<>(data.getStringList("recent"));
+        lately.add(f.id());
+        data.set("recent", lately.size() > 80 ? new ArrayList<>(lately.subList(lately.size() - 80, lately.size())) : lately);
         if (fresh) collect(p);
     }
+
+    /** 全服最近 80 條裡有的魚種。 */
+    Set<String> recent() { return new HashSet<>(data.getStringList("recent")); }
 
     /** 遇到一次威脅、驚喜或離譜。 */
     void met(Player p, Happening h) {

@@ -37,6 +37,7 @@ public final class FishingPlugin extends JavaPlugin implements Listener {
 
     final Random rng = new Random();
     final Map<String, Fish> fish = new LinkedHashMap<>();
+    final Map<String, Fish.Place> places = new LinkedHashMap<>();
     final Map<String, Happening> happenings = new LinkedHashMap<>();
     final Updates updates = new Updates(this);
     YamlConfiguration data;
@@ -143,10 +144,13 @@ public final class FishingPlugin extends JavaPlugin implements Listener {
         settings = all;
         Text.load(settings.getString("language", "zh_tw"), settings.getConfigurationSection("messages"));
         trades = read("trades.yml");
+        places.clear();
+        ConfigurationSection spots = settings.getConfigurationSection("places");
+        if (spots != null) each("advanced.yml > places", spots, (id, s) -> places.put(id, Fish.Place.parse(id, s)));
         fish.clear();
         happenings.clear();
         each("fish.yml", read("fish.yml"), (id, s) -> {
-            Fish f = Fish.parse(id, s);
+            Fish f = Fish.parse(id, s, places);
             // 實際做一次，寫錯的在這裡就會發現
             items.fish(f, f.max());
             fish.put(id, f);
@@ -198,7 +202,10 @@ public final class FishingPlugin extends JavaPlugin implements Listener {
         if (java.util.Arrays.stream(w).sum() <= 0) return null;
         Fish.Rarity r = Fish.Rarity.values()[pick(w, rng)];
         List<Fish> same = pool.stream().filter(f -> f.rarity() == r).toList();
-        return same.isEmpty() ? null : same.get(rng.nextInt(same.size()));
+        if (same.isEmpty()) return null;
+        // 當地的魚優先，不然走到哪都是同一批
+        double here = at == null ? 1 : settings.getDouble("local-bonus", 3);
+        return same.get(pick(same.stream().mapToDouble(f -> f.local() ? here : 1).toArray(), rng));
     }
 
     Happening happens(Happening.Kind kind, Fish.Spot at, Random rng) {
@@ -247,8 +254,11 @@ public final class FishingPlugin extends JavaPlugin implements Listener {
         Player p = s instanceof Player x ? x : null;
         switch (what) {
             case "book" -> {
-                if (p != null) new Book(this).open(p);
+                if (p != null) new Book(this).open(p, args.length > 1 ? args[1].toLowerCase(Locale.ROOT) : null);
                 else records.top(s);
+            }
+            case "here" -> {
+                if (p != null) new Book(this).open(p, "here");
             }
             case "top" -> records.top(s);
             case "test" -> {
@@ -289,7 +299,7 @@ public final class FishingPlugin extends JavaPlugin implements Listener {
         boolean admin = s.hasPermission("fishing.admin");
         List<String> out = new ArrayList<>();
         if (args.length == 1) {
-            out.addAll(List.of("top", "help"));
+            out.addAll(List.of("here", "top", "help"));
             if (admin) out.addAll(List.of("test", "give", "reload"));
         } else if (args.length == 2 && admin) {
             if (args[0].equalsIgnoreCase("test")) out.addAll(happenings.keySet());

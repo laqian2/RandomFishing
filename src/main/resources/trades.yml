@@ -8,8 +8,8 @@
 # Each visit draws a few of these. He also picks one fish he really wants, at half the amount
 #
 # take    要交的東西  What he takes
-#         common 4 是「隨機一種普通魚 4 條」，也能寫 fish:moonfish 2、scale 3，兩樣用 + 接
-#         common 4 means 4 of one random common fish. Also fish:moonfish 2, scale 3. Join two with +
+#         common 3 是「隨機一種普通魚 3 條」，也能寫 fish:moonfish 2、scale 3，兩樣用 + 接
+#         common 3 means 3 of one random common fish. Also fish:moonfish 2, scale 3. Join two with +
 # give    換到的東西，用 / 隔開代表隨機一樣  What you get, / picks one at random
 #         caravan:box 是商團的商品：items 資料夾的類別、lucky-bag、gear rare
 #         caravan:box is a caravan item: any category from its items folder, lucky-bag, or gear rare
@@ -19,36 +19,40 @@
 
 name: "魚販 | Fishmonger"
 # 每趟擺幾樣，海邊主題再多幾樣  Offers per visit, plus extra by the sea
-offers: 10
+offers: 12
 offers-by-the-sea: 3
+
+# 魚種很多，所以他大多要大家最近釣到的魚（%）。0 就是完全隨機
+# With so many kinds, he mostly asks for fish people caught lately (%). 0 for fully random
+recent-share: 80
 
 trades:
   # 普通魚：魚餌和小東西  Common: bait and small things
-  - {take: common 3, give: "bait:big 3", times: 4, weight: 16}
-  - {take: common 3, give: "bait:lucky 3", times: 4, weight: 14}
-  - {take: common 4, give: "bait:rare 3", times: 4, weight: 14}
-  - {take: common 3, give: "bait:blood 4", times: 4, weight: 12}
-  - {take: common 5, give: "nautilus_shell 2", times: 3}
+  - {take: common 2, give: "bait:big 3", times: 4, weight: 16}
+  - {take: common 2, give: "bait:lucky 3", times: 4, weight: 14}
+  - {take: common 3, give: "bait:rare 3", times: 4, weight: 14}
+  - {take: common 2, give: "bait:blood 4", times: 4, weight: 12}
+  - {take: common 3, give: "nautilus_shell 2", times: 3}
   - {take: common 3, give: "caravan:food / caravan:snack", times: 3, weight: 12}
-  - {take: common 4, give: "caravan:toss", times: 3}
-  - {take: common 4, give: "experience_bottle 12", times: 3}
-  - {take: common 4, give: "turtle_scute 3", times: 2, sea: true}
+  - {take: common 3, give: "caravan:toss", times: 3}
+  - {take: common 3, give: "experience_bottle 12", times: 3}
+  - {take: common 3, give: "turtle_scute 3", times: 2, sea: true}
 
   # 少見魚：難找的原版物品和盲盒  Uncommon: hard-to-find vanilla items and blind boxes
   - {take: uncommon 2, give: "sponge 3", times: 2, weight: 12}
   - {take: uncommon 2, give: "caravan:box", times: 3, weight: 16}
   - {take: uncommon 2, give: "caravan:hat / caravan:fake / caravan:sound", times: 2}
-  - {take: uncommon 3, give: "coast_armor_trim_smithing_template / tide_armor_trim_smithing_template / dune_armor_trim_smithing_template / wild_armor_trim_smithing_template / sentry_armor_trim_smithing_template", times: 1}
+  - {take: uncommon 2, give: "coast_armor_trim_smithing_template / tide_armor_trim_smithing_template / dune_armor_trim_smithing_template / wild_armor_trim_smithing_template / sentry_armor_trim_smithing_template", times: 1}
   - {take: uncommon 2, give: "music_disc_creator_music_box / music_disc_relic / music_disc_otherside / music_disc_mellohi / music_disc_far / music_disc_stal", times: 1}
   - {take: uncommon 2, give: "caravan:brew", times: 2}
   - {take: uncommon 1, give: "bait:odd 2", times: 2, weight: 8}
-  - {take: uncommon 3, give: "trident", times: 1, weight: 8, sea: true}
+  - {take: uncommon 2, give: "trident", times: 1, weight: 8, sea: true}
 
   # 稀有魚：商團的好東西  Rare: the good stuff
   - {take: rare 1, give: "caravan:charm", times: 1, weight: 12}
   - {take: rare 1, give: "caravan:horse / caravan:baby", times: 1}
   - {take: rare 1, give: "caravan:lucky-bag", times: 2, weight: 12}
-  - {take: rare 2, give: "caravan:gear rare", times: 1, weight: 8}
+  - {take: rare 1, give: "caravan:gear rare", times: 1, weight: 6}
   - {take: rare 1, give: "heart_of_the_sea", times: 1, weight: 8, sea: true}
 
   # 傳說魚  Legendary

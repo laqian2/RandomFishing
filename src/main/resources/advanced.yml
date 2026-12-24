@@ -2,6 +2,74 @@
 # Advanced settings. Texts are written "Chinese | English" and the language in config.yml picks one side
 
 
+# 地點：fish.yml 的 place 用的就是這些代號，也是圖鑑的章節。可以自己加，例如把資料包的生態域加進來
+# Places: fish.yml refers to these ids, and each is a chapter in the book. Add your own, such as datapack biomes
+# biomes 可寫 .* 代表任何字，不寫就是整個世界｜.* matches anything. Leave out for the whole world
+places:
+  ocean:
+    name: "海洋 | Oceans"
+    biomes: [".*ocean"]
+  deep:
+    name: "深海 | Deep oceans"
+    biomes: ["deep_.*ocean"]
+  warm:
+    name: "溫暖的海 | Warm seas"
+    biomes: [".*warm_ocean"]
+  icy:
+    name: "寒冷的海 | Icy seas"
+    biomes: [".*cold_ocean", ".*frozen_ocean", frozen_river]
+  shore:
+    name: "海邊 | Shores"
+    biomes: [beach, snowy_beach, stony_shore]
+  river:
+    name: "河流 | Rivers"
+    biomes: [river, frozen_river]
+  swamp:
+    name: "沼澤 | Swamps"
+    biomes: [swamp, mangrove_swamp]
+  plains:
+    name: "平原和草甸 | Plains and meadows"
+    biomes: [plains, sunflower_plains, meadow, flower_forest]
+  forest:
+    name: "森林 | Forests"
+    biomes: [forest, flower_forest, birch_forest, dappled_forest, "old_growth_.*", taiga, snowy_taiga, windswept_forest]
+  cherry:
+    name: "櫻花林 | Cherry groves"
+    biomes: [cherry_grove]
+  jungle:
+    name: "叢林 | Jungles"
+    biomes: [".*jungle"]
+  hot:
+    name: "沙漠、惡地和莽原 | Deserts, badlands and savannas"
+    biomes: [desert, ".*badlands", ".*savanna.*"]
+  snow:
+    name: "雪地 | Snowy lands"
+    biomes: ["snowy_.*", ice_spikes, grove, frozen_river]
+  mountain:
+    name: "高山 | Mountains"
+    biomes: [".*_peaks", ".*slopes", windswept_hills, windswept_gravelly_hills, meadow]
+  cave:
+    name: "洞穴 | Caves"
+    biomes: [".*_caves", deep_dark]
+  sulfur:
+    name: "硫磺洞穴 | Sulfur caves"
+    biomes: [sulfur_caves]
+  dark:
+    name: "黑森林和蒼白之園 | Dark forests and pale gardens"
+    biomes: [dark_forest, pale_garden]
+  mushroom:
+    name: "蘑菇島 | Mushroom fields"
+    biomes: [mushroom_fields]
+  odd:
+    name: "怪東西 | Oddballs"
+  end:
+    name: "終界，要自己帶水 | The End, bring water"
+    world: end
+
+# 當地的魚比到處都有的魚容易釣到幾倍｜How much more often local fish bite than ones found anywhere
+local-bonus: 3
+
+
 # 特殊魚各稀有度的權重。先抽稀有度，再抽這裡釣得到的魚
 # Rarity weights for special fish. Rarity is rolled first, then a fish that lives here
 rarity:
@@ -59,9 +127,11 @@ scale:
 # 圖鑑收集獎勵，每人各拿一次。at 是收集幾種魚，all 是全部
 # Book rewards, once per player. at is how many kinds of fish, all means every one
 book-prizes:
-  - {at: 5, give: ["bait:big 4", "bait:rare 4"]}
-  - {at: 10, give: ["caravan:box", "bait:lucky 6", "experience_bottle 16"]}
-  - {at: 20, give: ["caravan:lucky-bag", "heart_of_the_sea", "sponge 4"]}
+  - {at: 10, give: ["bait:big 4", "bait:rare 4", "caravan:box"]}
+  - {at: 25, give: ["caravan:lucky-bag", "bait:lucky 6", "experience_bottle 32"]}
+  - {at: 50, give: ["caravan:gear rare", "heart_of_the_sea", "sponge 4"]}
+  - {at: 80, give: ["caravan:charm", "caravan:horse", "scale 12"]}
+  - {at: 120, give: ["caravan:gear epic", "caravan:lucky-bag 2"]}
   - {at: all, give: ["caravan:gear legendary", "fishing_rod[custom_name={text:\"圖鑑釣竿 | The Completionist\",italic:false},enchantments={lure:3,luck_of_the_sea:3,unbreaking:3,mending:1},enchantment_glint_override=true,rarity=epic]"]}
 
 
@@ -129,6 +199,12 @@ messages:
   book-fish: "特殊魚 %d/%d | Special fish %d/%d"
   book-events: "奇遇 %d/%d | Encounters %d/%d"
   book-back: "← 回封面 | ← Cover"
+  book-list: "← 回清單 | ← List"
+  book-here: "這裡現在釣得到 | Biting here right now"
+  book-places: "照地點看 | By place"
+  book-met: "遇過的事 | What you have met"
+  book-none: "這裡沒有特殊魚 | No special fish here"
+  book-or: "、|, "
   book-mine: "你釣過最大 %.1f 公分 | Your biggest: %.1f cm"
   book-best: "全服最大 %.1f 公分，%s | Server best: %.1f cm by %s"
   book-comma: "，|, "
@@ -151,8 +227,8 @@ messages:
   rarity-legendary: "傳說 | Legendary"
   top: "全服最大紀錄 | Server records"
   top-empty: "還沒有人釣到特殊魚 | Nobody has caught a special fish yet"
-  help: "/fishing 圖鑑　/fishing top 全服紀錄 | /fishing your book, /fishing top server records"
-  help-admin: "/fishing 圖鑑　top 紀錄　test <事件> 立刻發生　give <東西> 拿物品　reload 重新載入 | /fishing book, top records, test <event>, give <item>, reload"
+  help: "/fishing 圖鑑　/fishing here 這裡釣得到什麼　/fishing top 全服紀錄 | /fishing your book, /fishing here what bites here, /fishing top server records"
+  help-admin: "/fishing 圖鑑　here 這裡有什麼　top 紀錄　test <事件> 立刻發生　give <東西> 拿物品　reload 重新載入 | /fishing book, here, top records, test <event>, give <item>, reload"
   help-test: "/fishing test <事件>，按 Tab 可以選 | /fishing test <event>, press Tab to choose"
   help-give: "/fishing give <魚、魚餌或物品> [數量]，按 Tab 可以選。後面加 big 拿大魚 | /fishing give <fish, bait or item> [count], press Tab to choose. Add big for a big fish"
   reloaded: "重新載入好了：%d 種魚、%d 種事件 | Reloaded: %d fish, %d events"
