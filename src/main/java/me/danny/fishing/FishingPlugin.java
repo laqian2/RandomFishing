@@ -14,6 +14,7 @@ import org.bukkit.event.EventPriority;
 import org.bukkit.event.Listener;
 import org.bukkit.event.inventory.InventoryClickEvent;
 import org.bukkit.event.inventory.InventoryType;
+import org.bukkit.event.player.PlayerJoinEvent;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.MerchantInventory;
 import org.bukkit.inventory.MerchantRecipe;
@@ -40,6 +41,7 @@ public final class FishingPlugin extends JavaPlugin implements Listener {
     final Map<String, Fish.Place> places = new LinkedHashMap<>();
     final Map<String, Happening> happenings = new LinkedHashMap<>();
     final Updates updates = new Updates(this);
+    final AutoUpdate updater = new AutoUpdate(this);
     YamlConfiguration data;
     YamlConfiguration trades;
     Items items;
@@ -54,6 +56,12 @@ public final class FishingPlugin extends JavaPlugin implements Listener {
     boolean changed;
     private YamlConfiguration settings;
     private int age;
+
+    /** 目前這個 jar。 */
+    File file() { return getFile(); }
+
+    @EventHandler
+    public void onJoin(PlayerJoinEvent e) { updater.greet(e.getPlayer()); }
 
     @Override
     public void onEnable() {
@@ -71,10 +79,12 @@ public final class FishingPlugin extends JavaPlugin implements Listener {
                 stall = Stall.join(this, rng);
                 getLogger().info("已接上旅行商團，會多一位魚販｜Linked with RandomCaravan");
             } catch (LinkageError e) {
-                getLogger().warning("旅行商團太舊，要 2.18.0 以上才有魚販｜RandomCaravan 2.18.0 or newer is needed for the fishmonger");
+                getLogger().warning("旅行商團太舊，要 2.19.0 以上才有魚販｜RandomCaravan 2.19.0 or newer is needed for the fishmonger");
             }
         }
         getServer().getScheduler().runTaskTimer(this, this::tick, 1L, 1L);
+        // 開機半分鐘後看一次新版，之後每天一次
+        getServer().getScheduler().runTaskTimer(this, updater::check, 600L, 1728000L);
         getLogger().info("Ready. " + fish.size() + " fish, " + happenings.size() + " events. Made by qian2");
     }
 
@@ -276,6 +286,10 @@ public final class FishingPlugin extends JavaPlugin implements Listener {
                 if (got.isEmpty()) Text.send(s, "help-give");
                 got.forEach(i -> hand(p, i));
             }
+            case "update" -> {
+                if (admin) updater.now(s);
+                else Text.send(s, "no-permission");
+            }
             case "reload" -> {
                 if (!admin) { Text.send(s, "no-permission"); return true; }
                 load();
@@ -300,7 +314,7 @@ public final class FishingPlugin extends JavaPlugin implements Listener {
         List<String> out = new ArrayList<>();
         if (args.length == 1) {
             out.addAll(List.of("here", "top", "help"));
-            if (admin) out.addAll(List.of("test", "give", "reload"));
+            if (admin) out.addAll(List.of("test", "give", "update", "reload"));
         } else if (args.length == 2 && admin) {
             if (args[0].equalsIgnoreCase("test")) out.addAll(happenings.keySet());
             if (args[0].equalsIgnoreCase("give")) {

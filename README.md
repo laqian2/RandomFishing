@@ -45,7 +45,7 @@
 
 **搭配旅行商團**
 
-- 裝了 [RandomCaravan](https://github.com/laqian2/RandomCaravan) 2.18.0 以上，商團會多一位魚販
+- 裝了 [RandomCaravan](https://github.com/laqian2/RandomCaravan) 2.19.0 以上，商團會多一位魚販
 - 他不給綠寶石，換的是盲盒、護身符、詞條裝備這些東西
 - 大魚拿在手上對他按右鍵，越大換越好
 
@@ -57,7 +57,11 @@
 
 預設是繁體中文。想換英文就把 `config.yml` 的 `language` 改成 `en_us`。
 
-更新時換掉 jar 再重開就好。設定檔會自動更新，你改過的地方會保留。
+### 更新
+
+有新版時會通知管理員。打 `/fishing update` 下載，重開伺服器就會換上。設定檔會自動更新，你改過的地方會保留。
+
+想全自動就把 `config.yml` 的 `updates` 改成 `auto`，不想連網檢查就改成 `off`。檢查時只會連到 GitHub，不會傳送伺服器的資料。
 
 ### 指令
 
@@ -73,6 +77,7 @@
 | --- | --- |
 | `/fishing test <事件>` | 馬上發生一件事，按 Tab 可以選 |
 | `/fishing give <東西> [數量]` | 拿魚、魚餌或物品 |
+| `/fishing update` | 檢查並下載新版 |
 | `/fishing reload` | 重新載入設定檔 |
 
 不想讓某些人釣到額外的東西，就拿掉他們的 `fishing.use` 權限。
@@ -120,7 +125,7 @@ Nothing from vanilla fishing is removed. Everything here comes on top. Players i
 
 **With the caravan**
 
-- With [RandomCaravan](https://github.com/laqian2/RandomCaravan) 2.18.0 or newer, a fishmonger travels along
+- With [RandomCaravan](https://github.com/laqian2/RandomCaravan) 2.19.0 or newer, a fishmonger travels along
 - He pays in blind boxes, charms and rolled gear instead of emeralds
 - Hold a big fish and right-click him. Bigger is better
 
@@ -132,7 +137,11 @@ Nothing from vanilla fishing is removed. Everything here comes on top. Players i
 
 The default language is Traditional Chinese. For English, set `language: en_us` in `config.yml` and type `/fishing reload`.
 
-To update, replace the jar and restart. Settings update themselves and keep your changes.
+### Updating
+
+Admins are told when a new version comes out. Type `/fishing update` to download it, then restart the server. Settings update themselves and keep your changes.
+
+For fully automatic downloads, set `updates: auto` in `config.yml`. Set it to `off` to never check. Checking only contacts GitHub and sends nothing about your server.
 
 ### Commands
 
@@ -148,6 +157,7 @@ For admins (permission `fishing.admin`, ops by default):
 | --- | --- |
 | `/fishing test <event>` | Make something happen now. Press Tab to choose |
 | `/fishing give <item> [count]` | Get fish, bait or items |
+| `/fishing update` | Check for and download a new version |
 | `/fishing reload` | Reload the settings files |
 
 Remove the `fishing.use` permission from anyone who should only get vanilla catches.
@@ -159,3 +169,11 @@ Remove the `fishing.use` permission from anyone who should only get vanilla catc
 - `advanced.yml`: places, bait, letters, book rewards and texts
 
 More: [fish and events](docs/ITEMS.md), [customizing](docs/CUSTOMIZE.md), [changelog](CHANGELOG.md)
+
+## 授權 License
+
+Copyright (C) 2026 qian2
+
+以 [GPL v3](LICENSE) 授權：可以自由使用、修改、散布，但散布改過的版本時，要用同樣的授權公開原始碼，並保留作者名稱。
+
+Licensed under the [GNU GPL v3](LICENSE). You may use, change and share it. If you share a changed version, publish its source under the same license and keep the author's name.

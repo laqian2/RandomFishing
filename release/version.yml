@@ -1,0 +1,7 @@
+# 插件靠這個檔案知道有沒有新版｜The plugin reads this to find new versions
+version: '1.2.0'
+needs: '26.3'
+sha256: 57f374ef2e861597f03abb6d01f1631ca2e40d31151d1041cc0b79fc49a3abbf
+notes:
+  zh: [特殊魚增加到 153 種，每種地形都有自己的魚, 自動更新：打 /fishing update 就會下載新版]
+  en: ["153 special fish, with their own for every terrain", "Updates itself: type /fishing update to download"]

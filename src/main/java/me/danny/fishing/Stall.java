@@ -20,7 +20,7 @@ import java.util.Map;
 import java.util.Random;
 import java.util.UUID;
 
-/** 商團裡的魚販。只有裝了 RandomCaravan 2.18 以上才會載入這個類別。 */
+/** 商團裡的魚販。只有裝了 RandomCaravan 2.19 以上才會載入這個類別。 */
 final class Stall implements Listener {
     private static final String ID = "fishmonger";
     private final FishingPlugin plugin;

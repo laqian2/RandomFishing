@@ -50,9 +50,15 @@ signs: true
 # Tell everyone about record fish and absurd catches
 announce: true
 
-# 旅行商團多一位魚販（要裝 RandomCaravan 2.18.0 以上）
-# Adds a fishmonger to the caravan (needs RandomCaravan 2.18.0 or newer)
+# 旅行商團多一位魚販（要裝 RandomCaravan 2.19.0 以上）
+# Adds a fishmonger to the caravan (needs RandomCaravan 2.19.0 or newer)
 fishmonger: true
+
+# 有新版時怎麼辦  When a new version comes out
+# notify 通知管理員，打 /fishing update 才下載   auto 自動下載   off 不檢查
+# notify: tell admins, who can type /fishing update   auto: download by itself   off: never check
+# 下載後重開伺服器才會換上  A downloaded update starts working after a restart
+updates: notify
 
 # 只在這些世界有效，留空就是全部  Only in these worlds, empty for all
 worlds: []

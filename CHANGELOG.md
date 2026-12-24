@@ -1,5 +1,13 @@
 # 更新紀錄 Changelog
 
+## 1.2.0
+- 自動更新：開機和每天檢查一次 GitHub，有新版會通知管理員，打 `/fishing update` 下載，重開伺服器換上
+- `config.yml` 新增 `updates`：`notify` 只通知（預設）、`auto` 自動下載、`off` 不檢查
+- 魚販需要 RandomCaravan 2.19.0 以上
+- 採用 GPL v3 授權
+
+Updates itself: admins are told about new versions and can type `/fishing update`. The fishmonger needs RandomCaravan 2.19.0 or newer. Licensed under GPL v3.
+
 ## 1.1.0
 - 特殊魚 29 → 153 種，海洋、深海、河流、沼澤、叢林、沙漠、雪地、高山、洞穴、蘑菇島、終界……每種地形都有自己的魚
 - 原本的 29 種都還在，圖鑑和紀錄不受影響
@@ -18,6 +26,6 @@ Special fish go from 29 to 153, with their own species for every kind of terrain
 - 圖鑑：打 `/fishing` 翻開，記錄最大體長和遇過的事，收集到一定數量有獎勵
 - 瓶中信：照座標找箱子，箱子只埋在自然地面，會避開建築
 - 5 種魚餌，拿在副手使用
-- 搭配 RandomCaravan 2.18.0，商團會多一位魚販
+- 搭配 RandomCaravan，商團會多一位魚販
 
-First release: 29 special fish, 20 threats, 17 surprises and 13 absurd catches, all on top of vanilla loot. Signs before the bite, a fishing book with rewards, letters in bottles, five baits, and a fishmonger for RandomCaravan 2.18.0.
+First release: 29 special fish, 20 threats, 17 surprises and 13 absurd catches, all on top of vanilla loot. Signs before the bite, a fishing book with rewards, letters in bottles, five baits, and a fishmonger for RandomCaravan.

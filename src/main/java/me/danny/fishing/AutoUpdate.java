@@ -1,0 +1,199 @@
+package me.danny.fishing;
+
+import org.bukkit.Bukkit;
+import org.bukkit.command.CommandSender;
+import org.bukkit.configuration.InvalidConfigurationException;
+import org.bukkit.configuration.file.YamlConfiguration;
+import org.bukkit.entity.Player;
+
+import java.io.File;
+import java.io.IOException;
+import java.io.InputStream;
+import java.io.InputStreamReader;
+import java.net.URI;
+import java.net.http.HttpClient;
+import java.net.http.HttpRequest;
+import java.net.http.HttpResponse;
+import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.StandardCopyOption;
+import java.security.MessageDigest;
+import java.security.NoSuchAlgorithmException;
+import java.time.Duration;
+import java.util.HexFormat;
+import java.util.List;
+import java.util.jar.JarFile;
+
+/**
+ * 去 GitHub 看有沒有新版。下載的 jar 放進伺服器內建的更新資料夾，下次重開由伺服器自己換上，
+ * 執行中的 jar 不會動到。網路和檔案都在背景做，不會卡住伺服器。
+ */
+final class AutoUpdate {
+    /** 發布新版只要更新這裡的 version.yml 和 jar。 */
+    static String source = "https://raw.githubusercontent.com/laqian2/RandomFishing/main/release/";
+    private static final int BIGGEST = 20 * 1024 * 1024;
+
+    /** needs 是最低的 Minecraft 版本。 */
+    record Release(String version, String needs, String sha256, List<String> notes) {}
+
+    private final FishingPlugin plugin;
+    private HttpClient http;
+    /** 有比較新的版本；沒有就是 null。 */
+    private volatile Release found;
+    private volatile boolean ready, busy;
+    private boolean complained;
+
+    AutoUpdate(FishingPlugin plugin) { this.plugin = plugin; }
+
+    /** off、notify 或 auto。YAML 會把 off 讀成 false。 */
+    private String mode() {
+        String m = String.valueOf(plugin.settings().get("updates")).toLowerCase(java.util.Locale.ROOT);
+        return m.equals("auto") || m.equals("true") ? "auto" : m.equals("notify") ? "notify" : "off";
+    }
+
+    /** 定時檢查。 */
+    void check() {
+        if (!mode().equals("off") && !ready) run(null, mode().equals("auto"));
+    }
+
+    /** 管理員打 /fishing update：馬上檢查，有新版就下載。 */
+    void now(CommandSender s) {
+        if (ready) Text.send(s, "update-ready", found.version);
+        else if (busy) Text.send(s, "update-busy");
+        else {
+            Text.send(s, "update-checking");
+            run(s, true);
+        }
+    }
+
+    /** 管理員上線時提醒。 */
+    void greet(Player p) {
+        Release r = found;
+        if (r == null || mode().equals("off") || !p.hasPermission("fishing.admin")) return;
+        Text.send(p, ready ? "update-ready" : "update-found", r.version);
+        for (String n : r.notes) p.sendMessage("§7- " + n);
+    }
+
+    private void run(CommandSender s, boolean download) {
+        if (busy) return;
+        busy = true;
+        Bukkit.getScheduler().runTaskAsynchronously(plugin, () -> {
+            String key, detail = "";
+            try {
+                Release r = parse(new String(get("version.yml", 64 * 1024), StandardCharsets.UTF_8), plugin.settings().getString("language"));
+                if (!newer(r.version, plugin.getDescription().getVersion())) {
+                    found = null;
+                    key = "update-latest";
+                    detail = plugin.getDescription().getVersion();
+                } else if (newer(r.needs, Bukkit.getBukkitVersion())) {
+                    key = "update-server-old";
+                    detail = r.needs;
+                } else {
+                    found = r;
+                    detail = r.version;
+                    key = "update-found";
+                    if (download) {
+                        fetch(r);
+                        ready = true;
+                        key = "update-ready";
+                    }
+                }
+            } catch (IOException | InvalidConfigurationException | RuntimeException e) {
+                key = "update-failed";
+                detail = String.valueOf(e.getMessage());
+            } catch (InterruptedException e) {
+                Thread.currentThread().interrupt();
+                busy = false;
+                return;
+            }
+            busy = false;
+            String k = key, d = detail;
+            // 伺服器正在關就不用說了
+            if (plugin.isEnabled()) Bukkit.getScheduler().runTask(plugin, () -> tell(s, k, d));
+        });
+    }
+
+    private void tell(CommandSender s, String key, String detail) {
+        boolean news = key.equals("update-found") || key.equals("update-ready");
+        if (s != null) {
+            Text.send(s, key, detail);
+            if (news) for (String n : found.notes) s.sendMessage("§7- " + n);
+        }
+        if (news) {
+            plugin.getLogger().info(Text.say(key, detail));
+            if (s == null) for (Player p : Bukkit.getOnlinePlayers()) greet(p);
+        } else if (s == null && !key.equals("update-latest") && !complained) {
+            // 沒網路的伺服器每天都會失敗，講一次就好
+            complained = true;
+            plugin.getLogger().info(Text.say(key, detail));
+        }
+    }
+
+    private byte[] get(String name, int most) throws IOException, InterruptedException {
+        if (http == null) http = HttpClient.newBuilder().connectTimeout(Duration.ofSeconds(10)).followRedirects(HttpClient.Redirect.NORMAL).build();
+        HttpResponse<InputStream> a = http.send(HttpRequest.newBuilder(URI.create(source + name)).timeout(Duration.ofSeconds(60))
+                .header("User-Agent", "RandomFishing/" + plugin.getDescription().getVersion()).build(), HttpResponse.BodyHandlers.ofInputStream());
+        try (InputStream in = a.body()) {
+            if (a.statusCode() != 200) throw new IOException("HTTP " + a.statusCode());
+            byte[] b = in.readNBytes(most + 1);
+            if (b.length > most) throw new IOException("file too big");
+            return b;
+        }
+    }
+
+    /** 下載並檢查是完整的、而且真的是這個插件的那一版，才放進更新資料夾。 */
+    private void fetch(Release r) throws IOException, InterruptedException {
+        byte[] jar = get("RandomFishing.jar", BIGGEST);
+        if (!hash(jar).equalsIgnoreCase(r.sha256)) throw new IOException("the download does not match. Will try again later");
+        Path temp = plugin.getDataFolder().toPath().resolve("update.tmp");
+        Files.createDirectories(temp.getParent());
+        try {
+            Files.write(temp, jar);
+            try (JarFile f = new JarFile(temp.toFile())) {
+                if (f.getEntry("plugin.yml") == null) throw new IOException("not a plugin");
+                YamlConfiguration y = YamlConfiguration.loadConfiguration(new InputStreamReader(f.getInputStream(f.getEntry("plugin.yml")), StandardCharsets.UTF_8));
+                if (!plugin.getName().equals(y.getString("name")) || !r.version.equals(y.getString("version"))) throw new IOException("wrong plugin or version");
+            }
+            File folder = Bukkit.getUpdateFolderFile();
+            if (Bukkit.getUpdateFolder().isEmpty()) throw new IOException("the update folder is turned off in bukkit.yml");
+            Files.createDirectories(folder.toPath());
+            // Spigot 用檔名對應，所以要跟現在的檔名一樣
+            Files.move(temp, folder.toPath().resolve(plugin.file().getName()), StandardCopyOption.REPLACE_EXISTING);
+        } finally {
+            Files.deleteIfExists(temp);
+        }
+    }
+
+    static Release parse(String text, String language) throws InvalidConfigurationException {
+        YamlConfiguration y = new YamlConfiguration();
+        y.loadFromString(text);
+        String version = y.getString("version"), sha = y.getString("sha256"), needs = y.getString("needs");
+        if (version == null || sha == null) throw new InvalidConfigurationException("version.yml is not valid");
+        List<String> notes = y.getStringList("notes." + (language != null && language.startsWith("zh") ? "zh" : "en"));
+        return new Release(version, needs == null ? "0" : needs, sha, notes.stream().limit(5).map(n -> n.length() > 80 ? n.substring(0, 80) : n).toList());
+    }
+
+    /** a 是不是比 b 新。只看開頭的數字，例如 26.3-R0.1-SNAPSHOT 就是 26.3。 */
+    static boolean newer(String a, String b) {
+        int[] x = numbers(a), y = numbers(b);
+        for (int i = 0; i < Math.max(x.length, y.length); i++) {
+            int d = (i < x.length ? x[i] : 0) - (i < y.length ? y[i] : 0);
+            if (d != 0) return d > 0;
+        }
+        return false;
+    }
+
+    private static int[] numbers(String v) {
+        java.util.regex.Matcher m = java.util.regex.Pattern.compile("^\\d{1,6}(?:\\.\\d{1,6})*").matcher(v.trim());
+        return m.find() ? java.util.Arrays.stream(m.group().split("\\.")).mapToInt(Integer::parseInt).toArray() : new int[0];
+    }
+
+    static String hash(byte[] b) {
+        try {
+            return HexFormat.of().formatHex(MessageDigest.getInstance("SHA-256").digest(b));
+        } catch (NoSuchAlgorithmException e) {
+            throw new IllegalStateException(e);
+        }
+    }
+}
