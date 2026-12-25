@@ -48,11 +48,11 @@ threat:
     prize: ["scale"]
 
   puffer_rain:
-    name: "河豚雨 | Pufferfish Rain"
-    say: "抬頭 | Look up"
+    name: "一堆河豚 | A Heap of Pufferfish"
+    say: "整串拉上來了，每隻都在生氣 | The whole bunch came up, all of them angry"
     weight: 9
     do:
-      - {mob: pufferfish, count: [10, 14], from: sky, chase: 3, seconds: 25}
+      - {mob: pufferfish, count: [10, 14], chase: 3, seconds: 25}
       - {sound: entity.puffer_fish.blow_up, far: true}
     prize: ["scale"]
 
@@ -112,11 +112,15 @@ threat:
 
   electric_eel:
     name: "電鰻 | Electric Eel"
-    say: "不要碰 | Do not touch"
+    say: "牠要放電了，打掉牠或離牠遠一點 | It is about to discharge. Kill it or get away from it"
     weight: 10
     do:
-      - {zap: 3, damage: 12, reach: 6}
-      - {effect: slowness, seconds: 3, level: 4}
+      # 蓄力兩秒才放電，離牠 7 格以上就電不到｜Charges for two seconds, and cannot reach past 7 blocks
+      - {mob: salmon, name: "電鰻 | Electric Eel", scale: 2, health: 40, chase: 3, aura: electric_spark, seconds: 40}
+      - {wait: 40}
+      - {zap: 3, charge: 40, damage: 12, reach: 6, escape: 7, stun: 3}
+      - {wait: 140}
+      - {zap: 3, charge: 40, damage: 12, reach: 6, escape: 7, stun: 3}
     prize: ["scale", "fish:lantern_eel 50%"]
 
   siren:
@@ -223,12 +227,14 @@ threat:
 
   potion_barrel:
     name: "壞掉的藥水桶 | Broken Potion Barrel"
-    say: "成分標示已經糊掉了 | The label has washed off"
+    say: "釣到一桶過期藥水，桶子一落地就會破 | A barrel of expired potions. It will burst when it lands"
     weight: 8
     sign: strange
     do:
+      - {block: barrel}
+      - {wait: 55}
       # 「效果 等級 秒數」｜"effect level seconds"
-      - {rain: [poison 2 6, weakness 2 20, slowness 2 12, levitation 2 3, nausea 1 8, hunger 2 20, speed 2 30, regeneration 2 8, jump_boost 3 20, glowing 1 30], count: 5}
+      - {rain: [poison 2 6, weakness 2 20, slowness 2 12, levitation 2 3, nausea 1 8, hunger 2 20, speed 2 30, regeneration 2 8, jump_boost 3 20, glowing 1 30], count: 6}
     prize: ["scale", "glass_bottle 3-6"]
 
 
@@ -312,10 +318,11 @@ surprise:
 
   xp_bubbles:
     name: "經驗泡泡 | Experience Bubbles"
+    say: "水裡冒上來的都是經驗 | It is all experience, bubbling up"
     weight: 10
     do:
       - {sound: entity.experience_orb.pickup, volume: 1, pitch: 0.7}
-      - {xp: [120, 260]}
+      - {xp: [200, 400]}
 
   two_for_one:
     name: "一鉤雙魚 | Two on One Hook"
@@ -340,14 +347,16 @@ surprise:
       - {give: ["fishing_rod[custom_name={text:\"請歸還 | Please Return\",italic:false},enchantments={lure:3,luck_of_the_sea:3,unbreaking:3},damage=20] / fishing_rod[custom_name={text:\"請歸還 | Please Return\",italic:false},enchantments={lure:2,luck_of_the_sea:3,mending:1},damage=40]"]}
 
   sea_rainbow:
-    name: "海上彩虹 | Rainbow at Sea"
-    say: "附近的人都覺得好多了 | Everyone nearby feels better"
+    name: "彩虹的盡頭 | End of the Rainbow"
+    say: "剛好就在你的魚鉤上，底下真的有黃金。附近的人也會回血 | It is right on your hook, and there really is gold. Everyone nearby heals too"
     weight: 7
     do:
-      - {particle: end_rod, count: 80, spread: 3}
+      - {rainbow: 20}
       - {sound: block.amethyst_block.resonate, volume: 2}
       - {effect: regeneration, seconds: 15, level: 2, radius: 24}
       - {effect: absorption, seconds: 120, level: 2, radius: 24}
+      - {wait: 40}
+      - {give: ["gold_ingot 6-12", "gold_nugget 8-24"]}
 
   drifting_disc:
     name: "漂流的唱片 | Drifting Disc"
@@ -398,18 +407,17 @@ absurd:
     say: "最下面那隻看起來很累 | The one at the bottom looks tired"
     weight: 9
     do:
-      - {tower: [spider, zombie, skeleton, slime, creeper, chicken], seconds: 240, stay: true}
+      - {tower: [spider, zombie, skeleton, slime, creeper, chicken, husk, stray, drowned, witch, pillager, vindicator, cave_spider, bogged, magma_cube, pig, sheep], count: [5, 7], seconds: 240, stay: true}
     prize: ["scale 4", "caravan:box 50%"]
 
   anvil_rain:
-    name: "鐵砧雨 | a Rain of Anvils"
-    say: "先別抬頭 | Do not look up"
+    name: "一整串鐵砧 | a Whole String of Anvils"
+    say: "難怪這麼重，快閃開 | No wonder it was heavy. Move"
     weight: 8
     do:
       - {sound: block.anvil.place, far: true, volume: 2, pitch: 0.5}
-      - {wait: 20}
-      - {anvils: 22, damage: 18}
-      - {wait: 120}
+      - {anvils: 18, damage: 18, from: water}
+      - {wait: 140}
     prize: ["scale 3", "anvil"]
 
   bat_bombers:

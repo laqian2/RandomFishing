@@ -38,6 +38,7 @@
 - 20 種威脅：TNT、沒有人的靴子、電鰻、海妖的歌、深海巨物……
 - 17 種驚喜：瓶中信、魚群、偷魚賊、漁夫的便當……
 - 13 種離譜的東西：苦力怕團體票、超巨大河豚、另一個你……
+- 魚線會真的勾在釣上來的生物身上，再收一次竿可以把牠扯過來
 
 **圖鑑**
 
@@ -85,6 +86,7 @@
 | 指令 | 用途 |
 | --- | --- |
 | `/fishing` | 翻開圖鑑 |
+| `/fishing help` | 指令說明，一本可以點的書，不用記指令 |
 | `/fishing here` | 這裡現在釣得到什麼 |
 | `/fishing top` | 全服最大紀錄 |
 
@@ -97,6 +99,10 @@
 | `/fishing give <東西> [數量]` | 拿魚、魚餌或物品 |
 | `/fishing update` | 檢查並下載新版 |
 | `/fishing reload` | 重新載入設定檔 |
+
+`test`、`next`、`give` 後面不寫東西，會翻開一本清單讓你點。
+
+![指令說明 Commands](docs/commands.png)
 
 不想讓某些人釣到這些東西，就拿掉他們的 `fishing.use` 權限。
 
@@ -138,6 +144,7 @@ Don't like it? Don't reel in, or switch hotbar slots to cut the line.
 - 20 threats: TNT, empty boots, an electric eel, a siren song, a giant of the deep...
 - 17 surprises: a letter in a bottle, a fish school, a fish thief, a fisher's lunch...
 - 13 absurdities: a creeper group ticket, a gigantic pufferfish, another you...
+- The line stays hooked to whatever creature you caught. Reel again to yank it
 
 **The fishing book**
 
@@ -183,6 +190,7 @@ For fully automatic downloads, set `updates: auto` in `config.yml`. Set it to `o
 | Command | What it does |
 | --- | --- |
 | `/fishing` | Open your book |
+| `/fishing help` | A clickable command guide |
 | `/fishing here` | What bites where you stand |
 | `/fishing top` | Server records |
 

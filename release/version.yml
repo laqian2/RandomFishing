@@ -1,7 +1,7 @@
 # 插件靠這個檔案知道有沒有新版｜The plugin reads this to find new versions
-version: '1.4.0'
+version: '1.5.0'
 needs: '26.3'
-sha256: caa2d5fba1951733be4187215c20bdfdd9c5bed95f1346b329a7497a76d5b0ad
+sha256: fab4fc6d36e1a9c4241aba802286dcd3fd5431f5e42adde7e376cb2fc626224e
 notes:
-  zh: [新稀有度神話：6 種條件很刁的魚, 沒裝商團也能換東西：漁夫村民就是魚販, 管理員可以用 /fishing next 指定下一竿]
-  en: [Six mythic fish with demanding conditions, Fisherman villagers trade fish without the caravan, Admins can pick their next catch with /fishing next]
+  zh: [指令說明變成可以點的書，魚線會勾住釣上來的生物，多個奇遇重做]
+  en: [Clickable command guide, the line hooks what you catch, several encounters reworked]

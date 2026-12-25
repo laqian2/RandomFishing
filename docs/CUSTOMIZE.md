@@ -74,14 +74,16 @@ Steps run top to bottom. Try it right away with `/fishing test my_event`.
 | 寫法 Write | 做什麼 What it does | 其他參數 Options |
 | --- | --- | --- |
 | `mob: drowned` | 生怪 Spawn mobs | 見下表 See below |
-| `tower: [spider, zombie]` | 由下往上疊羅漢 Stack mobs bottom to top | `seconds` |
+| `tower: [spider, zombie]` | 由下往上疊羅漢 Stack mobs bottom to top | `count: [5, 7]` 隨機挑幾隻、順序也隨機 pick that many at random；`seconds` |
 | `tnt: 3` | 點燃的 TNT，不破壞方塊 Lit TNT, breaks nothing | `fuse` 刻 ticks、`power` |
-| `anvils: 20` | 頭上掉鐵砧 Falling anvils | `damage` 上限 max |
+| `anvils: 20` | 頭上掉鐵砧 Falling anvils | `damage` 上限 max；`from: water` 從水裡甩出來 flung from the water |
+| `block: barrel` | 甩一個方塊上岸，落地就碎 Fling a block ashore, it shatters on landing | `damage` |
+| `rainbow: 20` | 浮標旁的彩虹，幾秒 A rainbow at the bobber, in seconds | |
 | `effect: poison` | 藥水效果 Potion effect | `seconds`、`level`、`radius` 附近的人也有 also nearby players |
-| `rain: [poison 2 6]` | 隨機藥水，「效果 等級 秒數」 Random potions | `count` |
+| `rain: [poison 2 6]` | 噴濺藥水，「效果 等級 秒數」，只潑玩家。有 `block` 就從它落地的地方噴出來 Splash potions, players only, from where a `block` landed | `count` |
 | `pull: 1` | 把人拉進水裡 Yank the angler in | |
 | `siren: 7` | 幾秒內慢慢拖向水裡 Drag toward the water | `escape` 離多遠就沒事 safe distance |
-| `zap: 3` | 電擊，最多跳幾個人 Chain lightning | `damage`、`reach` |
+| `zap: 3` | 電擊，最多跳幾個人 Chain lightning | `damage`、`reach`；`charge` 蓄力幾刻 wind-up ticks；`escape` 離多遠就電不到 safe distance；`stun` 緩速幾秒 slowness |
 | `freeze: 10` | 結冰幾秒，穿皮革裝免疫 Freeze, leather armor protects | |
 | `hurt: 4` | 直接扣血 Direct damage | |
 | `give: ["diamond 1-3 50%"]` | 從水裡甩出物品 Fling items ashore | |
@@ -107,6 +109,7 @@ Steps run top to bottom. Try it right away with `/fishing test my_event`.
 | `size` | 史萊姆和幻翼的大小 Slime and phantom size |
 | `chase` | 讓不會打人的動物撲過去，數字是傷害 Makes peaceful animals attack |
 | `from` | `water` 從水裡甩出來、`sky` 從天上、`around` 圍住玩家 |
+| `aura` | 身上一直冒的粒子 Particles around it |
 | `stay` | `true` 留在水裡，不甩上岸 Stay in the water |
 | `rides` | 騎著什麼 What it rides |
 | `baby`、`invisible`、`silent`、`glowing`、`powered` | `true` 就有 `true` to turn on |

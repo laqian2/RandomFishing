@@ -3,6 +3,7 @@ package me.danny.fishing;
 import org.bukkit.Bukkit;
 import org.bukkit.Color;
 import org.bukkit.Location;
+import org.bukkit.Material;
 import org.bukkit.Particle;
 import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.entity.FishHook;
@@ -52,6 +53,8 @@ final class Anglers implements Listener {
         FishHook hook = e.getHook();
         switch (e.getState()) {
             case FISHING -> {
+                FishHook old = out.put(e.getPlayer().getUniqueId(), hook);
+                if (old != null) held.remove(old.getUniqueId());
                 if (inSchool(hook.getLocation()) || inSchool(e.getPlayer().getLocation())) {
                     hook.setApplyLure(false);
                     hook.setWaitTime(5, 25);
@@ -184,8 +187,10 @@ final class Anglers implements Listener {
     }
 
     void happen(Player p, Location water, Happening h) {
+        // 名字一定先講，不然一團亂的時候不知道是什麼
         String say = Text.pick(h.say()).replace("%player%", p.getName());
-        if (!say.isEmpty()) p.sendMessage("§7" + say);
+        p.sendMessage("§f" + h.title(p) + (say.isEmpty() ? "" : "　§7" + say));
+        if (plugin.settings().getBoolean("event-title", true)) p.sendTitle("", "§f" + h.title(p), 4, 45, 14);
         if (h.announce() && plugin.settings().getBoolean("announce", true)) {
             for (Player o : Bukkit.getOnlinePlayers()) if (!o.equals(p)) Text.send(o, "announce", p.getName(), h.title(p));
         }
@@ -204,9 +209,48 @@ final class Anglers implements Listener {
         plugin.records.caught(p, plan.fish, plan.cm, plan.big);
     }
 
+    // ==================== 魚線 ====================
+
+    /** 每個人現在拋出去的浮標，和勾著東西的那條線。 */
+    private final Map<UUID, FishHook> out = new HashMap<>();
+    private final Map<UUID, org.bukkit.entity.Entity> held = new HashMap<>();
+
+    /** 重新拋一個浮標勾在牠身上。人已經又拋竿、收起釣竿或離太遠就算了。 */
+    void attach(Player p, org.bukkit.entity.Entity e) {
+        FishHook now = out.get(p.getUniqueId());
+        if (!p.isOnline() || p.isDead() || !e.isValid() || now != null && now.isValid() || !rod(p)) return;
+        if (!p.getWorld().equals(e.getWorld()) || p.getLocation().distanceSquared(e.getLocation()) > 30 * 30) return;
+        FishHook line = p.launchProjectile(FishHook.class);
+        line.setHookedEntity(e);
+        out.put(p.getUniqueId(), line);
+        held.put(line.getUniqueId(), e);
+    }
+
+    private static boolean rod(Player p) {
+        return p.getInventory().getItemInMainHand().getType() == Material.FISHING_ROD || p.getInventory().getItemInOffHand().getType() == Material.FISHING_ROD;
+    }
+
+    /** 收掉手上的線，/fishing test 用。 */
+    void reel(Player p) {
+        FishHook now = out.remove(p.getUniqueId());
+        if (now != null) now.remove();
+    }
+
+    /** 勾著的東西不見了，線就收掉，不會掉回水裡自己開始釣。 */
+    private void lines() {
+        out.values().removeIf(h -> {
+            org.bukkit.entity.Entity e = held.get(h.getUniqueId());
+            if (h.isValid() && (e == null || e.isValid())) return false;
+            held.remove(h.getUniqueId());
+            h.remove();
+            return true;
+        });
+    }
+
     // ==================== 徵兆 ====================
 
     void tick(int age) {
+        lines();
         if (age % 4 != 0) return;
         plans.values().removeIf(p -> !p.hook.isValid());
         ambient = age % 20 == 0;
@@ -280,6 +324,9 @@ final class Anglers implements Listener {
     }
 
     void clear() {
+        for (FishHook h : out.values()) if (held.containsKey(h.getUniqueId())) h.remove();
+        out.clear();
+        held.clear();
         plans.clear();
         schools.clear();
     }

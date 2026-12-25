@@ -81,9 +81,13 @@ final class Items {
         return make("scale", s.getString("item", "prismarine_shard"), Text.pick(s.getString("name")), "uncommon", List.of(Text.pick(s.getString("lore", ""))));
     }
 
-    ItemStack letter(int id, String world, int x, int z) {
-        List<String> notes = plugin.settings().getStringList("letter.notes");
-        return make("letter:" + id, "paper", Text.say("letter"), null, List.of(notes.isEmpty() ? "" : Text.pick(notes.get(rng.nextInt(notes.size()))), Text.say("letter-at", x, z), Text.say("letter-how")), "max_stack_size=1");
+    ItemStack letter(String id, String note, int x, int z) {
+        return make("letter:" + id, "paper", Text.say("letter", id), null, List.of(Text.pick(note), Text.say("letter-at", x, z), Text.say("letter-how")), "max_stack_size=1");
+    }
+
+    /** 找到之後留作紀念的信，只是一張有編號的紙。 */
+    ItemStack keepsake(String id, String note, int x, int z, String who, String day) {
+        return make("keepsake:" + id, "paper", Text.say("letter", id), null, List.of(Text.pick(note), Text.say("letter-at", x, z), Text.say("letter-kept", who, day)), "max_stack_size=1");
     }
 
     // ==================== 設定檔裡的寫法 ====================

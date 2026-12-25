@@ -15,10 +15,12 @@ import java.util.Set;
 /** 圖鑑和最大紀錄，存在 data.yml。 */
 final class Records {
     private final FishingPlugin plugin;
+    private final java.util.Random rng;
     private final YamlConfiguration data;
 
-    Records(FishingPlugin plugin, YamlConfiguration data) {
+    Records(FishingPlugin plugin, java.util.Random rng, YamlConfiguration data) {
         this.plugin = plugin;
+        this.rng = rng;
         this.data = data;
     }
 
@@ -54,6 +56,17 @@ final class Records {
     }
 
     /** 全服最近 80 條裡有的魚種。 */
+    /** 奇遇給的特殊魚也算自己釣到的。不是魚就不管。長度照一般大小抽，不會冒充大魚。 */
+    void gift(Player p, ItemStack i) {
+        String kind = plugin.items.kind(i);
+        Fish f = kind.startsWith("fish:") ? plugin.fish.get(kind.substring(5)) : null;
+        if (f == null || !p.isOnline()) return;
+        double big = plugin.settings().getDouble("big-from", 0.7), cm = f.grow(rng, 1);
+        for (int n = 0; n < 40 && f.grade(cm) >= big; n++) cm = f.grow(rng, 1);
+        Text.send(p, "caught", Text.pick(f.name()), cm);
+        caught(p, f, cm, false);
+    }
+
     Set<String> recent() { return new HashSet<>(data.getStringList("recent")); }
 
     /** 遇到一次威脅、驚喜或離譜。 */

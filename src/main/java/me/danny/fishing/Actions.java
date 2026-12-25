@@ -46,7 +46,7 @@ import java.util.Set;
 /** events.yml 的 do：每一行是一個動作，從上到下做。寫法在 docs/CUSTOMIZE.md。 */
 final class Actions {
     static final Set<String> VERBS = Set.of("mob", "tower", "tnt", "anvils", "effect", "pull", "siren", "zap", "freeze", "hurt", "give", "xp",
-            "school", "thief", "letter", "sound", "particle", "wait", "rain", "lightning", "fireworks");
+            "school", "thief", "letter", "sound", "particle", "wait", "rain", "lightning", "fireworks", "block", "rainbow");
 
     private final FishingPlugin plugin;
     private final Random rng;
@@ -129,10 +129,16 @@ final class Actions {
                 for (int i = 0; i < n && plugin.beasts.count() < plugin.settings().getInt("limits.mobs-total", 120); i++) mob(s, a, i);
             }
             case "tower" -> {
-                // 由下往上疊
+                // 由下往上疊。有寫 count 就從名單裡隨機挑幾隻，順序也隨機
+                List<String> stack = new ArrayList<>(a.list("tower"));
+                if (a.has("count")) {
+                    java.util.Collections.shuffle(stack, rng);
+                    stack = stack.subList(0, Math.max(1, Math.min(stack.size(), a.num("count", 5))));
+                }
                 Entity under = null;
-                for (String type : a.list("tower")) {
+                for (String type : stack) {
                     Entity e = spawn(s, a, type, launch(s, a, 0), under == null);
+                    if (under == null) line(s, e);
                     if (under != null) under.addPassenger(e);
                     under = e;
                 }
@@ -147,11 +153,16 @@ final class Actions {
                     });
                     plugin.beasts.track(t, s, 20, false);
                     t.setVelocity(fling(s.water, s.player.getLocation(), i == 0 ? 0 : 0.06, 0.05));
+                    line(s, t);
                 }
             }
             case "anvils" -> {
                 for (int i = 0; i < a.num("anvils", 10); i++) Bukkit.getScheduler().runTaskLater(plugin, () -> {
                     if (!s.near(80)) return;
+                    if (a.text("from", "sky").equals("water")) {
+                        lob(s, a, Material.ANVIL, 2.4);
+                        return;
+                    }
                     Location at = above(s.player, 2.2, 11);
                     // 天花板低的時候掉得短，所以每格的傷害要高一點，才不會不痛不癢
                     double fall = Math.max(1, at.getY() - s.player.getLocation().getY() - 1), most = a.dec("damage", 16);
@@ -164,6 +175,12 @@ final class Actions {
                     plugin.beasts.track(f, s, 10, false);
                 }, i * 5L + 1);
             }
+            case "block" -> {
+                Material m = Material.matchMaterial(a.text("block", "barrel"));
+                if (m == null || !m.isBlock()) throw new IllegalArgumentException("沒有這種方塊｜unknown block: " + a.text("block", ""));
+                lob(s, a, m, 0.8);
+            }
+            case "rainbow" -> rainbow(s, a.num("rainbow", 15));
             case "effect" -> {
                 PotionEffectType type = Registry.EFFECT.get(NamespacedKey.minecraft(a.text("effect", "")));
                 if (type == null) throw new IllegalArgumentException("沒有這種效果｜unknown effect: " + a.text("effect", ""));
@@ -186,7 +203,10 @@ final class Actions {
             }
             case "hurt" -> s.player.damage(a.dec("hurt", 4) * plugin.danger(), DamageSource.builder(DamageType.MAGIC).build());
             case "give" -> {
-                for (ItemStack i : plugin.items.rollAll(a.list("give"), s.spot)) plugin.toss(s.player, s.water, i);
+                for (ItemStack i : plugin.items.rollAll(a.list("give"), s.spot)) {
+                    plugin.toss(s.player, s.water, i);
+                    plugin.records.gift(s.player, i);
+                }
             }
             case "xp" -> {
                 int left = a.num("xp", 50), each = Math.max(1, left / 12);
@@ -287,7 +307,48 @@ final class Actions {
             Entity mount = spawn(s, new Args(Map.of("mob", a.text("rides", "chicken"))), a.text("rides", "chicken"), e.getLocation(), true);
             mount.setVelocity(e.getVelocity());
             mount.addPassenger(e);
+            // 拉得動的是下面那隻
+            e = mount;
         }
+        if (!a.text("from", "water").equals("around")) line(s, e);
+    }
+
+    /** 魚線真的勾在釣上來的東西身上，再收一次竿還能把牠扯過來。一竿一條線，所以一群裡只勾第一隻。 */
+    private void line(Scene s, Entity e) {
+        if (s.hooked || !plugin.settings().getBoolean("hook-line", true)) return;
+        s.hooked = true;
+        // 等這次收竿結束，舊的浮標收掉了再勾
+        Bukkit.getScheduler().runTaskLater(plugin, () -> plugin.anglers.attach(s.player, e), 2L);
+    }
+
+    /** 把方塊從水裡拋到人身邊，照原版掉落方塊的重力算初速。天花板低就拋低一點。 */
+    private void lob(Scene s, Args a, Material m, double spread) {
+        Location from = s.water.clone().add(0, 0.6, 0), to = s.player.getLocation().add(rng.nextGaussian() * spread, 0, rng.nextGaussian() * spread);
+        // 站在高處的話要先飛過那個高度，再從頭上掉下來
+        double up = to.getY() - from.getY(), room = Math.max(1.6, Math.min(7, clear(s.player.getLocation(), 7)));
+        double peak = Math.max(Math.max(0, up) + 1, Math.min(Math.max(0, up) + room, clear(from, Math.max(0, up) + room)));
+        double drop = peak - up;
+        int ticks = (int) Math.max(14, Math.sqrt(peak * 50) + Math.sqrt(drop * 50));
+        double reach = 0, sink = 0, slow = 1, v = 0;
+        for (int t = 0; t < ticks; t++) {
+            v -= 0.04;
+            sink += v;
+            v *= 0.98;
+            reach += slow;
+            slow *= 0.98;
+        }
+        FallingBlock f = from.getWorld().spawnFallingBlock(from, m.createBlockData());
+        f.setDropItem(false);
+        double most = a.dec("damage", 0) * plugin.danger();
+        f.setHurtEntities(most > 0);
+        if (most > 0) {
+            f.setDamagePerBlock((float) Math.max(1.6, most * 0.8 / Math.max(1, drop - 1)));
+            f.setMaxDamage((int) Math.max(1, most));
+        }
+        f.setVelocity(new Vector((to.getX() - from.getX()) / reach, (to.getY() - from.getY() - sink) / reach, (to.getZ() - from.getZ()) / reach));
+        plugin.beasts.track(f, s, 10, false);
+        from.getWorld().playSound(from, "minecraft:entity.fishing_bobber.splash", 0.6f, 0.7f);
+        line(s, f);
     }
 
     private Entity spawn(Scene s, Args a, String type, Location at, boolean lead) {
@@ -358,6 +419,7 @@ final class Actions {
         }
         if (b == null) return;
         b.chase = a.dec("chase", 0);
+        b.aura = a.text("aura", null);
         b.hit = a.dec("ranged", -1);
         b.drops = a.list("drops");
         if (a.has("bar")) plugin.beasts.bar(b, Text.pick(a.text("bar", "")).replace("%player%", s.player.getName()), s.what.kind() == Happening.Kind.ABSURD ? BarColor.YELLOW : BarColor.BLUE);
@@ -410,17 +472,38 @@ final class Actions {
         }
     }
 
-    /** 電鰻：從釣到的人開始，跳到 6 格內還沒被電過的下一個人。 */
+    /** 放電：有寫 charge 就先蓄力給人反應。打掉牠或跑遠就電不到；電到了會跳到附近還沒被電過的下一個人。 */
     private void zap(Scene s, Args a) {
+        Entity by = plugin.beasts.first(s);
+        if (by == null && s.hadBeasts) return;
+        int charge = a.num("charge", 0);
+        if (charge > 0) s.water.getWorld().playSound(by == null ? s.water : by.getLocation(), "minecraft:entity.guardian.attack", 2f, 1.3f);
+        for (int t = 0; t < charge; t += 4) {
+            double grow = 0.3 + 1.2 * t / charge;
+            Bukkit.getScheduler().runTaskLater(plugin, () -> {
+                if (by == null || by.isValid()) particle(by == null ? s.water : by.getLocation().add(0, 0.5, 0), "electric_spark", 14, grow);
+            }, t + 1L);
+        }
+        if (charge == 0) strike(s, a, by);
+        else Bukkit.getScheduler().runTaskLater(plugin, () -> strike(s, a, by), charge + 1L);
+    }
+
+    private void strike(Scene s, Args a, Entity by) {
+        if (by != null && !by.isValid() || !s.near(80)) return;
         Set<Player> done = new HashSet<>();
-        Location from = s.water.clone().add(0, 0.5, 0);
-        Player next = s.player;
+        Location from = by == null ? s.water.clone().add(0, 0.5, 0) : by.getLocation().add(0, 0.5, 0);
+        double escape = a.dec("escape", 0);
+        Player next = escape > 0 && s.player.getLocation().distanceSquared(from) > escape * escape ? null : s.player;
+        if (next == null) from.getWorld().playSound(from, "minecraft:block.fire.extinguish", 0.8f, 1.6f);
         for (int jump = 0; next != null && jump <= a.num("zap", 3); jump++) {
             Player hit = next;
             Location to = hit.getLocation().add(0, 1, 0);
             Vector way = to.toVector().subtract(from.toVector());
             for (double t = 0; t <= 1; t += 0.06) from.getWorld().spawnParticle(Particle.ELECTRIC_SPARK, from.clone().add(way.clone().multiply(t)), 2, 0.05, 0.05, 0.05, 0);
-            if (playing(hit)) hit.damage(a.dec("damage", 10) * plugin.danger(), DamageSource.builder(DamageType.LIGHTNING_BOLT).build());
+            if (playing(hit)) {
+                hit.damage(a.dec("damage", 10) * plugin.danger(), DamageSource.builder(DamageType.LIGHTNING_BOLT).build());
+                if (a.has("stun")) hit.addPotionEffect(new PotionEffect(PotionEffectType.SLOWNESS, a.num("stun", 3) * 20, 3));
+            }
             from.getWorld().playSound(to, "minecraft:entity.lightning_bolt.impact", 0.6f, 1.6f);
             done.add(hit);
             from = to;
@@ -433,21 +516,52 @@ final class Actions {
         }
     }
 
-    /** 破掉的藥水桶：一片隨機效果，好壞都有。 */
+    /** 真的噴濺藥水從破掉的桶子飛出來，顏色和圖示都是原版的。只潑玩家，見 Beasts.onSplash。 */
     private void rain(Scene s, Args a) {
         List<String> brews = a.list("rain");
         for (int i = 0; i < a.num("count", 4); i++) {
             String[] p = brews.get(rng.nextInt(brews.size())).trim().split("\\s+");
-            PotionEffectType type = Registry.EFFECT.get(NamespacedKey.minecraft(p[0]));
-            if (type == null) continue;
-            PotionEffect fx = new PotionEffect(type, (p.length > 2 ? Integer.parseInt(p[2]) : 8) * 20, (p.length > 1 ? Integer.parseInt(p[1]) : 1) - 1);
+            if (Registry.EFFECT.get(NamespacedKey.minecraft(p[0])) == null) throw new IllegalArgumentException("沒有這種效果｜unknown effect: " + p[0]);
+            int level = p.length > 1 ? Integer.parseInt(p[1]) : 1, seconds = p.length > 2 ? Integer.parseInt(p[2]) : 8;
+            String nbt = "{id:\"minecraft:splash_potion\",Item:{id:\"minecraft:splash_potion\",count:1,components:{\"minecraft:potion_contents\":{custom_effects:[{id:\"minecraft:" + p[0] + "\",amplifier:" + (level - 1) + "b,duration:" + seconds * 20 + "}]}}}}";
             Bukkit.getScheduler().runTaskLater(plugin, () -> {
                 if (!s.near(48)) return;
-                Location at = s.player.getLocation().add(rng.nextGaussian() * 1.5, 0.2, rng.nextGaussian() * 1.5);
-                at.getWorld().playSound(at, "minecraft:entity.splash_potion.break", 1f, 1f);
-                particle(at, "witch", 24, 0.8);
-                for (Player x : at.getWorld().getPlayers()) if (playing(x) && x.getLocation().distanceSquared(at) < 9) x.addPotionEffect(fx);
-            }, i * 14L + 1);
+                Location at = (s.smashed == null ? s.water : s.smashed).clone().add(0, 1, 0);
+                Entity e = Bukkit.getEntityFactory().createEntitySnapshot(nbt).createEntity(at);
+                plugin.beasts.track(e, s, 10, false);
+                double way = rng.nextDouble() * Math.PI * 2, far = 0.05 + rng.nextDouble() * 0.12;
+                // 桶子沒上岸就從水裡潑向人
+                e.setVelocity(s.smashed == null ? fling(s.water, s.player.getLocation(), 0.05, 0.05) : new Vector(Math.cos(way) * far, 0.45, Math.sin(way) * far));
+                at.getWorld().playSound(at, "minecraft:entity.splash_potion.throw", 1f, 0.8f);
+            }, i * 10L + 1);
+        }
+    }
+
+    /** 由外到內七道，降過飽和。 */
+    private static final int[] BANDS = {0xC98A86, 0xD6A884, 0xDDD09A, 0x9DBE9B, 0x8FB4C4, 0x8E97BE, 0xA892B8};
+
+    /** 一道橫在眼前的彩虹，一頭落在浮標上。 */
+    private void rainbow(Scene s, int seconds) {
+        Vector ahead = s.water.toVector().subtract(s.player.getLocation().toVector()).setY(0);
+        if (ahead.lengthSquared() < 0.01) ahead = new Vector(1, 0, 0);
+        ahead.normalize();
+        Vector side = new Vector(-ahead.getZ(), 0, ahead.getX());
+        Location middle = s.water.clone().add(side.clone().multiply(8));
+        for (int beat = 0; beat < seconds * 2; beat++) {
+            // 前兩秒從浮標那頭慢慢長出來
+            double grown = Math.min(1, (beat + 1) / 4.0);
+            Bukkit.getScheduler().runTaskLater(plugin, () -> {
+                if (!s.near(64)) return;
+                for (int band = 0; band < BANDS.length; band++) {
+                    double r = 9 - band * 0.32;
+                    Particle.DustOptions paint = new Particle.DustOptions(Color.fromRGB(BANDS[band]), 2f);
+                    for (int i = 0; i <= 34 * grown; i++) {
+                        double turn = Math.PI * (1 - i / 34.0);
+                        Location at = middle.clone().add(side.clone().multiply(Math.cos(turn) * r)).add(0, Math.sin(turn) * r, 0);
+                        at.getWorld().spawnParticle(Particle.DUST, at, 1, 0.05, 0.05, 0.05, 0, paint, true);
+                    }
+                }
+            }, beat * 10L + 1);
         }
     }
 

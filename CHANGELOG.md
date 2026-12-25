@@ -1,5 +1,20 @@
 # 更新紀錄 Changelog
 
+## 1.5.0
+- `/fishing help` 變成一本可以點的書：每個指令一行名字、一行說明，點了就執行。管理員可以直接點奇遇、魚和魚餌，不用打代號
+- 魚線會真的勾在釣上來的生物身上，再收一次竿可以把牠扯過來。不想要就把 `hook-line` 改成 `false`
+- 奇遇發生時，畫面中間和聊天都會寫出名字。不想要就把 `event-title` 改成 `false`
+- 河豚雨改成「一堆河豚」，鐵砧雨改成「一整串鐵砧」，都是從水裡甩上來
+- 電鰻：看得到一條冒電的電鰻，蓄力兩秒才放電。打掉牠或離牠 7 格以上就不會被電
+- 壞掉的藥水桶：真的有一個桶子甩上岸，落地破掉噴出噴濺藥水，只會潑到玩家
+- 海上彩虹改成「彩虹的盡頭」：看得到彩虹，還會拉上黃金
+- 怪物疊疊樂：每次從 17 種裡隨機挑 5 到 7 隻
+- 瓶中信有編號，找到箱子後不會收走，會寫上誰在哪天找到，留作紀念
+- 修正：偷魚賊、一鉤雙魚這些奇遇給的特殊魚沒有算進圖鑑
+- 經驗泡泡的經驗變多
+
+The command help is now a clickable book, and admins can pick encounters, fish and bait from lists. The line stays hooked to creatures you catch. Encounters show their name. Pufferfish and anvils are now flung from the water, the electric eel and potion barrel are real things you can see and dodge, the rainbow is visible and has gold, monster towers are random, and letters are numbered keepsakes. Special fish from encounters now count in the book.
+
 ## 1.4.0
 - 新稀有度「神話」：6 種，條件很刁，例如滿月晴朗夜晚的深海、雷雨的沙漠。條件都對時大約 1000 竿一條
 - 神話魚靠近時全服都聽得到，浮標周圍會有一圈光

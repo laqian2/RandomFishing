@@ -68,8 +68,11 @@ final class Letters implements Listener {
         data.set(k + ".world", w.getName());
         data.set(k + ".x", x);
         data.set(k + ".z", z);
+        List<String> notes = c.getStringList("notes");
+        String note = notes.isEmpty() ? "" : notes.get(rng.nextInt(notes.size()));
+        data.set(k + ".note", note);
         plugin.changed = true;
-        plugin.toss(p, water, plugin.items.letter(id, w.getName(), x, z));
+        plugin.toss(p, water, plugin.items.letter(String.valueOf(id), note, x, z));
     }
 
     /** config.yml 的 keep-out：「世界 x1 z1 x2 z2」。 */
@@ -92,8 +95,10 @@ final class Letters implements Listener {
     /** 每秒：有人帶著信走近就埋箱子；埋好的冒一點粒子提示。 */
     void everySecond() {
         ConfigurationSection open = data.getConfigurationSection("letters.open");
-        if (open == null) return;
         for (Player p : Bukkit.getOnlinePlayers()) {
+            // 箱子被別人挖走了，信也會變成紀念
+            if (data.isConfigurationSection("letters.found")) keep(p);
+            if (open == null) continue;
             for (ItemStack i : p.getInventory().getContents()) {
                 if (i == null || i.getType() != Material.PAPER) continue;
                 String kind = plugin.items.kind(i);
@@ -192,11 +197,33 @@ final class Letters implements Listener {
         done(p, t.substring(5));
     }
 
+    /** 找到了：信不收走，變成寫著誰在哪天找到的紀念品，不再發光也不再指路。 */
     private void done(Player p, String id) {
+        ConfigurationSection l = data.getConfigurationSection("letters.open." + id);
+        if (l == null) return;
+        String f = "letters.found." + id;
+        data.set(f + ".x", l.getInt("x"));
+        data.set(f + ".z", l.getInt("z"));
+        data.set(f + ".note", l.getString("note", ""));
+        data.set(f + ".who", p.getName());
+        data.set(f + ".day", java.time.LocalDate.now().toString());
         data.set("letters.open." + id, null);
         plugin.changed = true;
+        keep(p);
+    }
+
+    /** 身上已經找到的信換成紀念品，換好就不用再記。 */
+    private void keep(Player p) {
         for (int i = 0; i < p.getInventory().getSize(); i++) {
-            if (plugin.items.kind(p.getInventory().getItem(i)).equals("letter:" + id)) p.getInventory().setItem(i, null);
+            ItemStack old = p.getInventory().getItem(i);
+            if (old == null || old.getType() != Material.PAPER) continue;
+            String kind = plugin.items.kind(old);
+            ConfigurationSection l = kind.startsWith("letter:") ? data.getConfigurationSection("letters.found." + kind.substring(7)) : null;
+            if (l == null) continue;
+            String id = kind.substring(7);
+            p.getInventory().setItem(i, plugin.items.keepsake(id, l.getString("note", ""), l.getInt("x"), l.getInt("z"), l.getString("who", ""), l.getString("day", "")));
+            data.set("letters.found." + id, null);
+            plugin.changed = true;
         }
     }
 }

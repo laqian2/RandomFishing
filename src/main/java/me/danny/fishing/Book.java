@@ -12,34 +12,36 @@ import java.util.Map;
 /** 圖鑑：一本原版的書，/fishing 直接翻開。目錄可以點，沒釣過的只給提示。 */
 final class Book {
     /** 一頁放得下幾個名字。 */
-    private static final int LINES = 10;
-    private static final String INK = "#3B3A36", SOFT = "#7A766B", LINK = "#3F6573", DONE = "#5E7A45";
+    static final int LINES = 10;
+    static final String INK = "#3B3A36", SOFT = "#7A766B", LINK = "#3F6573", DONE = "#5E7A45";
     private static final String ANYWHERE = "anywhere";
-    private static final Map<Fish.Rarity, String> SHADE = Map.of(Fish.Rarity.COMMON, "#55524A", Fish.Rarity.UNCOMMON, "#8A6F2E", Fish.Rarity.RARE, "#3F6F78", Fish.Rarity.LEGENDARY, "#7A5078", Fish.Rarity.MYTHIC, "#93504F");
+    static final Map<Fish.Rarity, String> SHADE = Map.of(Fish.Rarity.COMMON, "#55524A", Fish.Rarity.UNCOMMON, "#8A6F2E", Fish.Rarity.RARE, "#3F6F78", Fish.Rarity.LEGENDARY, "#7A5078", Fish.Rarity.MYTHIC, "#93504F");
 
     private final FishingPlugin plugin;
 
     Book(FishingPlugin plugin) { this.plugin = plugin; }
 
-    void open(Player p, String chapter) {
-        String s = "minecraft:written_book[written_book_content={title:\"Fishing\",author:\"RandomFishing\",pages:[" + String.join(",", pages(p, chapter).stream().map(x -> "{raw:" + x + "}").toList()) + "]}]";
+    void open(Player p, String chapter) { show(p, pages(p, chapter)); }
+
+    static void show(Player p, List<String> pages) {
+        String s = "minecraft:written_book[written_book_content={title:\"Fishing\",author:\"RandomFishing\",pages:[" + String.join(",", pages.stream().map(x -> "{raw:" + x + "}").toList()) + "]}]";
         p.openBook(Bukkit.getItemFactory().createItemStack(s));
     }
 
     // ==================== 組件 ====================
 
-    private static String t(String text, String color) { return "{text:\"" + text.replace("\\", "\\\\").replace("\"", "\\\"").replace("\n", "\\n") + "\",color:\"" + color + "\"}"; }
+    static String t(String text, String color) { return "{text:\"" + text.replace("\\", "\\\\").replace("\"", "\\\"").replace("\n", "\\n") + "\",color:\"" + color + "\"}"; }
 
-    private static String bold(String text, String color) { return with(t(text, color), "bold:true"); }
+    static String bold(String text, String color) { return with(t(text, color), "bold:true"); }
 
-    private static String link(String text, String color, int page) { return with(t(text, color), "click_event:{action:\"change_page\",page:" + page + "}"); }
+    static String link(String text, String color, int page) { return with(t(text, color), "click_event:{action:\"change_page\",page:" + page + "}"); }
 
     /** 換到另一本：點了等於打 /fishing 後面接這串。 */
-    private static String open(String text, String color, String args) { return with(t(text, color), "click_event:{action:\"run_command\",command:\"/fishing" + args + "\"}"); }
+    static String open(String text, String color, String args) { return with(t(text, color), "click_event:{action:\"run_command\",command:\"/fishing" + args + "\"}"); }
 
-    private static String with(String component, String more) { return component.substring(0, component.length() - 1) + "," + more + "}"; }
+    static String with(String component, String more) { return component.substring(0, component.length() - 1) + "," + more + "}"; }
 
-    private static String page(List<String> parts) { return "{text:\"\",extra:[" + String.join(",", parts) + "]}"; }
+    static String page(List<String> parts) { return "{text:\"\",extra:[" + String.join(",", parts) + "]}"; }
 
     // ==================== 頁面 ====================
 
@@ -56,7 +58,7 @@ final class Book {
     }
 
     /** 每條魚放在牠的第一個地點那章，不重複算。 */
-    private Map<String, List<Fish>> chapters() {
+    Map<String, List<Fish>> chapters() {
         Map<String, List<Fish>> out = new LinkedHashMap<>();
         for (String id : plugin.places.keySet()) out.put(id, new ArrayList<>());
         out.put(ANYWHERE, new ArrayList<>());
@@ -65,7 +67,7 @@ final class Book {
         return out;
     }
 
-    private String title(String chapter) { return chapter.equals(ANYWHERE) ? Text.say("where-any") : Text.pick(plugin.places.get(chapter).name()); }
+    String title(String chapter) { return chapter.equals(ANYWHERE) ? Text.say("where-any") : Text.pick(plugin.places.get(chapter).name()); }
 
     private List<String> cover(Player p) {
         Records r = plugin.records;
@@ -78,6 +80,7 @@ final class Book {
         l.add(open("→ " + Text.say("book-here") + "\n", LINK, " here"));
         l.add(link("→ " + Text.say("book-places") + "\n", LINK, 2));
         l.add(open("→ " + Text.say("book-met") + "\n", LINK, " book events"));
+        l.add(open("→ " + Text.say("guide") + "\n", LINK, " help"));
         if (plugin.stall != null || plugin.fisherman.open()) l.add(t("\n" + Text.say(plugin.stall != null ? "book-trade-caravan" : "book-trade-villager"), SOFT));
         out.add(page(l));
         List<Map.Entry<String, List<Fish>>> all = new ArrayList<>(chapters().entrySet());

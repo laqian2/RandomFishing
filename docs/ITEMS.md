@@ -279,7 +279,7 @@ Grouped like the chapters in the book. Fish that live in several places are list
 | 點燃的 TNT | Lit TNT | 9% | `tnt` |
 | 一整串 TNT | A String of TNT | 3% | `tnt_bundle` |
 | 溺屍釣客 | Drowned Angler | 7% | `drowned_angler` |
-| 河豚雨 | Pufferfish Rain | 6% | `puffer_rain` |
+| 一堆河豚 | A Heap of Pufferfish | 6% | `puffer_rain` |
 | 遠古守衛者的怨念 | Elder Guardian's Grudge | 5% | `guardian_curse` |
 | 反被釣 | Caught by the Fish | 6% | `pulled_in` |
 | 深海巨物 | Giant of the Deep | 1% | `deep_giant` |
@@ -315,7 +315,7 @@ Grouped like the chapters in the book. Fish that live in several places are list
 | 一鉤雙魚 | Two on One Hook | 8% | `two_for_one` |
 | 泡水的蛋糕 | Soggy Cake | 5% | `soggy_cake` |
 | 別人掉的釣竿 | Someone's Lost Rod | 3% | `lost_rod` |
-| 海上彩虹 | Rainbow at Sea | 5% | `sea_rainbow` |
+| 彩虹的盡頭 | End of the Rainbow | 5% | `sea_rainbow` |
 | 漂流的唱片 | Drifting Disc | 3% | `drifting_disc` |
 | 漁夫的便當 | A Fisher's Lunch | 6% | `lunch_box` |
 
@@ -327,7 +327,7 @@ Grouped like the chapters in the book. Fish that live in several places are list
 | 超巨大河豚 | a Gigantic Pufferfish | 9% | `giant_puffer` |
 | 超巨大雞 | a Gigantic Chicken | 9% | `giant_chicken` |
 | 怪物疊疊樂 | a Tower of Monsters | 9% | `mob_tower` |
-| 鐵砧雨 | a Rain of Anvils | 8% | `anvil_rain` |
+| 一整串鐵砧 | a Whole String of Anvils | 8% | `anvil_rain` |
 | 閃電苦力怕空軍 | the Charged Creeper Air Force | 6% | `bat_bombers` |
 | 迷你監守者 | Tiny Wardens | 6% | `mini_wardens` |
 | 一頭牛 | a Cow | 9% | `big_cow` |

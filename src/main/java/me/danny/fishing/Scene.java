@@ -26,6 +26,10 @@ final class Scene {
     int quiet;
     /** 沒有怪的威脅，撐過這麼多秒才算活下來。 */
     int calm = 6;
+    /** 魚線已經勾在某隻身上了，一竿只勾一隻。 */
+    boolean hooked;
+    /** 甩上岸的木桶砸在哪裡。 */
+    Location smashed;
 
     Scene(Happening what, Player player, Location water, Fish.Spot spot) {
         this.what = what;

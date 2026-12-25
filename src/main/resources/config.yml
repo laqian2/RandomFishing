@@ -60,6 +60,13 @@ instead-of-vanilla: true
 # Tell everyone about legendary fish, record fish and absurd catches
 announce: true
 
+# 發生奇遇時，把名字顯示在畫面中間  Show an encounter's name on screen when it happens
+event-title: true
+
+# 魚線會勾在釣上來的怪物和動物身上，再收一次竿可以把牠扯過來
+# The line stays hooked to the creature you caught. Reel again to yank it
+hook-line: true
+
 # 旅行商團多一位魚販（要裝 RandomCaravan 2.19.0 以上）
 # Adds a fishmonger to the caravan (needs RandomCaravan 2.19.0 or newer)
 fishmonger: true

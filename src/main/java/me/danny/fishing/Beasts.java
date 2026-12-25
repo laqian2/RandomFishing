@@ -33,6 +33,7 @@ import org.bukkit.event.entity.EntityInteractEvent;
 import org.bukkit.event.entity.EntityTransformEvent;
 import org.bukkit.event.entity.ExplosionPrimeEvent;
 import org.bukkit.event.entity.PlayerDeathEvent;
+import org.bukkit.event.entity.PotionSplashEvent;
 import org.bukkit.event.world.EntitiesLoadEvent;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.persistence.PersistentDataType;
@@ -59,6 +60,8 @@ final class Beasts implements Listener {
         /** 音波這類不看攻擊力的招式，改成這個傷害；負的代表不改。 */
         double hit = -1;
         List<String> drops = List.of();
+        /** 身上一直冒的粒子，null 是沒有。 */
+        String aura;
 
         Beast(Entity e, Scene scene, int seconds) {
             this.e = e;
@@ -102,6 +105,12 @@ final class Beasts implements Listener {
 
     int count() { return all.size(); }
 
+    /** 這件事裡還活著的第一隻；沒有就是 null。 */
+    Entity first(Scene s) {
+        for (Beast b : all.values()) if (b.scene == s && s.alive.contains(b.e.getUniqueId()) && b.e.isValid()) return b.e;
+        return null;
+    }
+
     void clear() {
         for (Beast b : all.values()) {
             if (b.bar != null) b.bar.removeAll();
@@ -129,6 +138,7 @@ final class Beasts implements Listener {
             }
             if (b.chase > 0 && age % 10 == 0) pounce(b, age);
             if (b.bar != null && age % 5 == 0) show(b);
+            if (b.aura != null && age % 4 == 0) Actions.particle(b.e.getLocation().add(0, b.e.getHeight() / 2, 0), b.aura, 5, 0.35);
         }
         if (age % 20 != 0) return;
         for (Beast b : new ArrayList<>(all.values())) if (--b.seconds <= 0) {
@@ -151,7 +161,10 @@ final class Beasts implements Listener {
 
     private void reward(Scene s) {
         if (s.died || s.what.prize().isEmpty() || !s.near(64)) return;
-        for (ItemStack i : plugin.items.rollAll(s.what.prize(), s.spot)) plugin.hand(s.player, i);
+        for (ItemStack i : plugin.items.rollAll(s.what.prize(), s.spot)) {
+            plugin.hand(s.player, i);
+            plugin.records.gift(s.player, i);
+        }
         Text.send(s.player, "survived", s.what.title(s.player));
         s.player.playSound(s.player.getLocation(), "minecraft:entity.player.levelup", 0.6f, 1.4f);
     }
@@ -245,11 +258,20 @@ final class Beasts implements Listener {
         if (of(e.getEntity()) == null) return;
         e.setCancelled(true);
         if (e.getEntity() instanceof FallingBlock f) {
-            f.getWorld().playSound(f.getLocation(), "minecraft:block.anvil.land", 0.5f, 1f);
+            boolean anvil = f.getBlockData().getMaterial() == Material.ANVIL;
+            if (!anvil) all.get(f.getUniqueId()).scene.smashed = f.getLocation();
+            f.getWorld().playSound(f.getLocation(), anvil ? "minecraft:block.anvil.land" : "minecraft:block.wood.break", anvil ? 0.5f : 1.5f, anvil ? 1f : 0.7f);
             // 碎掉的樣子，才看得出來砸過
             f.getWorld().spawnParticle(Particle.BLOCK, f.getLocation().add(0, 0.4, 0), 40, 0.35, 0.3, 0.35, 0, f.getBlockData());
             f.remove();
         }
+    }
+
+    /** 藥水只潑得到玩家。 */
+    @EventHandler(priority = EventPriority.HIGH, ignoreCancelled = true)
+    public void onSplash(PotionSplashEvent e) {
+        if (of(e.getEntity()) == null) return;
+        for (LivingEntity l : e.getAffectedEntities()) if (!(l instanceof Player p) || !Actions.playing(p)) e.setIntensity(l, 0);
     }
 
     /** 不踩壞農田和海龜蛋。 */
@@ -296,10 +318,16 @@ final class Beasts implements Listener {
     /** 摸到就吐出來，不用打死。 */
     private void caught(Beast b) {
         Location at = b.e.getLocation();
-        for (ItemStack i : plugin.items.rollAll(b.drops, b.scene.spot)) at.getWorld().dropItem(at, i);
+        for (ItemStack i : plugin.items.rollAll(b.drops, b.scene.spot)) {
+            at.getWorld().dropItem(at, i);
+            plugin.records.gift(b.scene.player, i);
+        }
         if (b.e instanceof LivingEntity l && l.getEquipment() != null) {
             ItemStack stolen = l.getEquipment().getItemInMainHand();
-            if (!stolen.getType().isAir()) at.getWorld().dropItem(at, stolen);
+            if (!stolen.getType().isAir()) {
+                at.getWorld().dropItem(at, stolen);
+                plugin.records.gift(b.scene.player, stolen);
+            }
         }
         at.getWorld().spawnParticle(Particle.CLOUD, at.clone().add(0, 0.4, 0), 10, 0.3, 0.3, 0.3, 0.02);
         at.getWorld().playSound(at, "minecraft:entity.fox.screech", 1f, 1.2f);
@@ -313,7 +341,10 @@ final class Beasts implements Listener {
         Beast b = all.get(e.getEntity().getUniqueId());
         if (b == null) return;
         // 只掉設定檔寫的東西和原版會掉的，身上的道具不掉
-        for (ItemStack i : plugin.items.rollAll(b.drops, b.scene.spot)) e.getDrops().add(i);
+        for (ItemStack i : plugin.items.rollAll(b.drops, b.scene.spot)) {
+            e.getDrops().add(i);
+            plugin.records.gift(b.scene.player, i);
+        }
         drop(b);
     }
 
