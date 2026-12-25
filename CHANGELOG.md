@@ -1,5 +1,14 @@
 # 更新紀錄 Changelog
 
+## 1.6.1
+- 人離開、下線或死掉後，釣上來的怪 10 秒內就會走，不會留在原地。時間在 `advanced.yml` 的 `alone-seconds`
+- 魚販一離開，頭上的魚和字馬上收掉
+- 區塊卸載又載回來時，不會再有沒人管的怪留下來
+- 開機時和每分鐘會掃一次，清掉當機或卡頓留下的怪和字
+- 紀錄改成每分鐘存檔，當機最多少一分鐘
+
+Nothing gets left behind: mobs leave 10 seconds after everyone is gone, the fishmonger's sign goes with him, and a sweep at startup and every minute removes anything a crash or lag left over. Records are saved every minute.
+
 ## 1.6.0
 - 商團的魚販頭上會飄著這趟特別想收的魚和數量，那一格換完就收起來。不想要就把 `fishmonger-sign` 改成 `false`
 

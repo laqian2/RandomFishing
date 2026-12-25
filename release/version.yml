@@ -1,7 +1,7 @@
 # 插件靠這個檔案知道有沒有新版｜The plugin reads this to find new versions
-version: '1.6.0'
+version: '1.6.1'
 needs: '26.3'
-sha256: f8c89be129c7c124583f57ad1d8ab2b190fe11789142475e3b181d5c0b08b371
+sha256: da96b0403a0d11bbd6c45e7a45b1199b5a9bead7b7d393da0757d46c4f602f2d
 notes:
-  zh: [商團魚販頭上會飄著最想收的魚和數量]
-  en: [The caravan fishmonger shows the fish he wants most above his head]
+  zh: [離開、重啟、當機或卡頓都不會留下怪和字]
+  en: [Nothing is left behind after leaving, restarts, crashes or lag]

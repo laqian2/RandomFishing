@@ -195,6 +195,7 @@ limits:
   mobs: 24                   # 一次最多生幾隻｜Most mobs per event
   mobs-total: 120            # 全伺服器同時最多幾隻｜Most mobs from fishing on the server at once
   mob-seconds: 180           # 沒打完幾秒後自己離開｜Seconds until leftovers leave
+  alone-seconds: 10          # 附近 64 格沒有人幾秒後離開｜Seconds until they leave when nobody is within 64 blocks
   blast: 40                  # 單次爆炸傷害上限，穿裝備前｜Most damage from one blast, before armor
 
 

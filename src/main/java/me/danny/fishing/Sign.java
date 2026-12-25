@@ -31,8 +31,10 @@ final class Sign {
 
     void tick(int age, String wanted) {
         if (age % 20 == 0) look(age, wanted);
+        // 他走了或區塊卸載了，牌子馬上收，不等下一秒
+        if (shown != null && !trader.isValid()) clear();
         // 他在營地裡會走動，用傳送跟著，不騎在他身上，才不會害商團搬不動他
-        if (age % 2 == 0 && shown != null && trader.isValid()) follow();
+        if (age % 2 == 0 && shown != null) follow();
     }
 
     private void look(int age, String wanted) {
@@ -89,7 +91,7 @@ final class Sign {
     }
 
     private void floating(Display d) {
-        d.setPersistent(false);
+        plugin.beasts.temporary(d);
         d.setBillboard(Display.Billboard.VERTICAL);
         d.setTeleportDuration(3);
         d.setViewRange(0.5f);
@@ -109,6 +111,8 @@ final class Sign {
         text.teleport(at);
         icon.teleport(at.add(0, 0.65, 0));
     }
+
+    boolean owns(org.bukkit.entity.Entity e) { return e.equals(icon) || e.equals(text); }
 
     void clear() {
         if (icon != null) icon.remove();

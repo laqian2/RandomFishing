@@ -54,6 +54,8 @@ final class Beasts implements Listener {
         final Entity e;
         final Scene scene;
         int seconds;
+        /** 附近沒有人幾秒了。 */
+        int alone;
         BossBar bar;
         /** 本來不會打人的動物，撲上去的傷害；0 是不撲。 */
         double chase;
@@ -84,8 +86,7 @@ final class Beasts implements Listener {
 
     /** 納入管理。counts 為 false 的（鐵砧、TNT）不影響獎品。 */
     Beast track(Entity e, Scene scene, int seconds, boolean counts) {
-        e.setPersistent(false);
-        e.getPersistentDataContainer().set(mark, PersistentDataType.BYTE, (byte) 1);
+        temporary(e);
         Beast b = new Beast(e, scene, seconds);
         all.put(e.getUniqueId(), b);
         if (counts) {
@@ -94,6 +95,20 @@ final class Beasts implements Listener {
         }
         return b;
     }
+
+    /** 我們生的臨時實體都要過這裡：不存檔，而且認得出來，萬一留下來也掃得掉。 */
+    void temporary(Entity e) {
+        e.setPersistent(false);
+        e.getPersistentDataContainer().set(mark, PersistentDataType.BYTE, (byte) 1);
+    }
+
+    /** 有我們的記號、卻已經沒人管的。 */
+    private boolean stray(Entity e) {
+        return e.getPersistentDataContainer().has(mark, PersistentDataType.BYTE) && !all.containsKey(e.getUniqueId()) && (plugin.stall == null || !plugin.stall.owns(e));
+    }
+
+    /** 開機時和每分鐘掃一次。 */
+    void sweep() { for (org.bukkit.World w : Bukkit.getWorlds()) for (Entity e : w.getEntities()) if (stray(e)) e.remove(); }
 
     void bar(Beast b, String name, BarColor color) { b.bar = Bukkit.createBossBar(name, color, BarStyle.SOLID); }
 
@@ -133,6 +148,8 @@ final class Beasts implements Listener {
             if (!b.e.isValid()) {
                 // 沒有死亡就不見了：和平難度、走太遠、被指令清掉。不算打贏
                 if (b.scene.alive.contains(b.e.getUniqueId())) b.scene.closed = true;
+                // 區塊卸載又載回來的話牠可能還在，所以一定要真的移除
+                b.e.remove();
                 drop(b);
                 continue;
             }
@@ -141,7 +158,8 @@ final class Beasts implements Listener {
             if (b.aura != null && age % 4 == 0) Actions.particle(b.e.getLocation().add(0, b.e.getHeight() / 2, 0), b.aura, 5, 0.35);
         }
         if (age % 20 != 0) return;
-        for (Beast b : new ArrayList<>(all.values())) if (--b.seconds <= 0) {
+        int most = Math.max(1, plugin.settings().getInt("limits.alone-seconds", 10));
+        for (Beast b : new ArrayList<>(all.values())) if (--b.seconds <= 0 || (b.alone = watched(b.e) ? 0 : b.alone + 1) >= most) {
             b.e.getWorld().spawnParticle(Particle.CLOUD, b.e.getLocation().add(0, b.e.getHeight() / 2, 0), 12, 0.4, 0.4, 0.4, 0.02);
             b.e.remove();
             // 拖到牠自己走掉，不算贏
@@ -157,6 +175,12 @@ final class Beasts implements Listener {
                 reward(s);
             }
         }
+    }
+
+    /** 64 格內還有人在。大家都下線、死掉或走遠了，牠就不用留著。 */
+    private static boolean watched(Entity e) {
+        for (Player p : e.getWorld().getPlayers()) if (!p.isDead() && p.getLocation().distanceSquared(e.getLocation()) < 64 * 64) return true;
+        return false;
     }
 
     private void reward(Scene s) {
@@ -356,6 +380,6 @@ final class Beasts implements Listener {
     /** 這些怪不會存檔；萬一伺服器當機留下來，載入時清掉。 */
     @EventHandler
     public void onLoad(EntitiesLoadEvent e) {
-        for (Entity x : e.getEntities()) if (x.getPersistentDataContainer().has(mark, PersistentDataType.BYTE) && !all.containsKey(x.getUniqueId())) x.remove();
+        for (Entity x : e.getEntities()) if (stray(x)) x.remove();
     }
 }

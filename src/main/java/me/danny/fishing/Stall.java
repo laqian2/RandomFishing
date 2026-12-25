@@ -43,6 +43,8 @@ final class Stall implements Listener {
 
     void clear() { sign.clear(); }
 
+    boolean owns(org.bukkit.entity.Entity e) { return sign.owns(e); }
+
     ItemStack goods(String what) { return CaravanApi.item(what); }
 
     @EventHandler

@@ -86,6 +86,8 @@ public final class FishingPlugin extends JavaPlugin implements Listener {
                 getLogger().warning("旅行商團太舊，要 2.19.0 以上才有魚販｜RandomCaravan 2.19.0 or newer is needed for the fishmonger");
             }
         }
+        // 上次當機或重載留下來的先清掉
+        beasts.sweep();
         getServer().getScheduler().runTaskTimer(this, this::tick, 1L, 1L);
         // 開機半分鐘後看一次新版，之後每天一次
         getServer().getScheduler().runTaskTimer(this, updater::check, 600L, 1728000L);
@@ -106,7 +108,11 @@ public final class FishingPlugin extends JavaPlugin implements Listener {
         anglers.tick(age);
         if (stall != null) stall.tick(age);
         if (age % 20 == 0) letters.everySecond();
-        if (age % 6000 == 0 && changed) save();
+        // 一分鐘存一次，當機最多少一分鐘
+        if (age % 1200 == 0) {
+            beasts.sweep();
+            if (changed) save();
+        }
     }
 
     private File dataFile() { return new File(getDataFolder(), "data.yml"); }

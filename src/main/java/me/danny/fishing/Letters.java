@@ -191,7 +191,10 @@ final class Letters implements Listener {
             Location at = p.getLocation();
             Bukkit.getScheduler().runTask(plugin, () -> {
                 p.closeInventory();
-                for (int i = 0; i < 2; i++) at.getWorld().spawn(at.clone().add(rng.nextGaussian(), 0, rng.nextGaussian()), Drowned.class, d -> d.setTarget(p));
+                for (int i = 0; i < 2; i++) at.getWorld().spawn(at.clone().add(rng.nextGaussian(), 0, rng.nextGaussian()), Drowned.class, d -> {
+                    d.setPersistent(false);
+                    d.setTarget(p);
+                });
             });
         } else Text.send(p, "letter-found");
         done(p, t.substring(5));
