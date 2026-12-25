@@ -50,6 +50,7 @@ public final class FishingPlugin extends JavaPlugin implements Listener {
     Anglers anglers;
     Letters letters;
     Records records;
+    Volumes volumes;
     /** 沒裝商團就是 null。 */
     Stall stall;
     Shop shop;
@@ -74,10 +75,11 @@ public final class FishingPlugin extends JavaPlugin implements Listener {
         anglers = new Anglers(this, rng);
         letters = new Letters(this, rng, data);
         records = new Records(this, rng, data);
+        volumes = new Volumes(this);
         shop = new Shop(this, rng);
         fisherman = new Fisherman(this);
         load();
-        for (Listener l : new Listener[]{this, beasts, anglers, letters, fisherman}) getServer().getPluginManager().registerEvents(l, this);
+        for (Listener l : new Listener[]{this, beasts, anglers, letters, fisherman, volumes}) getServer().getPluginManager().registerEvents(l, this);
         if (getServer().getPluginManager().isPluginEnabled("RandomCaravan")) {
             try {
                 stall = Stall.join(this);
@@ -287,6 +289,10 @@ public final class FishingPlugin extends JavaPlugin implements Listener {
                 if (p != null) new Book(this).open(p, "here");
             }
             case "top" -> records.top(s);
+            // 書裡的連結用的，翻到正在看的那本的下一章
+            case "read" -> {
+                if (p != null) volumes.turn(p, args.length > 1 ? args[1].toLowerCase(Locale.ROOT) : null);
+            }
             case "test" -> {
                 if (!admin) { Text.send(s, "no-permission"); return true; }
                 Happening h = args.length > 1 ? happenings.get(args[1].toLowerCase(Locale.ROOT)) : null;

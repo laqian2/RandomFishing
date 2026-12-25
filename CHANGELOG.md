@@ -1,5 +1,14 @@
 # 更新紀錄 Changelog
 
+## 1.7.0
+- 圖鑑有實體書了：跟商團魚販買，或蹲下對漁夫村民右鍵買，8 條鱈魚加一本書
+- 買來是空白的，誰先翻開就寫上誰的名字，所以可以買來送人
+- 寫好之後丟給別人或放在講台上，大家都能翻到你釣過什麼，看到的一直是最新紀錄，你不在線上也行
+- 原版抄書的方法也能用。放在講台上的，蹲下空手右鍵可以拿下來
+- 價格在 `trades.yml` 的 `book`，不想賣就把 `config.yml` 的 `fishing-book` 改成 `false`
+
+The fishing book is now a real item, sold by the caravan's fishmonger and by fisherman villagers (sneak and right-click) for 8 cod and a book. It is blank until someone opens it, then it is theirs. Give it away or put it on a lectern and anyone can read your catches, always up to date, even while you are offline. Price under `book` in `trades.yml`.
+
 ## 1.6.1
 - 人離開、下線或死掉後，釣上來的怪 10 秒內就會走，不會留在原地。時間在 `advanced.yml` 的 `alone-seconds`
 - 魚販一離開，頭上的魚和字馬上收掉

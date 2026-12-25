@@ -3,6 +3,7 @@ package me.danny.fishing;
 import org.bukkit.Bukkit;
 import org.bukkit.NamespacedKey;
 import org.bukkit.configuration.ConfigurationSection;
+import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.meta.ItemMeta;
 import org.bukkit.persistence.PersistentDataType;
@@ -79,6 +80,14 @@ final class Items {
     ItemStack scale() {
         ConfigurationSection s = plugin.settings().getConfigurationSection("scale");
         return make("scale", s.getString("item", "prismarine_shard"), Text.pick(s.getString("name")), "uncommon", List.of(Text.pick(s.getString("lore", ""))));
+    }
+
+    /** 魚販賣的，還沒寫上名字。 */
+    ItemStack blankBook() { return make("blank-book", "book", Text.say("book-blank"), null, List.of(Text.say("book-blank-about")), "enchantment_glint_override=true"); }
+
+    /** 某個人的圖鑑。內容照 uuid 去查，所以轉手、抄寫之後還是那個人的。 */
+    ItemStack volume(Player p) {
+        return make("book:" + p.getUniqueId(), "written_book", Text.say("book-item", p.getName()), null, List.of(Text.say("book-item-about")), new Book(plugin).keepsake(p));
     }
 
     ItemStack letter(String id, String note, int x, int z) {

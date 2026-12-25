@@ -25,6 +25,12 @@ name: "魚販 | Fishmonger"
 offers: 12
 offers-by-the-sea: 3
 
+# 實體的圖鑑，每趟都有。take 留空就不賣
+# The fishing book as an item, always in stock. Leave take empty to stop selling it
+book:
+  take: "cod 8 + book 1"
+  times: 8
+
 # 魚種很多，所以他大多要大家最近釣到的魚（%）。0 就是完全隨機
 # With so many kinds, he mostly asks for fish people caught lately (%). 0 for fully random
 recent-share: 80

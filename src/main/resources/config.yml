@@ -67,6 +67,10 @@ event-title: true
 # The line stays hooked to the creature you caught. Reel again to yank it
 hook-line: true
 
+# 賣實體的圖鑑，價格在 trades.yml 的 book。商團魚販和漁夫村民（蹲下右鍵）都有賣
+# Sell the fishing book as an item, priced under book in trades.yml. Fishmongers and fisherman villagers (sneak and right-click) have it
+fishing-book: true
+
 # 旅行商團多一位魚販（要裝 RandomCaravan 2.19.0 以上）
 # Adds a fishmonger to the caravan (needs RandomCaravan 2.19.0 or newer)
 fishmonger: true

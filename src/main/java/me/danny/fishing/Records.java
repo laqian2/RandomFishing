@@ -11,6 +11,7 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
+import java.util.UUID;
 
 /** 圖鑑和最大紀錄，存在 data.yml。 */
 final class Records {
@@ -75,14 +76,20 @@ final class Records {
         plugin.changed = true;
     }
 
-    int times(Player p, Happening h) { return data.getInt("met." + p.getUniqueId() + "." + h.id(), 0); }
+    int times(Player p, Happening h) { return times(p.getUniqueId(), h); }
 
-    int met(Player p) { return (int) plugin.happenings.values().stream().filter(h -> times(p, h) > 0).count(); }
+    int times(UUID p, Happening h) { return data.getInt("met." + p + "." + h.id(), 0); }
+
+    int met(UUID p) { return (int) plugin.happenings.values().stream().filter(h -> times(p, h) > 0).count(); }
 
     /** 這個人釣過最大的；沒釣過是 0。 */
-    double best(Player p, Fish f) { return data.getDouble("book." + p.getUniqueId() + "." + f.id(), 0); }
+    double best(Player p, Fish f) { return best(p.getUniqueId(), f); }
 
-    int kinds(Player p) { return (int) plugin.fish.values().stream().filter(f -> best(p, f) > 0).count(); }
+    double best(UUID p, Fish f) { return data.getDouble("book." + p + "." + f.id(), 0); }
+
+    int kinds(Player p) { return kinds(p.getUniqueId()); }
+
+    int kinds(UUID p) { return (int) plugin.fish.values().stream().filter(f -> best(p, f) > 0).count(); }
 
     double record(Fish f) { return data.getDouble("best." + f.id() + ".cm", 0); }
 

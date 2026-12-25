@@ -37,8 +37,12 @@ final class Fisherman implements Listener {
 
     @EventHandler(priority = EventPriority.HIGH, ignoreCancelled = true)
     public void onClick(PlayerInteractEntityEvent e) {
-        if (!(e.getRightClicked() instanceof Villager v) || v.getProfession() != Villager.Profession.FISHERMAN || !v.isAdult() || !open()) return;
+        if (!(e.getRightClicked() instanceof Villager v) || v.getProfession() != Villager.Profession.FISHERMAN || !v.isAdult()) return;
         Player p = e.getPlayer();
+        if (!open()) {
+            bookOnly(e, p);
+            return;
+        }
         ItemStack hand = p.getInventory().getItemInMainHand();
         String kind = plugin.items.kind(hand);
         if (!p.isSneaking() && !kind.startsWith("fish:") && !kind.equals("scale")) return;
@@ -61,6 +65,18 @@ final class Fisherman implements Listener {
         plugin.shop.refresh(p);
         if (now.wanted != null) Text.send(p, "wants", Text.pick(now.wanted.name()));
         p.openMerchant(now.shop, true);
+    }
+
+    /** 有商團的時候魚販的生意歸商團，漁夫只賣圖鑑。設成 off 就什麼都不賣。 */
+    private void bookOnly(PlayerInteractEntityEvent e, Player p) {
+        String m = String.valueOf(plugin.settings().get("villager-fishmonger")).toLowerCase(java.util.Locale.ROOT);
+        org.bukkit.inventory.MerchantRecipe r = p.isSneaking() && m.equals("auto") ? plugin.shop.book() : null;
+        if (r == null) return;
+        e.setCancelled(true);
+        if (e.getHand() != EquipmentSlot.HAND) return;
+        Merchant shop = merchant(Text.say("book-title"));
+        shop.setRecipes(java.util.List.of(r));
+        p.openMerchant(shop, true);
     }
 
     /** 帶標題的寫法已經被標記為舊的，哪天拿掉了就用沒有標題的。 */

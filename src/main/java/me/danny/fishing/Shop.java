@@ -47,7 +47,24 @@ final class Shop {
                 plugin.getLogger().warning("trades.yml 有一行看不懂，先跳過｜Skipped a line: " + m + " (" + x.getMessage() + ")");
             }
         }
+        MerchantRecipe book = book();
+        if (book != null) out.add(book);
         return new Shelf(out, used ? want : null);
+    }
+
+    /** 實體圖鑑，每趟都有，排在最後。關掉或寫錯就是 null。 */
+    MerchantRecipe book() {
+        String take = plugin.trades.getString("book.take", "");
+        if (take.isBlank() || !plugin.settings().getBoolean("fishing-book", true)) return null;
+        try {
+            MerchantRecipe r = new MerchantRecipe(plugin.items.blankBook(), 0, plugin.trades.getInt("book.times", 8), false, 0, 0f);
+            String[] costs = take.split("\\+");
+            for (int i = 0; i < Math.min(2, costs.length); i++) r.addIngredient(cost(costs[i].trim(), null));
+            return r;
+        } catch (RuntimeException e) {
+            plugin.getLogger().warning("trades.yml > book 看不懂，先不賣｜skipped: " + e.getMessage());
+            return null;
+        }
     }
 
     /** take 是「common 4」「fish:moonfish 2」「scale 3」，兩樣用 + 接起來。 */
@@ -76,7 +93,10 @@ final class Shop {
         ItemStack i;
         if (p[0].equals("scale")) i = plugin.items.scale();
         else if (p[0].startsWith("fish:")) i = plugin.items.fish(plugin.fish.get(p[0].substring(5)));
-        else {
+        else if (java.util.Arrays.stream(Fish.Rarity.values()).noneMatch(x -> x.key().equals(p[0]))) {
+            // 原版物品
+            i = plugin.items.roll(p[0]).get(0);
+        } else {
             Fish.Rarity rarity = Fish.Rarity.valueOf(p[0].toUpperCase(java.util.Locale.ROOT));
             Fish f = want != null ? want : choose(rarity);
             if (f == null) throw new IllegalArgumentException("沒有這種稀有度的魚｜no fish of this rarity");

@@ -44,6 +44,7 @@
 
 - 打 `/fishing` 翻開一本書，記錄你釣過最大的、遇過的每件事
 - 照地點分章，沒釣過的會提示哪裡找得到
+- 有實體書：跟魚販買，或蹲下對漁夫村民右鍵買。給別人或放講台上，大家都能翻你的紀錄
 - 打 `/fishing here` 看現在腳下這裡釣得到什麼
 - 收集到 10、25、50、80、120 種和全部都有獎勵
 
@@ -151,6 +152,7 @@ Don't like it? Don't reel in, or switch hotbar slots to cut the line.
 
 - `/fishing` opens a book with your biggest catches and everything you have met
 - Split by place, with hints for fish you have not caught
+- Buy it as a real item from the fishmonger or a fisherman villager (sneak and right-click). Hand it over or put it on a lectern, and anyone can read your catches
 - `/fishing here` shows what is biting where you stand
 - Rewards at 10, 25, 50, 80, 120 and all kinds
 

@@ -11,7 +11,9 @@ import java.util.Map;
 record Happening(String id, Kind kind, String name, String say, double weight, String sign, boolean announce, String world, List<Map<?, ?>> steps, List<String> prize) {
     enum Kind { THREAT, SURPRISE, ABSURD }
 
-    String title(org.bukkit.entity.Player p) { return Text.pick(name).replace("%player%", p.getName()); }
+    String title(org.bukkit.entity.Player p) { return title(p.getName()); }
+
+    String title(String who) { return Text.pick(name).replace("%player%", who); }
 
     static Happening parse(String id, Kind kind, ConfigurationSection s) {
         List<Map<?, ?>> steps = s.getMapList("do");
