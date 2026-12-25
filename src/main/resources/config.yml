@@ -71,6 +71,9 @@ hook-line: true
 # Adds a fishmonger to the caravan (needs RandomCaravan 2.19.0 or newer)
 fishmonger: true
 
+# 魚販頭上飄著這趟特別想收的魚  Float the fish he wants most above his head
+fishmonger-sign: true
+
 # 沒裝商團時，漁夫村民就是魚販：蹲下右鍵，或拿著特殊魚右鍵
 # Without the caravan, fisherman villagers buy special fish: sneak and right-click, or right-click holding one
 # auto 沒裝商團才開   on 一直開   off 關掉

@@ -1,7 +1,7 @@
 # 插件靠這個檔案知道有沒有新版｜The plugin reads this to find new versions
-version: '1.5.0'
+version: '1.6.0'
 needs: '26.3'
-sha256: fab4fc6d36e1a9c4241aba802286dcd3fd5431f5e42adde7e376cb2fc626224e
+sha256: f8c89be129c7c124583f57ad1d8ab2b190fe11789142475e3b181d5c0b08b371
 notes:
-  zh: [指令說明變成可以點的書，魚線會勾住釣上來的生物，多個奇遇重做]
-  en: [Clickable command guide, the line hooks what you catch, several encounters reworked]
+  zh: [商團魚販頭上會飄著最想收的魚和數量]
+  en: [The caravan fishmonger shows the fish he wants most above his head]

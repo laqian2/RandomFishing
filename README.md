@@ -64,6 +64,7 @@
 **搭配旅行商團（不裝也可以）**
 
 - 裝了 [RandomCaravan](https://github.com/laqian2/RandomCaravan) 2.19.0 以上，商團會多一位魚販
+- 頭上會飄著這趟特別想收的魚，那一種只要一半的量
 - 他不給綠寶石，換的是盲盒、護身符、詞條裝備這些東西
 - 獎品也會多出商團的商品
 
@@ -168,6 +169,7 @@ Don't like it? Don't reel in, or switch hotbar slots to cut the line.
 **With the caravan (optional)**
 
 - With [RandomCaravan](https://github.com/laqian2/RandomCaravan) 2.19.0 or newer, a fishmonger travels along
+- The fish he wants most floats above his head, and he takes it at half the amount
 - He pays in blind boxes, charms and rolled gear instead of emeralds
 - Prizes include caravan goods too
 

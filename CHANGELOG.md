@@ -1,5 +1,10 @@
 # 更新紀錄 Changelog
 
+## 1.6.0
+- 商團的魚販頭上會飄著這趟特別想收的魚和數量，那一格換完就收起來。不想要就把 `fishmonger-sign` 改成 `false`
+
+The caravan's fishmonger shows the fish he wants most, and how many, above his head until that trade runs out. Set `fishmonger-sign: false` to hide it.
+
 ## 1.5.0
 - `/fishing help` 變成一本可以點的書：每個指令一行名字、一行說明，點了就執行。管理員可以直接點奇遇、魚和魚餌，不用打代號
 - 魚線會真的勾在釣上來的生物身上，再收一次竿可以把牠扯過來。不想要就把 `hook-line` 改成 `false`

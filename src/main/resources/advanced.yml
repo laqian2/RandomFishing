@@ -224,6 +224,7 @@ messages:
   letter-trap: "箱子是空的，但是旁邊有人 | The chest is empty, but you are not alone"
   not-a-cod: "這條魚很特別，別當成普通的賣掉，留給魚販 | This fish is special. Keep it for the fishmonger"
   wants: "魚販這趟特別想收%s，只要一半的量。大魚直接拿著對他按右鍵 | The fishmonger really wants %s this visit, at half the amount. Hold a big fish and right-click to hand it over"
+  wants-sign: "想收 %s ×%d | Wants %s ×%d"
   big-sold: "魚販收下了 %2$.1f 公分的%1$s | The fishmonger takes the %2$.1f cm %1$s"
   big-enough: "魚販這趟收了你 %d 條大魚，下次再來 | The fishmonger has taken %d big fish from you this visit. Come back next time"
   big-no: "魚販現在拿不出東西跟你換 | The fishmonger has nothing to trade for it right now"

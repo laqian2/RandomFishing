@@ -96,6 +96,7 @@ public final class FishingPlugin extends JavaPlugin implements Listener {
     public void onDisable() {
         if (beasts != null) beasts.clear();
         if (anglers != null) anglers.clear();
+        if (stall != null) stall.clear();
         if (data != null) save();
     }
 
@@ -103,6 +104,7 @@ public final class FishingPlugin extends JavaPlugin implements Listener {
         age++;
         beasts.tick(age);
         anglers.tick(age);
+        if (stall != null) stall.tick(age);
         if (age % 20 == 0) letters.everySecond();
         if (age % 6000 == 0 && changed) save();
     }

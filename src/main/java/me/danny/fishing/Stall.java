@@ -21,12 +21,14 @@ final class Stall implements Listener {
     private final FishingPlugin plugin;
     /** 這趟特別想收的魚。 */
     private String wanted;
+    private final Sign sign;
     /** 這趟每人已經交了幾條大魚。 */
     private final Map<UUID, Integer> sold = new HashMap<>();
 
     private Stall(FishingPlugin plugin) {
         this.plugin = plugin;
         wanted = plugin.data.getString("wanted");
+        sign = new Sign(plugin, ID);
     }
 
     static Stall join(FishingPlugin plugin) {
@@ -36,6 +38,10 @@ final class Stall implements Listener {
         Bukkit.getPluginManager().registerEvents(s, plugin);
         return s;
     }
+
+    void tick(int age) { sign.tick(age, wanted); }
+
+    void clear() { sign.clear(); }
 
     ItemStack goods(String what) { return CaravanApi.item(what); }
 
