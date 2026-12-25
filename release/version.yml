@@ -1,7 +1,7 @@
 # 插件靠這個檔案知道有沒有新版｜The plugin reads this to find new versions
 version: '1.8.0'
 needs: '26.3'
-sha256: 4cb009d32d7dbce0b775105137a101390472038ccb1ea7295107add5adedf5a0
+sha256: 88abbad12b2ccb707774f8f526f8f794dac6a68448cca70e38964c7ec59c652a
 notes:
-  zh: [指令說明改回可以點的文字，並減少背景掃描]
-  en: [Command help is clickable chat text again with less background scanning]
+  zh: [Spigot 上魚一靠近就看得到徵兆，魚線也會勾住生物, 水淺的地方看到徵兆就一定釣得到, 同時來好幾團時每位魚販各有牌子, 指令說明改回可以點的文字]
+  en: ["On Spigot, signs now show as the fish approaches and the line stays hooked to creatures", No more vanilla catches after a sign in shallow water, Every fishmonger has his own sign when several caravans visit, Command help is clickable chat text again]

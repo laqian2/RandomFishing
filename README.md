@@ -1,20 +1,18 @@
 # RandomFishing 隨機釣魚
 
-[中文](#中文) | [English](#english)
+**繁體中文** | [English](README.en.md)
 
-支援 Paper、Spigot 26.3｜Supports Paper and Spigot 26.3
+Minecraft 伺服器插件，支援 Paper、Spigot 26.3
 
-作者 Author：qian2
+作者：qian2
 
-![特殊魚 Special fish](docs/fish.png)
-
-## 中文
+![特殊魚](docs/fish.png)
 
 釣魚會釣到更多東西：特別的魚、一封信、一群苦力怕，或是一頭很大的牛。
 
 原版釣得到的東西都還釣得到，大約七成的竿就是原版漁獲，機率也沒改。玩家不用裝任何東西。拔掉插件後，釣到的魚照樣能吃能烤，存檔不受影響。
 
-### 特色
+## 特色
 
 **看浮標決定拉不拉**
 
@@ -48,7 +46,7 @@
 - 打 `/fishing here` 看現在腳下這裡釣得到什麼
 - 收集到 10、25、50、80、120 種和全部都有獎勵
 
-![圖鑑 Fishing book](docs/book.png)
+![圖鑑](docs/book.png)
 
 **放心玩**
 
@@ -64,12 +62,12 @@
 
 **搭配旅行商團（不裝也可以）**
 
-- 裝了 [RandomCaravan](https://github.com/laqian2/RandomCaravan) 2.19.0 以上，商團會多一位魚販
+- 裝了 [RandomCaravan](https://github.com/laqian2/RandomCaravan) 2.19.0 以上，商團會多一位魚販。同時來好幾團時，每位魚販想收的魚各不相同
 - 頭上會飄著這趟特別想收的魚，那一種只要一半的量
 - 他不給綠寶石，換的是盲盒、護身符、詞條裝備這些東西
 - 獎品也會多出商團的商品
 
-### 安裝
+## 安裝
 
 1. 把 `release/RandomFishing.jar` 放進伺服器的 `plugins` 資料夾
 2. 重開伺服器，設定檔會自動產生
@@ -77,13 +75,13 @@
 
 預設是繁體中文。想換英文就把 `config.yml` 的 `language` 改成 `en_us`。
 
-### 更新
+## 更新
 
 有新版時會通知管理員。打 `/fishing update` 下載，重開伺服器就會換上。設定檔會自動更新，你改過的地方會保留。
 
 想全自動就把 `config.yml` 的 `updates` 改成 `auto`，不想連網檢查就改成 `off`。檢查時只會連到 GitHub，不會傳送伺服器的資料。
 
-### 指令
+## 指令
 
 | 指令 | 用途 |
 | --- | --- |
@@ -104,11 +102,11 @@
 
 `test`、`next`、`give` 後面不寫東西，會在聊天列出全部選項，點名字就好。
 
-![指令說明 Commands](docs/commands.png)
+![指令說明](docs/commands.png)
 
 不想讓某些人釣到這些東西，就拿掉他們的 `fishing.use` 權限。
 
-### 設定檔
+## 設定檔
 
 - `config.yml`：機率、傷害、開關，看這個就夠了
 - `fish.yml`、`events.yml`、`trades.yml`：魚、奇遇、魚販，照格式就能加自己的
@@ -116,112 +114,8 @@
 
 更多說明：[魚和奇遇總表](docs/ITEMS.md)、[自訂說明](docs/CUSTOMIZE.md)、[更新紀錄](CHANGELOG.md)
 
-## English
-
-Fishing brings up more than fish: rare species, a letter, a crowd of creepers, or one very large cow.
-
-Everything from vanilla fishing can still be caught. About 70% of casts are plain vanilla catches with the usual odds. Players install nothing, and your catches can still be eaten and cooked if the plugin is removed. Your world is not affected.
-
-### Features
-
-**Read the bobber**
-
-Each cast brings up one thing, and the bobber tells you what before the bite:
-
-| Sign | Probably |
-| --- | --- |
-| Plain splash | Vanilla catch |
-| Thick bubbles | Special fish. Extra thick means a big one |
-| Smoke and hissing | TNT or something else explosive |
-| Water darkens around the bobber | Monsters |
-| A glow | A surprise |
-| A ring of light, and a sound the whole server hears | Do not let go |
-| Notes and purple smoke | Something absurd |
-
-Don't like it? Don't reel in, or switch hotbar slots to cut the line.
-
-**What you can catch**
-
-- 159 special fish. Every kind of terrain has its own, some only at certain times or weather, each with its own length
-- 20 threats: TNT, empty boots, an electric eel, a siren song, a giant of the deep...
-- 17 surprises: a letter in a bottle, a fish school, a fish thief, a fisher's lunch...
-- 13 absurdities: a creeper group ticket, a gigantic pufferfish, another you...
-- The line stays hooked to whatever creature you caught. Reel again to yank it
-
-**The fishing book**
-
-- `/fishing` opens a book with your biggest catches and everything you have met
-- Split by place, with hints for fish you have not caught
-- Buy it as a real item from the fishmonger or a fisherman villager (sneak and right-click). Hand it over or put it on a lectern, and anyone can read your catches
-- `/fishing here` shows what is biting where you stand
-- Rewards at 10, 25, 50, 80, 120 and all kinds
-
-**Safe for your builds**
-
-- Mobs, TNT and anvils never break blocks or hurt animals, villagers and decorations
-- Extras appear only in open water, so fish farms keep vanilla loot
-- Letter chests are buried only in natural ground, away from builds, and you can mark areas to keep out of
-
-**Trading**
-
-- Sneak and right-click a fisherman villager, or right-click holding a special fish, to trade for bait, hard-to-find vanilla items and gear
-- A normal right-click still opens vanilla trades. The villager is not changed
-- Hand in big fish by right-clicking with one. Bigger is better
-
-**With the caravan (optional)**
-
-- With [RandomCaravan](https://github.com/laqian2/RandomCaravan) 2.19.0 or newer, a fishmonger travels along
-- The fish he wants most floats above his head, and he takes it at half the amount
-- He pays in blind boxes, charms and rolled gear instead of emeralds
-- Prizes include caravan goods too
-
-### Install
-
-1. Put `release/RandomFishing.jar` in your server's `plugins` folder
-2. Restart the server. The settings files are created for you
-3. Go fishing
-
-The default language is Traditional Chinese. For English, set `language: en_us` in `config.yml` and type `/fishing reload`.
-
-### Updating
-
-Admins are told when a new version comes out. Type `/fishing update` to download it, then restart the server. Settings update themselves and keep your changes.
-
-For fully automatic downloads, set `updates: auto` in `config.yml`. Set it to `off` to never check. Checking only contacts GitHub and sends nothing about your server.
-
-### Commands
-
-| Command | What it does |
-| --- | --- |
-| `/fishing` | Open your book |
-| `/fishing help` | List the commands, click to run |
-| `/fishing here` | What bites where you stand |
-| `/fishing top` | Server records |
-
-For admins (permission `fishing.admin`, ops by default):
-
-| Command | What it does |
-| --- | --- |
-| `/fishing test <event>` | Make something happen now. Press Tab to choose |
-| `/fishing next <fish or event>` | Pick what your next cast brings up |
-| `/fishing give <item> [count]` | Get fish, bait or items |
-| `/fishing update` | Check for and download a new version |
-| `/fishing reload` | Reload the settings files |
-
-Remove the `fishing.use` permission from anyone who should only get vanilla catches.
-
-### Settings
-
-- `config.yml`: chances, damage and switches, enough for most servers
-- `fish.yml`, `events.yml`, `trades.yml`: add your own fish, events and trades
-- `advanced.yml`: places, bait, letters, book rewards and texts
-
-More: [fish and events](docs/ITEMS.md), [customizing](docs/CUSTOMIZE.md), [changelog](CHANGELOG.md)
-
-## 授權 License
+## 授權
 
 Copyright (C) 2026 qian2
 
 以 [GPL v3](LICENSE) 授權：可以自由使用、修改、散布，但散布改過的版本時，要用同樣的授權公開原始碼，並保留作者名稱。
-
-Licensed under the [GNU GPL v3](LICENSE). You may use, change and share it. If you share a changed version, publish its source under the same license and keep the author's name.

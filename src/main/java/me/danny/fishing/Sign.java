@@ -1,9 +1,6 @@
 package me.danny.fishing;
 
-import me.danny.caravan.api.CaravanStockEvent;
-import org.bukkit.Bukkit;
 import org.bukkit.Location;
-import org.bukkit.World;
 import org.bukkit.entity.Display;
 import org.bukkit.entity.ItemDisplay;
 import org.bukkit.entity.TextDisplay;
@@ -14,59 +11,35 @@ import org.bukkit.util.Transformation;
 import org.joml.Quaternionf;
 import org.joml.Vector3f;
 
-/** 魚販頭上飄著這趟特別想收的魚和數量。原版的展示實體，不存檔；收夠了或他走了就收掉。 */
+/** 一位魚販頭上飄著他這趟特別想收的魚和數量。原版的展示實體，不存檔；收夠了或他走了就收掉。 */
 final class Sign {
     private final FishingPlugin plugin;
-    private final String tag;
-    private WanderingTrader trader;
+    private final WanderingTrader trader;
     private ItemDisplay icon;
     private TextDisplay text;
     /** 現在寫著什麼，一樣就不用重畫。 */
     private String shown;
 
-    Sign(FishingPlugin plugin, String id) {
+    Sign(FishingPlugin plugin, WanderingTrader trader) {
         this.plugin = plugin;
-        tag = CaravanStockEvent.TAG + id;
+        this.trader = trader;
     }
 
-    void tick(int age, String wanted) {
-        if (age % 20 == 0) look(wanted);
-        // 他走了或區塊卸載了，牌子馬上收，不等下一秒
-        if (shown != null && !trader.isValid()) clear();
-        // 他在營地裡會走動，用傳送跟著，不騎在他身上，才不會害商團搬不動他
-        if (age % 2 == 0 && shown != null) follow();
-    }
-
-    private void look(String wanted) {
-        Fish f = wanted == null || !plugin.settings().getBoolean("fishmonger-sign", true) ? null : plugin.fish.get(wanted);
-        if (f == null) {
-            clear();
-            return;
-        }
-        if (trader == null || !trader.isValid()) {
-            clear();
-            trader = null;
-            return;
-        }
-        ItemStack ask = asks(f);
+    /** 每秒看一次要不要換字。wanted 是 null 就收掉。 */
+    void look(Fish wanted) {
+        ItemStack ask = wanted == null || !plugin.settings().getBoolean("fishmonger-sign", true) ? null : asks(wanted);
         if (ask == null) {
             clear();
             return;
         }
-        String say = Text.say("wants-sign", Text.pick(f.name()), ask.getAmount());
+        String say = Text.say("wants-sign", Text.pick(wanted.name()), ask.getAmount());
         if (say.equals(shown) && icon.isValid() && text.isValid()) return;
         clear();
         draw(ask, say);
     }
 
-    /** 剛出現的流浪商人是不是我們的魚販。平常不搜尋，等他出現才知道。 */
-    void met(WanderingTrader t) { if (t.isValid() && t.getScoreboardTags().contains(tag)) trader = t; }
-
-    /** 插件比商團晚啟動時，他可能已經在場上了，只找這一次。 */
-    void find() { for (World w : Bukkit.getWorlds()) for (WanderingTrader t : w.getEntitiesByClass(WanderingTrader.class)) met(t); }
-
     /** 那一格還換得到，就回傳他要的魚和數量；賣完了是 null。 */
-    private ItemStack asks(Fish f) {
+    ItemStack asks(Fish f) {
         for (MerchantRecipe r : trader.getRecipes()) {
             if (r.getUses() >= r.getMaxUses()) continue;
             for (ItemStack i : r.getIngredients()) if (plugin.items.kind(i).equals("fish:" + f.id())) return i;
@@ -106,7 +79,9 @@ final class Sign {
         return l;
     }
 
-    private void follow() {
+    /** 他在營地裡會走動，用傳送跟著，不騎在他身上，才不會害商團搬不動他。 */
+    void follow() {
+        if (shown == null) return;
         Location at = above(trader.getLocation(), 2.8);
         if (!at.getWorld().equals(text.getWorld()) || at.distanceSquared(text.getLocation()) < 0.0004) return;
         text.teleport(at);

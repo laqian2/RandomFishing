@@ -17,9 +17,11 @@ import org.bukkit.inventory.ItemStack;
 
 import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Random;
+import java.util.Set;
 import java.util.UUID;
 
 /**
@@ -41,16 +43,24 @@ final class Anglers implements Listener {
     private final FishingPlugin plugin;
     private final Random rng;
     private final Map<UUID, Plan> plans = new HashMap<>();
+    /** 已經咬鉤、水域也夠大的浮標。 */
+    private final Set<UUID> bitten = new HashSet<>();
     private final List<School> schools = new ArrayList<>();
+    private final Bobber bobber;
 
     Anglers(FishingPlugin plugin, Random rng) {
         this.plugin = plugin;
         this.rng = rng;
+        bobber = new Bobber(plugin);
     }
 
     @EventHandler(priority = EventPriority.HIGH, ignoreCancelled = true)
     public void onFish(PlayerFishEvent e) {
         FishHook hook = e.getHook();
+        if (Bobber.lured(e.getState())) {
+            plans.computeIfAbsent(hook.getUniqueId(), k -> plan(e.getPlayer(), hook));
+            return;
+        }
         switch (e.getState()) {
             case FISHING -> {
                 FishHook old = out.put(e.getPlayer().getUniqueId(), hook);
@@ -60,17 +70,22 @@ final class Anglers implements Listener {
                     hook.setWaitTime(5, 25);
                 }
             }
-            case LURED -> plans.computeIfAbsent(hook.getUniqueId(), k -> plan(e.getPlayer(), hook));
             case BITE -> {
                 Plan p = plans.computeIfAbsent(hook.getUniqueId(), k -> plan(e.getPlayer(), hook));
+                // 水域夠不夠大在這一刻定案。之後浮標會被往下拖，水淺時拖到底就不算開放水域，不能因此反悔
+                if (!fits(hook)) return;
+                bitten.add(hook.getUniqueId());
                 sign(p, true);
             }
             case CAUGHT_FISH -> {
                 Plan p = plans.remove(hook.getUniqueId());
-                if (p != null && !p.nothing() && fits(hook)) land(e, p);
+                if (bitten.remove(hook.getUniqueId()) && p != null && !p.nothing()) land(e, p);
             }
             // 沒拉到、收竿、勾到別的：這次就算了，下一條重新決定
-            default -> plans.remove(hook.getUniqueId());
+            default -> {
+                plans.remove(hook.getUniqueId());
+                bitten.remove(hook.getUniqueId());
+            }
         }
     }
 
@@ -220,7 +235,8 @@ final class Anglers implements Listener {
         FishHook now = out.get(p.getUniqueId());
         if (!p.isOnline() || p.isDead() || !e.isValid() || now != null && now.isValid() || !rod(p)) return;
         if (!p.getWorld().equals(e.getWorld()) || p.getLocation().distanceSquared(e.getLocation()) > 30 * 30) return;
-        FishHook line = p.launchProjectile(FishHook.class);
+        FishHook line = bobber.cast(p);
+        if (line == null) return;
         line.setHookedEntity(e);
         out.put(p.getUniqueId(), line);
         held.put(line.getUniqueId(), e);
@@ -253,6 +269,11 @@ final class Anglers implements Listener {
         lines();
         if (age % 4 != 0) return;
         plans.values().removeIf(p -> !p.hook.isValid());
+        if (!bitten.isEmpty()) bitten.retainAll(plans.keySet());
+        if (!bobber.told) for (FishHook h : out.values()) {
+            if (plans.containsKey(h.getUniqueId()) || held.containsKey(h.getUniqueId()) || !bobber.near(h)) continue;
+            if (h.getShooter() instanceof Player p) plans.put(h.getUniqueId(), plan(p, h));
+        }
         ambient = age % 20 == 0;
         for (Plan p : plans.values()) sign(p, false);
         long now = System.currentTimeMillis();
@@ -271,7 +292,7 @@ final class Anglers implements Listener {
 
     /** strong 是咬鉤的那一下，會有聲音。 */
     private void sign(Plan p, boolean strong) {
-        if (!plugin.settings().getBoolean("signs", true) || p.nothing() || !fits(p.hook)) return;
+        if (!plugin.settings().getBoolean("signs", true) || p.nothing() || !bitten.contains(p.hook.getUniqueId()) && !fits(p.hook)) return;
         Location at = p.hook.getLocation().add(0, 0.15, 0);
         int n = strong ? 5 : 1;
         switch (p.sign()) {
@@ -328,6 +349,7 @@ final class Anglers implements Listener {
         out.clear();
         held.clear();
         plans.clear();
+        bitten.clear();
         schools.clear();
     }
 }

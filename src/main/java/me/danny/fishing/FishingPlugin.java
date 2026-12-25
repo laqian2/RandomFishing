@@ -26,6 +26,8 @@ import java.io.IOException;
 import java.io.InputStream;
 import java.io.InputStreamReader;
 import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
+import java.nio.file.StandardCopyOption;
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.List;
@@ -56,7 +58,9 @@ public final class FishingPlugin extends JavaPlugin implements Listener {
     Shop shop;
     Fisherman fisherman;
     /** data.yml 有東西要存。 */
-    boolean changed;
+    volatile boolean changed;
+    private final Object saving = new Object();
+    private int saves, written;
     private YamlConfiguration settings;
     private int age;
 
@@ -101,7 +105,7 @@ public final class FishingPlugin extends JavaPlugin implements Listener {
         if (beasts != null) beasts.clear();
         if (anglers != null) anglers.clear();
         if (stall != null) stall.clear();
-        if (data != null) save();
+        if (data != null) save(true);
     }
 
     private void tick() {
@@ -111,17 +115,35 @@ public final class FishingPlugin extends JavaPlugin implements Listener {
         if (stall != null) stall.tick(age);
         if (age % 20 == 0) letters.everySecond();
         // 一分鐘存一次，當機最多少一分鐘
-        if (age % 1200 == 0 && changed) save();
+        if (age % 1200 == 0 && changed) save(false);
     }
 
     private File dataFile() { return new File(getDataFolder(), "data.yml"); }
 
-    private void save() {
-        try {
-            data.save(dataFile());
-            changed = false;
-        } catch (IOException e) {
-            getLogger().warning("Could not save data.yml: " + e.getMessage());
+    /** 內容在主執行緒先抄好，寫檔案放背景。now 是關機用的，寫完才回來。 */
+    private void save(boolean now) {
+        String text = data.saveToString();
+        int turn = ++saves;
+        changed = false;
+        if (now) write(text, turn);
+        else getServer().getScheduler().runTaskAsynchronously(this, () -> write(text, turn));
+    }
+
+    /** 先寫到旁邊再換上去，寫到一半當機也不會弄壞原本的。舊的晚到就不寫。 */
+    private void write(String text, int turn) {
+        synchronized (saving) {
+            if (turn < written) return;
+            File to = dataFile(), part = new File(getDataFolder(), "data.yml.tmp");
+            try {
+                Files.createDirectories(getDataFolder().toPath());
+                Files.writeString(part.toPath(), text);
+                Files.move(part.toPath(), to.toPath(), StandardCopyOption.REPLACE_EXISTING);
+                written = turn;
+            } catch (IOException e) {
+                // 下一分鐘再試
+                changed = true;
+                getLogger().warning("data.yml 存不起來｜Could not save data.yml: " + e);
+            }
         }
     }
 
