@@ -5,6 +5,7 @@ import me.danny.caravan.api.CaravanStockEvent;
 import org.bukkit.Bukkit;
 import org.bukkit.Location;
 import org.bukkit.World;
+import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.entity.Entity;
 import org.bukkit.entity.Player;
 import org.bukkit.entity.WanderingTrader;
@@ -25,13 +26,16 @@ import java.util.UUID;
 /** 商團裡的魚販，同時來好幾團時每位各記各的。只有裝了 RandomCaravan 2.19 以上才會載入這個類別。 */
 final class Stall implements Listener {
     private static final String ID = "fishmonger", TAG = CaravanStockEvent.TAG + ID;
-    /** 記得最近幾個營地想收什麼。駐點的商團重開後不會重新進貨，要靠這個認回來。 */
-    private static final int CAMPS = 32;
-    /** 魚販離營地中心最多幾格。 */
+    /** 記得最近幾趟。不在場上的超過這麼多，最舊的就忘掉。 */
+    private static final int VISITS = 100;
+    /** 1.8.0 的魚販離營地中心最多幾格。 */
     private static final double NEAR = 16;
 
-    /** 一位魚販：頭上的牌子、特別想收的魚、每人已經交了幾條大魚。 */
-    private record Monger(WanderingTrader trader, String wanted, Sign sign, Map<UUID, Integer> sold) {}
+    /**
+     * 一位魚販。visit 是這一趟的編號，寫在商團的代號裡，跟著貨架走：
+     * 趕路的商隊走遠再遇到、駐點重開，都是換一個新的商人，但編號一樣。想收什麼、每人交了幾條大魚都記在編號底下。
+     */
+    private record Monger(WanderingTrader trader, String visit, Sign sign) {}
 
     private final FishingPlugin plugin;
     private final Map<UUID, Monger> here = new HashMap<>();
@@ -58,7 +62,7 @@ final class Stall implements Listener {
                 i.remove();
                 continue;
             }
-            if (age % 20 == 0) m.sign.look(plugin.fish.get(m.wanted));
+            if (age % 20 == 0) m.sign.look(wanted(m.visit));
             m.sign.follow();
         }
     }
@@ -83,37 +87,60 @@ final class Stall implements Listener {
 
     /** 是我們的魚販就記下來；不是就回傳 null。 */
     private Monger met(WanderingTrader t) {
-        if (!t.isValid() || !t.getScoreboardTags().contains(TAG)) return null;
-        return here.computeIfAbsent(t.getUniqueId(), id -> {
-            Sign sign = new Sign(plugin, t);
-            String w = wanted(t.getLocation());
-            Fish f = w == null ? null : plugin.fish.get(w);
-            // 貨架上沒有這種魚，就是別人的紀錄
-            return new Monger(t, f != null && sign.asks(f) != null ? w : "", sign, new HashMap<>());
-        });
+        Monger known = here.get(t.getUniqueId());
+        if (known != null || !t.isValid()) return known;
+        for (String tag : t.getScoreboardTags()) {
+            if (!tag.startsWith(TAG)) continue;
+            String visit = tag.length() > TAG.length() + 1 ? tag.substring(TAG.length() + 1) : before(t.getLocation());
+            Monger m = new Monger(t, visit, new Sign(plugin, t));
+            here.put(t.getUniqueId(), m);
+            return m;
+        }
+        return null;
     }
 
-    // ==================== 每個營地想收什麼 ====================
+    // ==================== 每一趟記的事 ====================
 
     @EventHandler
     public void onStock(CaravanStockEvent e) {
         if (!plugin.settings().getBoolean("fishmonger", true)) return;
         Shop.Shelf s = plugin.shop.stock(e.getTheme() != null && e.getTheme().matches(".*(ocean|beach|river|swamp|mangrove).*"));
-        remember(e.getCamp(), s.wanted() == null ? "" : s.wanted().id());
-        e.addStall(ID, Text.pick(plugin.trades.getString("name", "魚販 | Fishmonger")), s.trades());
+        // 用時間當編號，舊的排前面
+        long now = System.currentTimeMillis();
+        while (plugin.data.contains("visits." + Long.toString(now, 36))) now++;
+        String visit = Long.toString(now, 36);
+        plugin.data.set("visits." + visit + ".wants", s.wanted() == null ? "" : s.wanted().id());
+        plugin.changed = true;
+        forget();
+        e.addStall(ID + "_" + visit, Text.pick(plugin.trades.getString("name", "魚販 | Fishmonger")), s.trades());
     }
 
-    /** 一行是「x z 魚 世界」，新的在後面。同一個地方只留最新的。世界名稱可能有空格，放最後。 */
-    private void remember(Location camp, String fish) {
-        List<String> all = new ArrayList<>(plugin.data.getStringList("camps"));
-        all.removeIf(l -> away(l, camp) < 1);
-        all.add(camp.getBlockX() + " " + camp.getBlockZ() + " " + (fish.isEmpty() ? "-" : fish) + " " + camp.getWorld().getName());
-        plugin.data.set("camps", all.size() > CAMPS ? new ArrayList<>(all.subList(all.size() - CAMPS, all.size())) : all);
+    private void forget() {
+        ConfigurationSection all = plugin.data.getConfigurationSection("visits");
+        if (all == null) return;
+        List<String> old = new ArrayList<>(all.getKeys(false));
+        for (Monger m : here.values()) old.remove(m.visit);
+        old.sort(null);
+        for (int i = 0; i < old.size() - VISITS; i++) all.set(old.get(i), null);
+    }
+
+    /** 這趟特別想收的魚，沒有就是 null。 */
+    private Fish wanted(String visit) { return plugin.fish.get(plugin.data.getString("visits." + visit + ".wants", "")); }
+
+    // ---- 1.8.0 進的貨沒有編號，用位置認
+
+    /** 給他補一個編號。商團換貨以後就用不到了。 */
+    private String before(Location at) {
+        String visit = "0_" + at.getBlockX() + "_" + at.getBlockZ();
+        if (plugin.data.contains("visits." + visit)) return visit;
+        String fish = camp(at);
+        plugin.data.set("visits." + visit + ".wants", fish == null ? "" : fish);
         plugin.changed = true;
+        return visit;
     }
 
     /** 離這裡最近的營地想收的魚；一樣近就看比較新的。 */
-    private String wanted(Location at) {
+    private String camp(Location at) {
         String best = null;
         double least = NEAR;
         for (String l : plugin.data.getStringList("camps")) {
@@ -148,11 +175,18 @@ final class Stall implements Listener {
         Player p = e.getPlayer();
         if (plugin.shop.big(p.getInventory().getItemInMainHand())) {
             e.setCancelled(true);
-            plugin.shop.handIn(p, m.sold);
+            String path = "visits." + m.visit + ".big." + p.getUniqueId();
+            int had = plugin.data.getInt(path);
+            Map<UUID, Integer> sold = new HashMap<>(Map.of(p.getUniqueId(), had));
+            plugin.shop.handIn(p, sold);
+            if (sold.get(p.getUniqueId()) != had) {
+                plugin.data.set(path, sold.get(p.getUniqueId()));
+                plugin.changed = true;
+            }
             return;
         }
         plugin.shop.refresh(p);
-        Fish w = plugin.fish.get(m.wanted);
+        Fish w = wanted(m.visit);
         // 那一格換完了就不用再講
         if (w != null && m.sign.asks(w) != null) Text.send(p, "wants", Text.pick(w.name()));
     }

@@ -1,7 +1,7 @@
 # 插件靠這個檔案知道有沒有新版｜The plugin reads this to find new versions
-version: '1.8.0'
+version: '1.8.1'
 needs: '26.3'
-sha256: 88abbad12b2ccb707774f8f526f8f794dac6a68448cca70e38964c7ec59c652a
+sha256: ad1807854b409b0b8c6faba9f2e2df6c8f81ae298196c381146d95095a651e67
 notes:
-  zh: [Spigot 上魚一靠近就看得到徵兆，魚線也會勾住生物, 水淺的地方看到徵兆就一定釣得到, 同時來好幾團時每位魚販各有牌子, 指令說明改回可以點的文字]
-  en: ["On Spigot, signs now show as the fish approaches and the line stays hooked to creatures", No more vanilla catches after a sign in shallow water, Every fishmonger has his own sign when several caravans visit, Command help is clickable chat text again]
+  zh: [趕路的商隊走遠再遇到時，魚販的牌子不會再不見, 同一趟最多收 3 條大魚，走遠再回來也不會重算]
+  en: [The fishmonger keeps his sign when a travelling caravan comes back into view, The limit of 3 big fish per visit no longer resets when he comes back]

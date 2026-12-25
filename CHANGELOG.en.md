@@ -2,6 +2,11 @@
 
 [繁體中文](CHANGELOG.md) | **English**
 
+## 1.8.1
+
+- Fixed: when a travelling caravan went out of sight and came back, the fishmonger lost his sign and wanted fish
+- Fixed: the limit of 3 big fish per visit reset when a caravan came back into view or a resident one restarted
+
 ## 1.8.0
 
 - Fixed on Spigot: signs only showed at the moment of the bite. They now appear as the fish approaches, 1-4 seconds earlier, as on Paper
