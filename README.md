@@ -88,7 +88,7 @@
 | 指令 | 用途 |
 | --- | --- |
 | `/fishing` | 翻開圖鑑 |
-| `/fishing help` | 指令說明，一本可以點的書，不用記指令 |
+| `/fishing help` | 列出指令，點了就執行 |
 | `/fishing here` | 這裡現在釣得到什麼 |
 | `/fishing top` | 全服最大紀錄 |
 
@@ -102,7 +102,7 @@
 | `/fishing update` | 檢查並下載新版 |
 | `/fishing reload` | 重新載入設定檔 |
 
-`test`、`next`、`give` 後面不寫東西，會翻開一本清單讓你點。
+`test`、`next`、`give` 後面不寫東西，會在聊天列出全部選項，點名字就好。
 
 ![指令說明 Commands](docs/commands.png)
 
@@ -194,7 +194,7 @@ For fully automatic downloads, set `updates: auto` in `config.yml`. Set it to `o
 | Command | What it does |
 | --- | --- |
 | `/fishing` | Open your book |
-| `/fishing help` | A clickable command guide |
+| `/fishing help` | List the commands, click to run |
 | `/fishing here` | What bites where you stand |
 | `/fishing top` | Server records |
 

@@ -107,7 +107,7 @@ final class Beasts implements Listener {
         return e.getPersistentDataContainer().has(mark, PersistentDataType.BYTE) && !all.containsKey(e.getUniqueId()) && (plugin.stall == null || !plugin.stall.owns(e));
     }
 
-    /** 開機時和每分鐘掃一次。 */
+    /** 只在開機時掃一次，之後靠載入區塊時檢查。 */
     void sweep() { for (org.bukkit.World w : Bukkit.getWorlds()) for (Entity e : w.getEntities()) if (stray(e)) e.remove(); }
 
     void bar(Beast b, String name, BarColor color) { b.bar = Bukkit.createBossBar(name, color, BarStyle.SOLID); }

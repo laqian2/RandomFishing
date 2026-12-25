@@ -4,9 +4,11 @@ import me.danny.caravan.api.CaravanApi;
 import me.danny.caravan.api.CaravanStockEvent;
 import org.bukkit.Bukkit;
 import org.bukkit.entity.Player;
+import org.bukkit.entity.WanderingTrader;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.EventPriority;
 import org.bukkit.event.Listener;
+import org.bukkit.event.entity.CreatureSpawnEvent;
 import org.bukkit.event.player.PlayerInteractEntityEvent;
 import org.bukkit.inventory.EquipmentSlot;
 import org.bukkit.inventory.ItemStack;
@@ -36,6 +38,7 @@ final class Stall implements Listener {
         CaravanStockEvent.getHandlerList();
         Stall s = new Stall(plugin);
         Bukkit.getPluginManager().registerEvents(s, plugin);
+        s.sign.find();
         return s;
     }
 
@@ -46,6 +49,12 @@ final class Stall implements Listener {
     boolean owns(org.bukkit.entity.Entity e) { return sign.owns(e); }
 
     ItemStack goods(String what) { return CaravanApi.item(what); }
+
+    /** 商團生出商人之後才貼標籤，所以晚一刻再認。 */
+    @EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
+    public void onSpawn(CreatureSpawnEvent e) {
+        if (e.getEntity() instanceof WanderingTrader t) Bukkit.getScheduler().runTask(plugin, () -> sign.met(t));
+    }
 
     @EventHandler
     public void onStock(CaravanStockEvent e) {

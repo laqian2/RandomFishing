@@ -30,14 +30,14 @@ final class Sign {
     }
 
     void tick(int age, String wanted) {
-        if (age % 20 == 0) look(age, wanted);
+        if (age % 20 == 0) look(wanted);
         // 他走了或區塊卸載了，牌子馬上收，不等下一秒
         if (shown != null && !trader.isValid()) clear();
         // 他在營地裡會走動，用傳送跟著，不騎在他身上，才不會害商團搬不動他
         if (age % 2 == 0 && shown != null) follow();
     }
 
-    private void look(int age, String wanted) {
+    private void look(String wanted) {
         Fish f = wanted == null || !plugin.settings().getBoolean("fishmonger-sign", true) ? null : plugin.fish.get(wanted);
         if (f == null) {
             clear();
@@ -45,8 +45,8 @@ final class Sign {
         }
         if (trader == null || !trader.isValid()) {
             clear();
-            trader = age % 60 == 0 ? find() : null;
-            if (trader == null) return;
+            trader = null;
+            return;
         }
         ItemStack ask = asks(f);
         if (ask == null) {
@@ -59,10 +59,11 @@ final class Sign {
         draw(ask, say);
     }
 
-    private WanderingTrader find() {
-        for (World w : Bukkit.getWorlds()) for (WanderingTrader t : w.getEntitiesByClass(WanderingTrader.class)) if (t.isValid() && t.getScoreboardTags().contains(tag)) return t;
-        return null;
-    }
+    /** 剛出現的流浪商人是不是我們的魚販。平常不搜尋，等他出現才知道。 */
+    void met(WanderingTrader t) { if (t.isValid() && t.getScoreboardTags().contains(tag)) trader = t; }
+
+    /** 插件比商團晚啟動時，他可能已經在場上了，只找這一次。 */
+    void find() { for (World w : Bukkit.getWorlds()) for (WanderingTrader t : w.getEntitiesByClass(WanderingTrader.class)) met(t); }
 
     /** 那一格還換得到，就回傳他要的魚和數量；賣完了是 null。 */
     private ItemStack asks(Fish f) {

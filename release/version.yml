@@ -1,7 +1,7 @@
 # 插件靠這個檔案知道有沒有新版｜The plugin reads this to find new versions
-version: '1.7.0'
+version: '1.8.0'
 needs: '26.3'
-sha256: 4813b77e1fff77cac6166866617452044ae071c6c0ac9f10ee8cb8bb6763bcb1
+sha256: 4cb009d32d7dbce0b775105137a101390472038ccb1ea7295107add5adedf5a0
 notes:
-  zh: [實體的釣魚圖鑑，跟魚販或漁夫村民買，別人也看得到你的紀錄]
-  en: [The fishing book as a real item sold by fishmongers and fishermen]
+  zh: [指令說明改回可以點的文字，並減少背景掃描]
+  en: [Command help is clickable chat text again with less background scanning]

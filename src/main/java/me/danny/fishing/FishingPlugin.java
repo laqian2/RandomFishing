@@ -111,10 +111,7 @@ public final class FishingPlugin extends JavaPlugin implements Listener {
         if (stall != null) stall.tick(age);
         if (age % 20 == 0) letters.everySecond();
         // 一分鐘存一次，當機最多少一分鐘
-        if (age % 1200 == 0) {
-            beasts.sweep();
-            if (changed) save();
-        }
+        if (age % 1200 == 0 && changed) save();
     }
 
     private File dataFile() { return new File(getDataFolder(), "data.yml"); }
@@ -296,20 +293,20 @@ public final class FishingPlugin extends JavaPlugin implements Listener {
             case "test" -> {
                 if (!admin) { Text.send(s, "no-permission"); return true; }
                 Happening h = args.length > 1 ? happenings.get(args[1].toLowerCase(Locale.ROOT)) : null;
-                if (p == null || h == null) { help(s, "test", null); return true; }
+                if (p == null || h == null) { new Guide(this).open(s, "test", null); return true; }
                 anglers.reel(p);
                 anglers.happen(p, water(p), h);
             }
             case "next" -> {
                 if (!admin) { Text.send(s, "no-permission"); return true; }
                 String id = args.length > 1 ? args[1].toLowerCase(Locale.ROOT) : "";
-                if (p == null || !fish.containsKey(id) && !happenings.containsKey(id)) { help(s, "next", null); return true; }
+                if (p == null || !fish.containsKey(id) && !happenings.containsKey(id)) { new Guide(this).open(s, "next", null); return true; }
                 anglers.next(p, id);
                 Text.send(p, "next-set", Text.pick(fish.containsKey(id) ? fish.get(id).name() : happenings.get(id).name()).replace("%player%", p.getName()));
             }
             case "give" -> {
                 if (!admin) { Text.send(s, "no-permission"); return true; }
-                if (p == null || args.length < 2) { help(s, "give", null); return true; }
+                if (p == null || args.length < 2) { new Guide(this).open(s, "give", null); return true; }
                 String line = String.join(" ", java.util.Arrays.copyOfRange(args, 1, args.length));
                 List<ItemStack> got = fish.containsKey(args[1]) && args.length > 2 && args[2].equals("big") ? List.of(items.fish(fish.get(args[1]), fish.get(args[1]).max()))
                         : items.rollAll(List.of(fish.containsKey(args[1]) ? "fish:" + line : line), null);
@@ -325,15 +322,9 @@ public final class FishingPlugin extends JavaPlugin implements Listener {
                 load();
                 Text.send(s, "reloaded", fish.size(), happenings.size());
             }
-            default -> help(s, args.length > 1 ? args[1].toLowerCase(Locale.ROOT) : "", args.length > 2 ? args[2].toLowerCase(Locale.ROOT) : null);
+            default -> new Guide(this).open(s, args.length > 1 ? args[1].toLowerCase(Locale.ROOT) : "", args.length > 2 ? args[2].toLowerCase(Locale.ROOT) : null);
         }
         return true;
-    }
-
-    /** 玩家看書，後台看文字。 */
-    private void help(CommandSender s, String topic, String chapter) {
-        if (s instanceof Player p) new Guide(this).open(p, topic, chapter);
-        else Guide.print(s, s.hasPermission("fishing.admin"));
     }
 
     /** 測試時把事情放在眼前的水面；附近沒水就放在前方 5 格。 */

@@ -1,5 +1,12 @@
 # 更新紀錄 Changelog
 
+## 1.8.0
+- `/fishing help` 改回聊天文字：一行一個指令，點了就執行，游標停著看得到細節
+- 管理員打 `/fishing test`、`next`、`give`，會直接列出所有選項，點名字就好
+- 省效能：不再每分鐘掃過全部實體，也不再定時尋找魚販，改成開機、載入區塊和他出現時才檢查
+
+Command help is chat text again: one line per command, click to run, hover for details. `/fishing test`, `next` and `give` list every choice as clickable names. The minute-by-minute entity scan and the timed search for the fishmonger are gone.
+
 ## 1.7.0
 - 圖鑑有實體書了：跟商團魚販買，或蹲下對漁夫村民右鍵買，8 條鱈魚加一本書
 - 買來是空白的，誰先翻開就寫上誰的名字，所以可以買來送人
