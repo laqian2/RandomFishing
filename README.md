@@ -4,6 +4,8 @@
 
 Minecraft 伺服器插件，支援 Paper、Spigot 26.3
 
+[下載](https://github.com/laqian2/RandomFishing/raw/main/release/RandomFishing.jar) | [回報問題](https://github.com/laqian2/RandomFishing/issues/new/choose)
+
 作者：qian2
 
 ![示意圖，不是遊戲截圖](docs/cover.png)
@@ -100,7 +102,7 @@ Minecraft 伺服器插件，支援 Paper、Spigot 26.3
 
 ## 安裝
 
-1. 把 `release/RandomFishing.jar` 放進伺服器的 `plugins` 資料夾
+1. [下載 RandomFishing.jar](https://github.com/laqian2/RandomFishing/raw/main/release/RandomFishing.jar)，放進伺服器的 `plugins` 資料夾
 2. 重開伺服器，設定檔會自動產生
 3. 去釣魚
 
@@ -158,6 +160,11 @@ Minecraft 伺服器插件，支援 Paper、Spigot 26.3
 - `advanced.yml`：地點、魚餌、瓶中信、圖鑑獎勵、文字
 
 更多說明：[魚和奇遇總表](docs/ITEMS.md)、[自訂說明](docs/CUSTOMIZE.md)、[更新紀錄](CHANGELOG.md)
+
+## 給開發者
+
+- 其他插件可以用 `FishingApi` 問最近哪裡魚多，寫法在[自訂說明](docs/CUSTOMIZE.md#其他插件)
+- 自己編譯：裝好 JDK 25 和 Maven，先看 [CONTRIBUTING.md](CONTRIBUTING.md)
 
 ## 授權
 

@@ -1,7 +1,7 @@
 # 插件靠這個檔案知道有沒有新版｜The plugin reads this to find new versions
-version: '1.16.2'
+version: '1.16.3'
 needs: '26.3'
-sha256: f699d87d03f819dae04e28e30d9e1291a3a8f920f0d70e1d3736c358212a6165
+sha256: c9998a31825c324b89220ea02ca7c6b915b28625c28c12641172af34fb88a57c
 notes:
-  zh: ["修正圖鑑的數字、星星、進度條沒有對齊"]
-  en: ["Fixed the Chinese fishing book not lining up with the Unicode font"]
+  zh: ["釣上來的怪物不佔生怪名額", "自訂說明補齊所有欄位"]
+  en: ["Fished-up monsters no longer use the mob cap", "The guide lists every field"]

@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+
+  <groupId>me.qian2</groupId>
+  <artifactId>RandomFishing</artifactId>
+  <!-- 要跟 src/main/resources/plugin.yml 一樣 Keep in step with plugin.yml -->
+  <version>1.16.3</version>
+  <packaging>jar</packaging>
+  <name>RandomFishing</name>
+  <url>https://github.com/laqian2/RandomFishing</url>
+  <licenses>
+    <license>
+      <name>GPL-3.0-only</name>
+      <url>https://www.gnu.org/licenses/gpl-3.0.html</url>
+    </license>
+  </licenses>
+
+  <properties>
+    <maven.compiler.release>21</maven.compiler.release>
+    <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+  </properties>
+
+  <repositories>
+    <repository>
+      <id>papermc</id>
+      <url>https://repo.papermc.io/repository/maven-public/</url>
+    </repository>
+  </repositories>
+
+  <dependencies>
+    <dependency>
+      <groupId>io.papermc.paper</groupId>
+      <artifactId>paper-api</artifactId>
+      <version>26.3.build.278-stable</version>
+      <scope>provided</scope>
+    </dependency>
+    <!-- 先從商團的 release 抓一份放進 libs Get it from the release folder of RandomCaravan -->
+    <dependency>
+      <groupId>me.qian2</groupId>
+      <artifactId>RandomCaravan</artifactId>
+      <version>any</version>
+      <scope>system</scope>
+      <systemPath>${project.basedir}/libs/RandomCaravan.jar</systemPath>
+    </dependency>
+  </dependencies>
+
+  <build>
+    <finalName>RandomFishing</finalName>
+    <plugins>
+      <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-compiler-plugin</artifactId>
+        <version>3.14.0</version>
+        <configuration>
+          <proc>none</proc>
+        </configuration>
+      </plugin>
+      <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-jar-plugin</artifactId>
+        <version>3.4.2</version>
+        <configuration>
+          <archive>
+            <manifestEntries>
+              <paperweight-mappings-namespace>mojang</paperweight-mappings-namespace>
+            </manifestEntries>
+          </archive>
+        </configuration>
+      </plugin>
+    </plugins>
+  </build>
+</project>

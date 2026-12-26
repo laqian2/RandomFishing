@@ -4,6 +4,8 @@
 
 A Minecraft server plugin for Paper and Spigot 26.3
 
+[Download](https://github.com/laqian2/RandomFishing/raw/main/release/RandomFishing.jar) | [Report a problem](https://github.com/laqian2/RandomFishing/issues/new/choose)
+
 Author: qian2
 
 ![Artwork, not a screenshot](docs/cover.png)
@@ -102,7 +104,7 @@ The picture above shows the texture pack, which is off by default. See [Texture 
 
 ## Install
 
-1. Put `release/RandomFishing.jar` in your server's `plugins` folder
+1. [Download RandomFishing.jar](https://github.com/laqian2/RandomFishing/raw/main/release/RandomFishing.jar) and put it in the `plugins` folder
 2. Restart the server. The settings files are created for you
 3. Go fishing
 
@@ -160,6 +162,11 @@ Remove the `fishing.use` permission from anyone who should only get vanilla catc
 - `advanced.yml`: places, bait, letters, book rewards and texts
 
 More: [fish and events](docs/ITEMS.en.md), [customizing](docs/CUSTOMIZE.en.md), [changelog](CHANGELOG.en.md)
+
+## For developers
+
+- Other plugins can ask `FishingApi` where the fish are biting, see [Customizing](docs/CUSTOMIZE.en.md#other-plugins)
+- To build it, install JDK 25 and Maven and read [CONTRIBUTING.en.md](CONTRIBUTING.en.md)
 
 ## License
 

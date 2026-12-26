@@ -1,0 +1,14 @@
+name: 許願 Idea
+description: 想要新的魚、新功能 Suggest fish or features
+labels: [enhancement]
+body:
+  - type: textarea
+    id: idea
+    attributes:
+      label: 想要什麼 What would you like
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: 會怎麼用 How would you use it

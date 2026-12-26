@@ -2,6 +2,12 @@
 
 [繁體中文](CHANGELOG.md) | **English**
 
+## 1.16.3
+
+- Monsters you fish up no longer use up the vanilla mob cap, so mob farms nearby keep running
+- The customizing guide now lists every field for fish, events, the fishmonger and bait
+- Download and bug report links on the GitHub page
+
 ## 1.16.2
 
 - Fixed numbers and links in the Chinese fishing book not lining up for players using the Unicode font. The Chinese book now always uses that font, so it looks the same for everyone. The English book is unchanged

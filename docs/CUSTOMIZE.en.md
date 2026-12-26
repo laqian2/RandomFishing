@@ -59,7 +59,27 @@ Add `ice-hole: true` to a place and it only counts in small holes in the ice.
 
 For a one-off spot, `where: [desert]` works too, with `hint` for the text.
 
-Every field is explained at the top of `fish.yml`.
+Every field of `fish.yml`:
+
+| Field | Meaning | If left out |
+| --- | --- | --- |
+| `name`, `lore` | Name and description | The id, empty |
+| `item` | The real item. `cod` and `salmon` can be cooked | `cod` |
+| `model` | Look like another item | Same as `item` |
+| `icon` | Small icon in the book | From its looks |
+| `rarity` | `common` `uncommon` `rare` `legendary` `mythic` | `common` |
+| `length` | `[smallest, largest]` in cm | Required |
+| `place` | Where it lives, ids under `places` | Anywhere |
+| `where`, `hint` | Biomes written directly, and the hint in the book | From `place` |
+| `world` | `overworld` `nether` `end` `any` | Overworld, or that of its `place` |
+| `time` | `day` `night` `any` | `any` |
+| `weather` | `clear` `rain` `thunder` `any` | `any` |
+| `moon` | `full` `new` `any` | `any` |
+| `eat` | An effect and its seconds, such as `night_vision 30`, up to 120 | None |
+| `glint` | `true` for an enchanted glint | No |
+| `enabled` | `false` turns it off | `true` |
+
+`places` take `name`, `biomes`, `world` and `ice-hole` for holes in the ice only.
 
 ## Adding an event
 
@@ -75,6 +95,17 @@ threat:
       - {mob: goat, count: 3, chase: 8, health: 40}
     prize: ["scale", "goat_horn 30%"]
 ```
+
+| Field | Meaning | If left out |
+| --- | --- | --- |
+| `name`, `say` | Name, and a line only the angler sees. `%player%` is the angler | The id, empty |
+| `weight` | Higher comes up more often | 10 |
+| `sign` | `smoke` `dark` `sparkle` `strange` `bubbles` `none` | Threats `dark`, surprises `sparkle`, absurd ones `strange` |
+| `announce` | Tell the server | Only absurd ones |
+| `world` | `overworld` `nether` `end` `any` | `any` |
+| `prize` | Given for winning or surviving | None |
+| `do` | What happens | Required |
+| `enabled` | `false` turns it off | `true` |
 
 Steps run top to bottom. Try it right away with `/fishing test my_event`.
 
@@ -144,6 +175,48 @@ Whatever you write, these mobs, TNT and anvils never break blocks or hurt animal
 | `bait:big`, `scale` | Bait, deep-sea scale |
 | `chest:shipwreck_treasure` | Unopened vanilla chest |
 | `caravan:box`, `caravan:lucky-bag`, `caravan:gear rare` | Caravan goods, or what `without-caravan` lists if the caravan is not installed |
+
+## The fishmonger
+
+All in `trades.yml`:
+
+| Section | Fields |
+| --- | --- |
+| Top | `offers` per visit, `offers-by-the-sea` extra, `recent-share` % that ask for fish people caught lately |
+| `book` | The book as an item: `take` (empty to stop selling it), `times` |
+| `shelf` | How many of each kind are always out, matching `kind` below |
+| Each line of `trades` | `take`, `give`, `times` (2), `weight` (10), `kind`, `sea: true` only near water |
+| `local` | Local goods: `groups` per visit, `take` fish per swap, `times` per player. Each of `goods` has `name`, `from` (places), `give`, `weight` |
+| `mix` | Mixed fish: `take` different kinds, `times`, `give` |
+| `big` | Big fish: `per-visit` per player, `bonus` for rarity, and `prizes` with `from` a score and what to `give` |
+
+`take: common 3` means 3 of one random common fish. `fish:moonfish 2` and `scale 3` work too, joined with `+`. In `give`, `/` picks one at random.
+
+## Bait, letters and the rest
+
+`advanced.yml`:
+
+| Section | Fields |
+| --- | --- |
+| `baits` | `item`, `name`, `lore`; multipliers `fish` `rare` `size` `threat` `surprise` `absurd`; `time` and `weather` to fool the fish |
+| `chum`, `hotspot` | Chum and rumors: `radius`, `minutes`, `days`, `fish`, `local`, `places`, `says` |
+| `rarity`, `local-bonus`, `fooled-bonus` | Rarity weights, how much likelier local fish are, and fish fooled by bait |
+| `luck-effect` | Per point of luck: `rare` `size` `swap`, up to `max` points |
+| `seek-chance` | Fish notes: % that a fish of each rarity is the one on the note |
+| `big-from`, `book-stars` | What counts as big, and sizes for stars in the book |
+| `book-prizes` | Collection rewards: `at` how many kinds, `give` what |
+| `letter` | Letters: `distance`, `trap-chance`, `loot` in the chest, `notes` |
+| `without-caravan` | What `caravan:` goods become without RandomCaravan |
+| `limits` | Limits for mobs, how long they stay, and blast damage |
+| `messages` | Every text. Leave empty to hide |
+
+## Other plugins
+
+```java
+String line = FishingApi.rumor(); // where the fish are biting, or null
+```
+
+Call it on the main thread only. To recognise special fish, read the tags on the item: `randomfishing:kind` is `fish:<id>`, and big fish also have `randomfishing:length`.
 
 ## Still in code
 

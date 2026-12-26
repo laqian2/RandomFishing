@@ -1,0 +1,37 @@
+name: 回報問題 Bug report
+description: 東西壞了、怪怪的 Something is broken
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: 發生什麼事 What happened
+      description: 做了什麼、結果怎樣、本來以為會怎樣 What you did, what you got, what you expected
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: 插件版本 Plugin version
+      placeholder: 1.0.0
+    validations:
+      required: true
+  - type: input
+    id: server
+    attributes:
+      label: 伺服器 Server
+      description: 打 /version 看得到 Shown by /version
+      placeholder: Paper 26.3 / Spigot 26.3
+    validations:
+      required: true
+  - type: textarea
+    id: log
+    attributes:
+      label: 錯誤訊息 Error log
+      description: 在 logs/latest.log。貼之前先把 IP 位址刪掉 Found in logs/latest.log. Remove IP addresses first
+      render: text
+  - type: textarea
+    id: more
+    attributes:
+      label: 其他 Anything else
+      description: 改過的設定、一起用的插件、截圖 Changed settings, other plugins, screenshots

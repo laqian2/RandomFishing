@@ -59,7 +59,27 @@ places:
 
 只有一種魚要特別的地方，也可以直接寫 `where: [desert]`，提示用 `hint` 寫。
 
-全部欄位寫在 `fish.yml` 最上面。
+`fish.yml` 全部的欄位：
+
+| 欄位 | 意思 | 沒寫的話 |
+| --- | --- | --- |
+| `name`、`lore` | 名字、說明 | 代號、空的 |
+| `item` | 本體，用 `cod`、`salmon` 就能烤 | `cod` |
+| `model` | 看起來像別的物品 | 跟 `item` 一樣 |
+| `icon` | 圖鑑裡的小圖示 | 照外觀挑 |
+| `rarity` | `common` `uncommon` `rare` `legendary` `mythic` | `common` |
+| `length` | `[最小, 最大]` 公分 | 一定要寫 |
+| `place` | 住在哪，`places` 的代號 | 到處都有 |
+| `where`、`hint` | 直接寫生態域、圖鑑裡的提示 | 照 `place` |
+| `world` | `overworld` `nether` `end` `any` | 主世界，有 `place` 就照地點 |
+| `time` | `day` `night` `any` | `any` |
+| `weather` | `clear` `rain` `thunder` `any` | `any` |
+| `moon` | `full` `new` `any` | `any` |
+| `eat` | 吃了的效果和秒數，例如 `night_vision 30`，最多 120 | 沒有 |
+| `glint` | `true` 有附魔光澤 | 否 |
+| `enabled` | `false` 就不會出現 | `true` |
+
+`places` 的欄位：`name` 名字、`biomes` 生態域、`world` 哪個世界、`ice-hole` 只算冰洞。
 
 ## 加一件事
 
@@ -75,6 +95,17 @@ threat:
       - {mob: goat, count: 3, chase: 8, health: 40}
     prize: ["scale", "goat_horn 30%"]
 ```
+
+| 欄位 | 意思 | 沒寫的話 |
+| --- | --- | --- |
+| `name`、`say` | 名字、只有自己看到的一句話，`%player%` 是釣到的人 | 代號、空的 |
+| `weight` | 越大越常出現 | 10 |
+| `sign` | 徵兆：`smoke` `dark` `sparkle` `strange` `bubbles` `none` | 威脅 `dark`、驚喜 `sparkle`、離譜 `strange` |
+| `announce` | 通知全服 | 只有離譜的會 |
+| `world` | `overworld` `nether` `end` `any` | `any` |
+| `prize` | 打贏或撐過後拿到的東西 | 沒有 |
+| `do` | 發生什麼事 | 一定要寫 |
+| `enabled` | `false` 就不會出現 | `true` |
 
 `do` 從上到下做。寫好後打 `/fishing test my_event` 馬上試。
 
@@ -144,6 +175,48 @@ threat:
 | `bait:big`、`scale` | 魚餌、深海鱗片 |
 | `chest:shipwreck_treasure` | 沒開過的原版寶箱 |
 | `caravan:box`、`caravan:lucky-bag`、`caravan:gear rare` | 商團的商品，沒裝商團就換成 `without-caravan` 寫的 |
+
+## 改魚販
+
+都在 `trades.yml`：
+
+| 哪一段 | 欄位 |
+| --- | --- |
+| 最上面 | `offers` 每趟擺幾樣、`offers-by-the-sea` 海邊主題多幾樣、`recent-share` 幾 % 收大家最近釣到的魚 |
+| `book` | 實體圖鑑：`take` 要什麼（留空不賣）、`times` 可以買幾次 |
+| `shelf` | 每一類固定擺幾樣，類別就是下面的 `kind` |
+| `trades` 每一行 | `take` 他要什麼、`give` 給什麼、`times` 幾次（2）、`weight` 多常出現（10）、`kind` 哪一類、`sea: true` 只在水邊的主題 |
+| `local` | 地方特產：`groups` 每趟幾組、`take` 交幾條、`times` 每人幾次；`goods` 每組有 `name`、`from`（地點）、`give`、`weight` |
+| `mix` | 雜魚：`take` 幾種不同的、`times`、`give` |
+| `big` | 大魚：`per-visit` 每人每趟幾條、`bonus` 稀有度加分、`prizes` 每一行 `from` 幾分以上給 `give` |
+
+`take` 寫 `common 3` 是隨機一種普通魚 3 條，也能寫 `fish:moonfish 2`、`scale 3`，兩樣用 `+` 接。`give` 用 `/` 隔開代表隨機一樣。
+
+## 魚餌、瓶中信和其他
+
+`advanced.yml`：
+
+| 哪一段 | 欄位 |
+| --- | --- |
+| `baits` | `item`、`name`、`lore`；倍數 `fish` `rare` `size` `threat` `surprise` `absurd`；`time`、`weather` 讓魚以為是那個時間或天氣 |
+| `chum`、`hotspot` | 窩料和傳聞：`radius`、`minutes`、`days`、`fish`、`local`、`places`、`says` |
+| `rarity`、`local-bonus`、`fooled-bonus` | 各稀有度的比例、當地的魚多幾倍、被魚餌騙來的多幾倍 |
+| `luck-effect` | 每 1 點幸運：`rare` `size` `swap`，最多算到 `max` |
+| `seek-chance` | 尋魚單：每種稀有度有幾 % 會是單子上那種 |
+| `big-from`、`book-stars` | 多大算大魚、圖鑑的星星要多大 |
+| `book-prizes` | 收集獎勵：`at` 幾種、`give` 給什麼 |
+| `letter` | 瓶中信：`distance` 多遠、`trap-chance` 陷阱機率、`loot` 箱子裡的東西、`notes` 信的內容 |
+| `without-caravan` | 沒裝商團時，`caravan:` 的東西換成什麼 |
+| `limits` | 怪物數量、停留秒數、爆炸傷害的上限 |
+| `messages` | 全部文字，留空就不顯示 |
+
+## 其他插件
+
+```java
+String line = FishingApi.rumor(); // 「聽說櫻花林最近魚很多」，沒有就是 null
+```
+
+只能在主執行緒呼叫。想認出特殊魚就讀物品上的標記：`randomfishing:kind` 是 `fish:代號`，大魚另外有 `randomfishing:length`。
 
 ## 還是寫在程式裡的
 

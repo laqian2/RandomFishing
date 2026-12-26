@@ -16,6 +16,7 @@ import org.bukkit.entity.Entity;
 import org.bukkit.entity.FallingBlock;
 import org.bukkit.entity.Fox;
 import org.bukkit.entity.LivingEntity;
+import org.bukkit.entity.Mob;
 import org.bukkit.entity.Player;
 import org.bukkit.entity.Projectile;
 import org.bukkit.entity.TNTPrimed;
@@ -99,6 +100,8 @@ final class Beasts implements Listener {
     /** 我們生的臨時實體都要過這裡：不存檔，而且認得出來，萬一留下來也掃得掉。 */
     void temporary(Entity e) {
         e.setPersistent(false);
+        // 不佔原版的生怪名額，附近的生怪塔照常運作。時間到或沒人了我們自己會收
+        if (e instanceof Mob m) m.setRemoveWhenFarAway(false);
         e.getPersistentDataContainer().set(mark, PersistentDataType.BYTE, (byte) 1);
     }
 
