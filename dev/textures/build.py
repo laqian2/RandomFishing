@@ -2,14 +2,14 @@
 Builds the resource pack: python3 build.py <checkout of misode/mcmeta, tag 26.3-assets>"""
 import sys, os, json, io, zipfile, hashlib, yaml
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.join(HERE, '..', '..'); sys.path.insert(0, HERE)
-import a1, a2, a3, a4, a5
+import a1, a2, a3, a4, a5, b1
 from icon import icon
 from common import R, img
 fish = yaml.safe_load(open(ROOT + '/src/main/resources/fish.yml', encoding='utf-8'))
-extra = set(R) - set(fish); assert not extra, extra
+extra = set(R) - set(fish) - set(b1.THINGS); assert not extra, extra
 files = {'pack.mcmeta': json.dumps({'pack': {'description': 'RandomFishing by qian2', 'min_format': 97, 'max_format': 999}}), 'pack.png': icon()}
 bases = {}
-for k, f in fish.items():
+for k, f in {**fish, **{k: {'item': v} for k, v in b1.THINGS.items()}}.items():
     if k not in R: continue
     b = io.BytesIO(); img(k).save(b, "PNG", optimize=True)
     files[f'assets/randomfishing/textures/item/{k}.png'] = b.getvalue()
@@ -29,5 +29,5 @@ sha = hashlib.sha1(open(out, 'rb').read()).hexdigest()
 url = f'https://raw.githubusercontent.com/laqian2/RandomFishing/{sys.argv[2]}/release/textures.zip' if len(sys.argv) > 2 else ''
 if url:
     with open(ROOT + '/src/main/resources/textures.yml', 'w', encoding='utf-8') as t:
-        t.write(f'# 由 dev/textures/build.py 產生\nurl: {url}\nsha1: "{sha}"\nfish:\n' + ''.join(f'  {k}: {b}\n' for b, ks in bases.items() for k in ks))
-print(len(bases), 'items', len(R), 'fish', os.path.getsize(out), 'bytes', hashlib.sha1(open(out, 'rb').read()).hexdigest())
+        t.write(f'# 由 dev/textures/build.py 產生\nurl: {url}\nsha1: "{sha}"\nfish:\n' + ''.join(f'  {k}: {b}\n' for b, ks in bases.items() for k in ks if k in fish) + 'things:\n' + ''.join(f'  {k}: {v}\n' for k, v in b1.THINGS.items()))
+print(len(bases), 'items', len(R), 'pictures', os.path.getsize(out), 'bytes', hashlib.sha1(open(out, 'rb').read()).hexdigest())
