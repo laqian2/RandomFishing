@@ -1,7 +1,7 @@
 # 插件靠這個檔案知道有沒有新版｜The plugin reads this to find new versions
-version: '1.16.1'
+version: '1.16.2'
 needs: '26.3'
-sha256: 3b47e323186eadf08b782b9c5d0496edf704ad5b042091588e5567b992b98924
+sha256: f699d87d03f819dae04e28e30d9e1291a3a8f920f0d70e1d3736c358212a6165
 notes:
-  zh: ["魚販的訊息整理成一行，用顏色分做法，不再重複", "修正測試箱子的說明看不到，漁具另外放一格"]
-  en: ["The fishmonger says it in one line, colored by how to do it, without repeating", "Fixed the test chest hiding its help, and tackle has its own category"]
+  zh: ["修正圖鑑的數字、星星、進度條沒有對齊"]
+  en: ["Fixed the Chinese fishing book not lining up with the Unicode font"]

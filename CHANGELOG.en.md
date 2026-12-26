@@ -2,6 +2,11 @@
 
 [繁體中文](CHANGELOG.md) | **English**
 
+## 1.16.2
+
+- Fixed numbers and links in the Chinese fishing book not lining up for players using the Unicode font. The Chinese book now always uses that font, so it looks the same for everyone. The English book is unchanged
+- For the same reason, progress bars stopped halfway, the ✔ of a finished chapter could drop to the next line, and stars were slightly off. Fixed too
+
 ## 1.16.1
 
 - The fishmonger now says it all in one line: "Trade Mud Loach (half price)  Sneak to give fish from deserts, caves, deep oceans". Each way of doing it has its own color. Open chat and hover for the details

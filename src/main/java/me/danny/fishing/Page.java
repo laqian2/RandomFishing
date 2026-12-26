@@ -3,11 +3,18 @@ package me.danny.fishing;
 import java.util.ArrayList;
 import java.util.List;
 
-/** 書的一頁。照原版字型的寬度排，會自己對齊、換行，太長就先拿掉空行，換頁的連結一定在最下面一行。 */
+/**
+ * 書的一頁。玩家開不開 Unicode 字型，伺服器看不到，英文數字的寬度又差很多。
+ * 所以中文的書直接指定 Unicode 字型，每個人看到的都一樣寬；英文的照預設字型。
+ * 會自己對齊、換行，太長就先拿掉空行，換頁的連結一定在最下面一行。
+ */
 final class Page {
     static final int WIDE = 114, TALL = 14, ICON = 8;
     /** 英文數字每個字多寬，從空白開始。 */
     private static final String ASCII = "42466662444626266666666666225656766666666466666666666666666464663666665662653666666646666664247";
+
+    /** Unicode 字型的寬度。 */
+    private static final String UNICODE = "41344441224423244344444444223434444444444344444444444444444242442444443443343444444434444443134";
 
     private static final String INKED = ",color:\"" + Book.INK + "\"";
 
@@ -63,8 +70,9 @@ final class Page {
 
     /** 進度條，part 是 0 到 1。有一點點就至少亮一格，全滿才會亮滿。 */
     Page bar(double part, String color) {
-        int n = part <= 0 ? 0 : part >= 1 ? 12 : Math.max(1, Math.min(11, (int) Math.round(part * 12)));
-        return n == 0 ? add(text("█".repeat(12), Book.PALE)) : n == 12 ? add(text("█".repeat(12), color)) : add(text("█".repeat(n), color), text("█".repeat(12 - n), Book.PALE));
+        // 兩種字型的方塊寬度不同，格數跟著換，長度才會一樣
+        int all = 108 / wide('█'), n = part <= 0 ? 0 : part >= 1 ? all : Math.max(1, Math.min(all - 1, (int) Math.round(part * all)));
+        return n == 0 ? add(text("█".repeat(all), Book.PALE)) : n == all ? add(text("█".repeat(all), color)) : add(text("█".repeat(n), color), text("█".repeat(all - n), Book.PALE));
     }
 
     Page foot(Bit... bits) {
@@ -86,13 +94,21 @@ final class Page {
         for (Bit b : foot) out.add(b.json);
         // 整頁預設墨色，每段就不用再寫一次，伺服器讀起來比較快
         out.removeIf(String::isEmpty);
-        return "{text:\"\"" + INKED + ",extra:[" + String.join(",", out).replace(INKED, "") + "]}";
+        return "{text:\"\"" + INKED + (Text.english() ? "" : ",font:\"minecraft:uniform\"") + ",extra:[" + String.join(",", out).replace(INKED, "") + "]}";
     }
 
     // ==================== 量字 ====================
 
     static int wide(int c) {
-        if (c >= 32 && c < 127) return ASCII.charAt(c - 32) - '0';
+        boolean english = Text.english();
+        if (c >= 32 && c < 127) return (english ? ASCII : UNICODE).charAt(c - 32) - '0';
+        if (!english) return switch (c) {
+            case '×', '…', '←', '→' -> 4;
+            case '█' -> 5;
+            case '☆' -> 7;
+            case '★', '✔' -> 8;
+            default -> 9;
+        };
         return switch (c) {
             case '★', '☆', '←', '→', '…' -> 8;
             case '✔' -> 7;

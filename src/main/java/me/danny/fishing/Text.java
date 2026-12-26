@@ -17,6 +17,8 @@ final class Text {
         messages = said;
     }
 
+    static boolean english() { return english; }
+
     static String pick(String s) {
         if (s == null) return "";
         int i = s.indexOf('|');
