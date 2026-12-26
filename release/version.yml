@@ -1,7 +1,7 @@
 # 插件靠這個檔案知道有沒有新版｜The plugin reads this to find new versions
 version: '1.14.0'
 needs: '26.3'
-sha256: 10918a9b240c58b842ea6e859da7659f883f2c38426dd131b4d823ea2e7b2152
+sha256: 6527f7ee7121d9fc35f7570549d0c322e502c90dc5f187c6ce421dc96830d03a
 notes:
   zh: ["材質包多了魚餌、深海鱗片、圖鑑和瓶中信，一樣預設關閉", "身上舊的東西會自動換成新樣子"]
   en: ["The texture pack now covers bait, scales, fishing books and letters. Still off by default", "Older items you carry get the new look by themselves"]
