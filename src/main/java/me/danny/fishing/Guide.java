@@ -26,6 +26,8 @@ final class Guide {
     /** 聊天背景是深色的，所以比圖鑑裡的亮。 */
     private static final Map<Fish.Rarity, String> SHADE = Map.of(Fish.Rarity.COMMON, PLAIN, Fish.Rarity.UNCOMMON, "#DCC98A", Fish.Rarity.RARE, "#8FC0CC", Fish.Rarity.LEGENDARY, "#C9A3C7", Fish.Rarity.MYTHIC, "#CB9494");
 
+    private static final String PAGE = "https://github.com/laqian2/RandomFishing";
+
     private final FishingPlugin plugin;
 
     Guide(FishingPlugin plugin) { this.plugin = plugin; }
@@ -42,6 +44,20 @@ final class Guide {
         }
         commands(to, "guide", EVERYONE);
         if (admin) commands(to, "guide-admin", ADMIN);
+        page(to);
+    }
+
+    /** 最後一行：點了打開 GitHub 頁面。後台不能點，直接印網址。 */
+    private static void page(CommandSender to) {
+        if (!(to instanceof Player)) {
+            to.sendMessage(PAGE);
+            return;
+        }
+        TextComponent line = text("GitHub", LINK);
+        line.addExtra(text("　" + say("guide-github"), SOFT));
+        line.setClickEvent(new ClickEvent(ClickEvent.Action.OPEN_URL, PAGE));
+        line.setHoverEvent(new HoverEvent(HoverEvent.Action.SHOW_TEXT, new Text(PAGE)));
+        send(to, line);
     }
 
     /** 一行一個指令：要打的字，後面接它做什麼。 */

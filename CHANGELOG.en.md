@@ -2,6 +2,11 @@
 
 [繁體中文](CHANGELOG.md) | **English**
 
+## 1.10.1
+
+- `/fishing help` now ends with a GitHub line. Click it to open this page
+- The texture pack has its own icon and author name instead of a grey stone. Players who already have it get the new one when they join. The fish look the same
+
 ## 1.10.0
 
 - New texture pack: each of the 159 built-in fish has its own picture, in the inventory, in hand and in the book. **Off by default**

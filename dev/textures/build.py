@@ -3,10 +3,11 @@ Builds the resource pack: python3 build.py <checkout of misode/mcmeta, tag 26.3-
 import sys, os, json, io, zipfile, hashlib, yaml
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.join(HERE, '..', '..'); sys.path.insert(0, HERE)
 import a1, a2, a3, a4
+from icon import icon
 from common import R, img
 fish = yaml.safe_load(open(ROOT + '/src/main/resources/fish.yml', encoding='utf-8'))
 extra = set(R) - set(fish); assert not extra, extra
-files = {'pack.mcmeta': json.dumps({'pack': {'description': 'RandomFishing', 'min_format': 97, 'max_format': 999}})}
+files = {'pack.mcmeta': json.dumps({'pack': {'description': 'RandomFishing by qian2', 'min_format': 97, 'max_format': 999}}), 'pack.png': icon()}
 bases = {}
 for k, f in fish.items():
     if k not in R: continue

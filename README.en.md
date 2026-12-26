@@ -6,13 +6,11 @@ A Minecraft server plugin for Paper and Spigot 26.3
 
 Author: qian2
 
-![Special fish](docs/fish.png)
+![Artwork, not a screenshot](docs/cover.png)
 
 The pictures show Traditional Chinese. The in-game text comes in English too.
 
 Fishing brings up more than fish: rare species, a letter, a crowd of creepers, or one very large cow.
-
-The picture above shows the texture pack, which is off by default. See [Texture pack](#texture-pack-optional).
 
 Everything from vanilla fishing can still be caught. About 70% of casts are plain vanilla catches with the usual odds. Players install nothing, and your catches can still be eaten and cooked if the plugin is removed. Your world is not affected.
 
@@ -41,6 +39,10 @@ Don't like it? Don't reel in, or switch hotbar slots to cut the line.
 - 17 surprises: a letter in a bottle, a fish school, a fish thief, a fisher's lunch...
 - 13 absurdities: a creeper group ticket, a gigantic pufferfish, another you...
 - The line stays hooked to whatever creature you caught. Reel again to yank it
+
+![Special fish](docs/fish.png)
+
+The picture above shows the texture pack, which is off by default. See [Texture pack](#texture-pack-optional).
 
 **The fishing book**
 
