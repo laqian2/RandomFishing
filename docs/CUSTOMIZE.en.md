@@ -15,6 +15,7 @@ Texts are written "Chinese | English" and `language` in `config.yml` picks a sid
 | Fish names, sizes, places | `fish.yml` |
 | Threats, surprises, absurdities | `events.yml` |
 | What the fishmonger trades | `trades.yml` |
+| What luck does | `advanced.yml` → `luck-effect` |
 | Places and book chapters | `advanced.yml` → `places` |
 | Bait, letters, book rewards | `advanced.yml` |
 | The % of each rarity | `/fishing chance`, or `config.yml` → `rarity-percent` |
@@ -39,7 +40,7 @@ my_fish:
 
 The small icon in the book follows how the fish looks. To change it, add `icon: item/clock_00` or `icon: block/stone`, using vanilla texture names. A wrong name shows as a purple and black square.
 
-The texture pack only covers the 159 built-in fish. Fish you add, or built-in ones given another `item` or `model`, keep the look you set.
+The texture pack only covers the 164 built-in fish. Fish you add, or built-in ones given another `item` or `model`, keep the look you set.
 
 To add a place, such as a datapack biome:
 
@@ -49,6 +50,8 @@ places:
     name: "火山 | Volcano"
     biomes: [volcanic_crater, ".*lava.*"]
 ```
+
+Add `ice-hole: true` to a place and it only counts in small holes in the ice.
 
 For a one-off spot, `where: [desert]` works too, with `hint` for the text.
 

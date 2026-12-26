@@ -45,6 +45,9 @@ places:
   snow:
     name: "雪地 | Snowy lands"
     biomes: ["snowy_.*", ice_spikes, grove, frozen_river]
+  ice-hole:
+    name: "冰洞 | Ice holes"
+    ice-hole: true             # 只在冰上敲的小洞｜Only in small holes in the ice
   mountain:
     name: "高山 | Mountains"
     biomes: [".*_peaks", ".*slopes", windswept_hills, windswept_gravelly_hills, meadow]
@@ -82,6 +85,15 @@ rarity:
 # 體長超過這個比例算「大魚」：會寫上長度，可以直接拿給魚販。0.7 大約每 7 條有 1 條
 # Above this share of its size range a fish counts as big: it shows its length and can be handed to the fishmonger. 0.7 is about 1 in 7
 big-from: 0.7
+
+
+# 幸運每 1 點的效果。幸運是玩家的幸運值加上釣竿的海洋的祝福，負的會反過來
+# What each point of luck does. Luck is the player's luck attribute plus Luck of the Sea on the rod. Negative luck does the opposite
+luck-effect:
+  max: 5                     # 最多算到幾點，疊再高也一樣｜Points beyond this do nothing
+  rare: 0.12                 # 少見以上的魚的權重加多少｜Added weight for uncommon and rarer fish
+  size: 0.06                 # 體型的加成｜Bigger fish
+  swap: 0.06                 # 幾成的威脅換成驚喜，兩個加起來不變｜Share of threats that become surprises instead
 
 
 # 魚餌：拿在副手釣魚，有釣到額外的東西才會用掉一個
@@ -289,6 +301,7 @@ messages:
   guide-click: "點一下執行 | Click to run"
   guide-book: "翻開圖鑑 | Open your book"
   guide-here: "這裡現在釣得到什麼 | What bites where you stand"
+  guide-luck: "你現在的幸運和效果 | Your luck and what it does"
   guide-top: "全服最大紀錄 | Server records"
   guide-met: "你遇過的奇遇 | What you have met"
   guide-admin: "管理員 | Admins"
@@ -315,6 +328,11 @@ messages:
   chance-reset: "全部改回預設 | Set everything back to default"
   chance-bad: "要寫 0 到 100 的數字，或 default 改回預設 | Use a number from 0 to 100, or default"
   chance-over: "加起來不能超過 100%%，這一項最多 %s%% | The total cannot pass 100%%. This one can be %s%% at most"
+  luck-now: "幸運 %s（海洋的祝福 %s，藥水和裝備 %s，最多算到 %s） | Luck %s (Luck of the Sea %s, potions and gear %s, counted up to %s)"
+  luck-good: "少見以上的魚權重 +%s%%，體型 +%s%%，%s%% 的威脅換成驚喜 | Uncommon and rarer fish weight +%s%%, size +%s%%, %s%% of threats become surprises"
+  luck-bad: "少見以上的魚權重 -%s%%，體型 -%s%%，%s%% 的驚喜換成威脅 | Uncommon and rarer fish weight -%s%%, size -%s%%, %s%% of surprises become threats"
+  luck-none: "不好也不壞。幸運藥水、裝備詞條、海洋的祝福都能提高 | Neither good nor bad. Luck potions, gear bonuses and Luck of the Sea raise it"
+  luck-off: "這個伺服器沒有開幸運效果 | Luck has no effect on this server"
   chance-broken: "config.yml 格式有錯，沒有改。先看後台修好它 | config.yml is not valid, so nothing changed. See the console"
   menu-title: "測試箱子 | Test chest"
   menu-how: "怎麼用 | How it works"

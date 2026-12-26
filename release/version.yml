@@ -1,7 +1,7 @@
 # 插件靠這個檔案知道有沒有新版｜The plugin reads this to find new versions
-version: '1.12.0'
+version: '1.13.0'
 needs: '26.3'
-sha256: 407556a3030657293e8e14a148c19984706d5efbe4b0a05d1b714fe346f515dd
+sha256: 838b96e16d7079145f4fec51d0c9947c6cd402a1a42ef0594f754e285756d357
 notes:
-  zh: ["管理員測試箱子：/fishing menu，魚、魚餌、奇遇點了就有", "新增的內容 reload 後會自己出現在箱子裡"]
-  en: ["Test chest for admins: /fishing menu, click fish, bait or encounters", "Anything you add shows up in it after a reload"]
+  zh: ["冰釣：冰上敲的小洞也釣得到，多 5 種冰洞的魚", "幸運藥水、裝備詞條、海洋的祝福會影響漁獲，/fishing luck 看自己的幸運"]
+  en: ["Ice fishing: small holes in the ice work, with 5 new fish", "Luck potions, gear bonuses and Luck of the Sea change your catch. See yours with /fishing luck"]

@@ -2,6 +2,16 @@
 
 [繁體中文](CHANGELOG.md) | **English**
 
+## 1.13.0
+
+- New: ice fishing. Special fish and encounters now work in a small hole cut in the ice. It needs water two blocks deep, nothing above, and ice around it. A bank on one side is fine. Frosted ice does not count
+- 5 new fish that live only in ice holes, for 164 in total, all with textures. The book has a new Ice holes chapter
+- New: luck. Luck potions, gear bonuses and Luck of the Sea now change your catch. More luck means more of the rarer fish, bigger fish, and some threats turning into surprises. Bad luck does the opposite
+- Luck counts up to 5. The total chance of special fish and encounters stays the same, and `/fishing chance` shows the odds at luck 0
+- New command `/fishing luck` shows your luck and what it does
+- Both can be turned off in `config.yml` (`ice-fishing`, `luck`). The luck numbers are under `luck-effect` in `advanced.yml`
+- If you had all 159 fish, the book now shows 5 left. Rewards already claimed stay yours
+
 ## 1.12.0
 
 - New test chest for admins: type `/fishing menu`. Fish are sorted by place, along with bait, scales and every encounter. Click to take, or click to make it happen

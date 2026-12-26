@@ -89,7 +89,11 @@ final class Anglers implements Listener {
         }
     }
 
-    private boolean fits(FishHook hook) { return hook.isInOpenWater() || !plugin.settings().getBoolean("open-water-only", true); }
+    private boolean fits(FishHook hook) {
+        return hook.isInOpenWater() || !plugin.settings().getBoolean("open-water-only", true) || hole(hook);
+    }
+
+    private boolean hole(FishHook hook) { return plugin.settings().getBoolean("ice-fishing", true) && IceHole.at(hook.getLocation()); }
 
     boolean allowed(Player p) {
         List<String> worlds = plugin.settings().getStringList("worlds");
@@ -107,15 +111,16 @@ final class Anglers implements Listener {
         if (id != null && plugin.fish.containsKey(id)) return bite(p, hook, plugin.fish.get(id), null);
         if (id != null && plugin.happenings.containsKey(id)) return new Plan(hook, null, 0, false, plugin.happenings.get(id), "");
         ConfigurationSection bait = bait(p);
-        Fish.Spot at = Fish.Spot.of(hook.getWorld(), hook.getLocation().getBlock().getBiome());
+        Fish.Spot at = Fish.Spot.of(hook.getWorld(), hook.getLocation().getBlock().getBiome(), hole(hook));
+        Luck luck = Luck.of(plugin, p);
+        double threat = plugin.odds.cast("threat") * times(bait, "threat"), surprise = plugin.odds.cast("surprise") * times(bait, "surprise");
         double roll = rng.nextDouble() * 100;
         for (Happening.Kind k : new Happening.Kind[]{Happening.Kind.ABSURD, Happening.Kind.THREAT, Happening.Kind.SURPRISE}) {
-            String key = switch (k) {
-                case ABSURD -> "absurd";
-                case THREAT -> "threat";
-                case SURPRISE -> "surprise";
+            double chance = switch (k) {
+                case ABSURD -> plugin.odds.cast("absurd") * times(bait, "absurd");
+                case THREAT -> luck.threat(threat, surprise);
+                case SURPRISE -> luck.surprise(threat, surprise);
             };
-            double chance = plugin.odds.cast(key) * times(bait, key);
             if (roll < chance) {
                 Happening h = plugin.happens(k, at, rng);
                 return h == null ? nothing : new Plan(hook, null, 0, false, h, baitKind(p));
@@ -123,7 +128,7 @@ final class Anglers implements Listener {
             roll -= chance;
         }
         if (roll >= plugin.odds.cast("fish") * times(bait, "fish")) return nothing;
-        Fish f = plugin.fishHere(at, null, times(bait, "rare"), true);
+        Fish f = plugin.fishHere(at, null, times(bait, "rare") * luck.rare(), true);
         return f == null ? nothing : bite(p, hook, f, bait);
     }
 
@@ -132,7 +137,7 @@ final class Anglers implements Listener {
     void next(Player p, String id) { forced.put(p.getUniqueId(), id); }
 
     private Plan bite(Player p, FishHook hook, Fish f, ConfigurationSection bait) {
-        double cm = f.grow(rng, times(bait, "size"));
+        double cm = f.grow(rng, times(bait, "size") * Luck.of(plugin, p).size());
         boolean mythic = f.rarity() == Fish.Rarity.MYTHIC;
         if (mythic) woken(p, hook);
         return new Plan(hook, f, cm, mythic || f.grade(cm) >= plugin.settings().getDouble("big-from", 0.7), null, baitKind(p));
@@ -210,7 +215,7 @@ final class Anglers implements Listener {
             for (Player o : Bukkit.getOnlinePlayers()) if (!o.equals(p)) Text.send(o, "announce", p.getName(), h.title(p));
         }
         plugin.records.met(p, h);
-        plugin.actions.play(new Scene(h, p, water.clone(), Fish.Spot.of(water.getWorld(), water.getBlock().getBiome())));
+        plugin.actions.play(new Scene(h, p, water.clone(), Fish.Spot.of(water.getWorld(), water.getBlock().getBiome(), false)));
     }
 
     private void caught(Player p, Plan plan) {

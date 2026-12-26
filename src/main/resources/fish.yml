@@ -1024,6 +1024,50 @@ winter_monarch:
   glint: true
 
 
+# ---------- 冰洞 Ice holes ----------
+# 在冰上敲洞才釣得到  Only from a hole in the ice
+
+queueing_smelt:
+  name: "排隊公魚 | Queueing Smelt"
+  lore: "很有秩序，一次只上來一條 | Very orderly. One at a time, please"
+  item: cod
+  rarity: common
+  length: [7, 16]
+  place: [ice-hole]
+
+crevice_char:
+  name: "冰縫紅點鮭 | Crevice Char"
+  lore: "聽得到你在上面走路 | It can hear you walking up there"
+  item: salmon
+  rarity: common
+  length: [24, 66]
+  place: [ice-hole]
+
+seal_faced_fish:
+  name: "海豹臉的魚 | Seal-Faced Fish"
+  lore: "只是上來換氣，不是來上鉤的 | Came up for air, not for you"
+  item: cod
+  rarity: uncommon
+  length: [40, 120]
+  place: [ice-hole]
+
+hand_warmer_fish:
+  name: "暖暖魚 | Hand-Warmer Fish"
+  lore: "握著剛剛好，大約撐八小時 | Fits in your hand, lasts about eight hours"
+  item: tropical_fish
+  rarity: rare
+  length: [12, 34]
+  place: [ice-hole]
+
+thawed_ancient:
+  name: "剛解凍的古代魚 | Freshly Thawed Ancient"
+  lore: "牠問現在是哪一年 | It asked what year it is"
+  item: cod
+  rarity: legendary
+  length: [90, 240]
+  place: [ice-hole]
+
+
 # ---------- 高山 Mountains ----------
 
 stream_sculpin:

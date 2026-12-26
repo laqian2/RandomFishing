@@ -364,6 +364,7 @@ public final class FishingPlugin extends JavaPlugin implements Listener {
                 if (args.length > 1) new Menu(this, false).search(p, String.join(" ", java.util.Arrays.copyOfRange(args, 1, args.length)));
                 else new Menu(this, false).open(p);
             }
+            case "luck" -> Luck.tell(this, s);
             case "chance" -> {
                 if (admin) odds.command(s, args);
                 else Text.send(s, "no-permission");
@@ -410,7 +411,7 @@ public final class FishingPlugin extends JavaPlugin implements Listener {
         boolean admin = s.hasPermission("fishing.admin");
         List<String> out = new ArrayList<>();
         if (args.length == 1) {
-            out.addAll(List.of("here", "top", "help"));
+            out.addAll(List.of("here", "luck", "top", "help"));
             if (admin) out.addAll(List.of("menu", "test", "next", "give", "chance", "textures", "update", "reload"));
         } else if (args.length == 2 && admin) {
             if (args[0].equalsIgnoreCase("textures")) out.addAll(List.of("on", "off"));

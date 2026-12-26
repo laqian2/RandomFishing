@@ -34,7 +34,8 @@ Don't like it? Don't reel in, or switch hotbar slots to cut the line.
 
 **What you can catch**
 
-- 159 special fish. Every kind of terrain has its own, some only at certain times or weather, each with its own length
+- 164 special fish. Every kind of terrain has its own, some only at certain times or weather, each with its own length
+- Ice fishing: cut a small hole in the ice and fish there, with 5 fish found nowhere else. The water must be two blocks deep with nothing above it
 - 20 threats: TNT, empty boots, an electric eel, a siren song, a giant of the deep...
 - 17 surprises: a letter in a bottle, a fish school, a fish thief, a fisher's lunch...
 - 13 absurdities: a creeper group ticket, a gigantic pufferfish, another you...
@@ -43,6 +44,12 @@ Don't like it? Don't reel in, or switch hotbar slots to cut the line.
 ![Special fish](docs/fish.png)
 
 The picture above shows the texture pack, which is off by default. See [Texture pack](#texture-pack-optional).
+
+**Luck**
+
+- Luck potions, gear bonuses and Luck of the Sea all change your catch, and luck from other plugins counts too
+- More luck means more of the rarer fish, bigger fish, and some threats turning into surprises. Bad luck does the opposite
+- It counts up to 5, so stacking more does nothing. Type `/fishing luck` to see yours
 
 **The fishing book**
 
@@ -58,7 +65,7 @@ The picture above shows the texture pack, which is off by default. See [Texture 
 **Safe for your builds**
 
 - Mobs, TNT and anvils never break blocks or hurt animals, villagers and decorations
-- Extras appear only in open water, so fish farms keep vanilla loot
+- Extras appear only in open water and ice holes, so fish farms keep vanilla loot
 - Letter chests are buried only in natural ground, away from builds, and you can mark areas to keep out of
 
 **Trading**
@@ -90,7 +97,7 @@ For fully automatic downloads, set `updates: auto` in `config.yml`. Set it to `o
 
 ## Texture pack (optional)
 
-**All 159 built-in fish come with a texture pack**, each with its own picture. It is off by default. To use it:
+**All 164 built-in fish come with a texture pack**, each with its own picture. It is off by default. To use it:
 
 - Type `/fishing textures on` in game, which works right away. Or set `textures` to `true` in `config.yml` and run `/fishing reload`
 - Players are asked once as they join. Yes downloads it by itself (about 150 KB)
@@ -104,6 +111,7 @@ For fully automatic downloads, set `updates: auto` in `config.yml`. Set it to `o
 | `/fishing` | Open your book |
 | `/fishing help` | List the commands, click to run |
 | `/fishing here` | What bites where you stand |
+| `/fishing luck` | Your luck and what it does |
 | `/fishing top` | Server records |
 
 For admins (permission `fishing.admin`, ops by default):

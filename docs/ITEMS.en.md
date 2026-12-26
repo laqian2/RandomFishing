@@ -2,9 +2,9 @@
 
 [繁體中文](ITEMS.md) | **English**
 
-159 special fish and 50 encounters. Everything can be changed in the settings files.
+164 special fish and 50 encounters. Everything can be changed in the settings files.
 
-## Special fish (159)
+## Special fish (164)
 
 Grouped like the chapters in the book. Fish that live in several places are listed once.
 
@@ -191,6 +191,18 @@ Grouped like the chapters in the book. Fish that live in several places are list
 | Yeti Catfish | Rare | 70–220 | Snowy lands | `yeti_catfish` |
 | Still-Hibernating Bass | Rare | 40–120 | Snowy lands, at night | `hibernating_bass` |
 | Winter Monarch | Legendary | 90–280 | Snowy lands | `winter_monarch` |
+
+### Ice holes (5)
+
+Only from a small hole in the ice.
+
+| Name | Rarity | cm | Where | ID |
+| --- | --- | --- | --- | --- |
+| Queueing Smelt | Common | 7–16 | Ice holes | `queueing_smelt` |
+| Crevice Char | Common | 24–66 | Ice holes | `crevice_char` |
+| Seal-Faced Fish | Uncommon | 40–120 | Ice holes | `seal_faced_fish` |
+| Hand-Warmer Fish | Rare | 12–34 | Ice holes | `hand_warmer_fish` |
+| Freshly Thawed Ancient | Legendary | 90–240 | Ice holes | `thawed_ancient` |
 
 ### Mountains (7)
 

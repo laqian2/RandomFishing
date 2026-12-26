@@ -15,6 +15,7 @@
 | 魚的名字、大小、哪裡釣 | `fish.yml` |
 | 威脅、驚喜、離譜 | `events.yml` |
 | 魚販換什麼 | `trades.yml` |
+| 幸運的效果 | `advanced.yml` → `luck-effect` |
 | 地點和圖鑑章節 | `advanced.yml` → `places` |
 | 魚餌、瓶中信、圖鑑獎勵 | `advanced.yml` |
 | 各稀有度佔幾 % | `/fishing chance`，或 `config.yml` → `rarity-percent` |
@@ -39,7 +40,7 @@ my_fish:
 
 圖鑑裡的小圖示會照魚的外觀自己選。想換就加一行 `icon: item/clock_00` 或 `icon: block/stone`，寫的是原版材質的名字，寫錯會變成紫黑格。
 
-材質包只有內建的 159 種魚。你加的魚，或把內建的魚換成別的 `item`、`model`，都會維持你設定的樣子。
+材質包只有內建的 164 種魚。你加的魚，或把內建的魚換成別的 `item`、`model`，都會維持你設定的樣子。
 
 想加新地點，例如資料包的生態域：
 
@@ -49,6 +50,8 @@ places:
     name: "火山 | Volcano"
     biomes: [volcanic_crater, ".*lava.*"]
 ```
+
+地點加上 `ice-hole: true`，就變成只在冰上的小洞才算。
 
 只有一種魚要特別的地方，也可以直接寫 `where: [desert]`，提示用 `hint` 寫。
 

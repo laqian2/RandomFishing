@@ -27,26 +27,26 @@ record Fish(String id, String name, String lore, String hint, String item, Strin
     }
 
     /** advanced.yml 的 places：一種地形，也是圖鑑的一章。 */
-    record Place(String id, String name, String world, List<Pattern> biomes) {
+    record Place(String id, String name, String world, List<Pattern> biomes, boolean ice) {
         static Place parse(String id, ConfigurationSection s) {
-            return new Place(id, s.getString("name", id), s.getString("world", "overworld"), s.getStringList("biomes").stream().map(Pattern::compile).toList());
+            return new Place(id, s.getString("name", id), s.getString("world", "overworld"), s.getStringList("biomes").stream().map(Pattern::compile).toList(), s.getBoolean("ice-hole", false));
         }
 
         boolean has(Spot at) {
-            return (world.equals("any") || world.equals(at.world)) && (biomes.isEmpty() || biomes.stream().anyMatch(p -> p.matcher(at.biome).matches()));
+            return (!ice || at.ice) && (world.equals("any") || world.equals(at.world)) && (biomes.isEmpty() || biomes.stream().anyMatch(p -> p.matcher(at.biome).matches()));
         }
     }
 
-    /** 某個釣點現在的狀況。 */
-    record Spot(String biome, String world, boolean day, String weather, int moon) {
-        Spot(String biome, String world, boolean day, String weather) { this(biome, world, day, weather, 2); }
+    /** 某個釣點現在的狀況。ice 是在冰洞裡釣。 */
+    record Spot(String biome, String world, boolean day, String weather, int moon, boolean ice) {
+        Spot(String biome, String world, boolean day, String weather) { this(biome, world, day, weather, 2, false); }
 
-        static Spot of(World w, Biome b) {
+        static Spot of(World w, Biome b, boolean ice) {
             return new Spot(b.getKey().getKey(), switch (w.getEnvironment()) {
                 case NETHER -> "nether";
                 case THE_END -> "end";
                 default -> "overworld";
-            }, w.getTime() < 12500 || w.getTime() > 23500, w.isThundering() && w.hasStorm() ? "thunder" : w.hasStorm() ? "rain" : "clear", (int) (w.getFullTime() / 24000 % 8));
+            }, w.getTime() < 12500 || w.getTime() > 23500, w.isThundering() && w.hasStorm() ? "thunder" : w.hasStorm() ? "rain" : "clear", (int) (w.getFullTime() / 24000 % 8), ice);
         }
     }
 
@@ -86,7 +86,7 @@ record Fish(String id, String name, String lore, String hint, String item, Strin
     }
 
     /** 不是到處都有的魚。在當地比較容易釣到。 */
-    boolean local() { return !where.isEmpty() || places.stream().anyMatch(p -> !p.biomes.isEmpty()); }
+    boolean local() { return !where.isEmpty() || places.stream().anyMatch(p -> p.ice || !p.biomes.isEmpty()); }
 
     /** 大多偏小，偶爾很大。luck 是魚餌的加成，1 為平常。 */
     double grow(Random rng, double luck) {
