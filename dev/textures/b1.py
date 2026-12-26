@@ -126,32 +126,27 @@ def scales():
         if g[9][x] not in '.o': g[9][x]='d'
     C('scale','o=122C3E d=1F5162 m=2F7F88 l=5DB3A6 h=A6E0CC w=F2FFF0 p=5560A0 q=8F96D2','\n'.join(''.join(r) for r in g))
 scales()
-BOOK='''
-................
-.........ooo....
-.......oollco...
-.....oolllccco..
-...oolllcccccco.
-.oolllccccccccco
-ollccccccccccddo
-odcccccccccddoo.
-oodcccccccddowo.
-owoddccccddowvo.
-owwooddddoowwvo.
-odwwwooooowvoo..
-.oodwwwwwvoo....
-...oodwvoo......
-.....ooo........
-................'''
-def book(id,put):
-    a=[list((l+'.'*16)[:16]) for l in BOOK.strip('\n').split('\n')]
+import os,sys
+from PIL import Image
+ASSETS=(sys.argv[1] if len(sys.argv)>1 else '.')+'/assets/minecraft/textures/item/'
+def vanilla(id,base,colors,put=''):
+    '''從原版的圖改：一種顏色換一種，再點上圖案｜Recolors a vanilla picture, then adds a few pixels'''
+    m=Image.open(ASSETS+base+'.png').convert('RGBA'); cs=dict(q.split('=') for q in colors.split()); pal={}; g=[]
+    for y in range(16):
+        r=[]
+        for x in range(16):
+            c=m.getpixel((x,y))
+            if c[3]==0: r.append('.'); continue
+            h='%02X%02X%02X'%c[:3]; h=cs.get(h,h); k=next((a for a,b in pal.items() if b==h),chr(0x100+len(pal))); pal[k]=h; r.append(k)
+        g.append(r)
     for q in put.split():
-        c,x,y=q.split(','); a[int(y)][int(x)]=c
-    C(id,'o=14303A d=245763 c=347682 l=4E99A0 w=F3EAD2 v=C4B594 p=F3EAD2 P=CFC09C g=F2C65A G=C08630 y=FBE9A8 e=15161D r=B23A32 R=7E2328','\n'.join(''.join(r) for r in a))
-# 空白的：封面一張空標籤
-book('blank_book','p,8,4 p,9,4 p,6,5 p,7,5 p,8,5 p,9,5 p,10,5 p,5,6 p,6,6 p,7,6 p,8,6 P,9,6 P,6,7 P,7,7')
-# 寫好的：封面一條金魚，夾著紅書籤
-book('fish_book','y,6,4 y,7,4 g,8,4 g,5,5 e,5,6 y,6,5 g,7,5 g,8,5 g,9,5 g,6,6 g,7,6 G,8,6 g,10,4 g,11,3 G,11,5 G,10,5 g,11,4 G,12,5 G,6,7 G,7,7 r,5,12 r,5,13 R,5,14 r,6,13 R,6,14 r,6,15')
+        h,ps=q.split(':'); a=chr(0x200+len(pal)); pal[a]=h
+        for p in ps.split(';'):
+            x,y=map(int,p.split(',')); assert g[y][x]!='.',(id,x,y); g[y][x]=a
+    R[id]=(g,pal)
+vanilla('blank_book','book','312104=123238 522E10=1D4D55 654B17=2F7078 543E13=245C64 44250A=183F47 161005=0A1D22')
+vanilla('fish_book','written_book','391003=123238 5D2210=1D4D55 6C2C19=2F7078 75321E=2F7078 4D1807=183F47 161005=0A1D22',
+ '2F7078:6,5;5,5;4,5;7,4;8,3;9,4;10,5;11,5;12,5;8,6;7,7;11,6 F0C75E:7,4;8,4;6,5;7,5;8,5;5,6;6,6;10,3;10,4 FBE9A8:6,4;5,5 C08A35:7,6;9,5;11,4;11,5 15161D:5,6')
 C('bottled_letter','k=8A5C34 K=C0905C o=553820 t=3E7280 g=86BCC4 G=CDEBE8 w=FAFFFF i=A9D6D8 p=F6EBCB q=D6C08F r=B23A32 R=7E2328','''
 ......oooo......
 ......oKko......
@@ -169,20 +164,5 @@ C('bottled_letter','k=8A5C34 K=C0905C o=553820 t=3E7280 g=86BCC4 G=CDEBE8 w=FAFF
 ...tiipppqwgt...
 ....tgggggggt...
 .....tttttt.....'''.replace('....tgggggggt...','....tggggggt....'))
-C('opened_letter','o=7A5C38 p=F0E2BC h=FBF4DA d=C9AC76 q=DCC796 i=6B5A48 r=C2413A R=7E2328 l=E77B6E','''
-................
-..oooooooooooo..
-.ohhhhppppppqdo.
-.odqqqqqqqqqddo.
-..oooddddddooo..
-...ohhhhhhppo...
-...ohiiihiipo...
-...ohhhhhhppo...
-...ohiihiiipo...
-...ohhhhhhppo...
-...ohiiihrrpo...
-..ooooooolrrro..
-.ohhhhppprrrRdo.
-.odqqqqqqqRRddo.
-..oooooooooooo..
-................''')
+vanilla('opened_letter','paper','AEAEAE=B08D5C E9EAEB=EBDCB4 D6D6D6=D9C596 FCFCF2=F6ECCB 878787=7E6038 C1C1C1=C7AF7E',
+ '6B5A48:5,7;6,6;7,6;8,5;9,5;6,8;7,8;8,7;9,7;8,9 B9342F:10,7;11,7;10,8;11,8;12,8 E0685A:10,7 7E2328:11,9;12,8;10,9')
