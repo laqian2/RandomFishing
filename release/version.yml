@@ -1,7 +1,7 @@
 # 插件靠這個檔案知道有沒有新版｜The plugin reads this to find new versions
-version: '1.13.0'
+version: '1.14.0'
 needs: '26.3'
-sha256: 838b96e16d7079145f4fec51d0c9947c6cd402a1a42ef0594f754e285756d357
+sha256: 10918a9b240c58b842ea6e859da7659f883f2c38426dd131b4d823ea2e7b2152
 notes:
-  zh: ["冰釣：冰上敲的小洞也釣得到，多 5 種冰洞的魚", "幸運藥水、裝備詞條、海洋的祝福會影響漁獲，/fishing luck 看自己的幸運"]
-  en: ["Ice fishing: small holes in the ice work, with 5 new fish", "Luck potions, gear bonuses and Luck of the Sea change your catch. See yours with /fishing luck"]
+  zh: ["材質包多了魚餌、深海鱗片、圖鑑和瓶中信，一樣預設關閉", "身上舊的東西會自動換成新樣子"]
+  en: ["The texture pack now covers bait, scales, fishing books and letters. Still off by default", "Older items you carry get the new look by themselves"]

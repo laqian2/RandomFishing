@@ -363,7 +363,7 @@ messages:
   update-busy: "正在下載，等一下 | Already downloading, please wait"
   update-server-old: "有新版，但這台伺服器太舊，需要 %s 以上 | There is a new version, but this server is too old. It needs %s or later"
   update-failed: "沒辦法檢查或下載新版，現在的版本照常運作（%s） | Could not check for or download a new version. The current one keeps working (%s)"
-  textures-ask: "每條特殊魚都有自己的樣子。按「否」也能玩，只是看到原版的魚 | Gives every special fish its own look. You can still play without it"
+  textures-ask: "特殊魚、魚餌、圖鑑和信都有自己的樣子。按「否」也能玩，只是看到原版的物品 | Gives special fish, bait, books and letters their own look. You can still play without it"
   textures-on: "材質包開著，玩家進來會問一次。關掉打 /fishing textures off | Textures are on, players are asked as they join. /fishing textures off to turn off"
   textures-off: "材質包關著。打開打 /fishing textures on | Textures are off. /fishing textures on to turn on"
   no-permission: "只有管理員能用 | Admins only"

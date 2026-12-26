@@ -63,10 +63,10 @@ danger: 1
 #   true 開  on      false 關  off
 # ------------------------------------------
 
-# 材質包：164 種內建的魚都有自己的圖，預設關閉
+# 材質包：164 種內建的魚、魚餌、鱗片、圖鑑和信都有自己的圖，預設關閉
 # 打開後，玩家進來會跳出視窗問一次，按「是」就自動下載，按「否」也能玩，只是看到原版的樣子
 # 也可以在遊戲裡打 /fishing textures on 或 off，馬上生效
-# Textures: every one of the 164 built-in fish has its own picture. Off by default
+# Textures: all 164 built-in fish, plus bait, scales, books and letters, have their own pictures. Off by default
 # When on, players are asked once as they join. Yes downloads it, and No still works with vanilla looks
 # Or type /fishing textures on or off in game
 textures: false

@@ -6,6 +6,7 @@ import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.meta.ItemMeta;
+import org.bukkit.inventory.meta.components.CustomModelDataComponent;
 import org.bukkit.persistence.PersistentDataType;
 
 import java.util.ArrayList;
@@ -44,7 +45,36 @@ final class Items {
         return d == null ? 0 : d;
     }
 
-    private ItemStack make(String id, String base, String name, String rarity, List<String> lore, String... more) { return colored(id, base, name, null, rarity, lore, more); }
+    private ItemStack make(String id, String base, String name, String rarity, List<String> lore, String... more) {
+        String look = picture(id);
+        if (plugin.looks.has(look, base)) {
+            more = java.util.Arrays.copyOf(more, more.length + 1);
+            more[more.length - 1] = LOOK + "={strings:[\"randomfishing:" + look + "\"]}";
+        }
+        return colored(id, base, name, null, rarity, lore, more);
+    }
+
+    /** 雜物用哪張圖。信和圖鑑每一份的代號都不同，圖是同一張。 */
+    private static String picture(String kind) {
+        if (kind.startsWith("bait:")) return "bait_" + kind.substring(5);
+        if (kind.startsWith("book:")) return "fish_book";
+        if (kind.startsWith("letter:")) return "bottled_letter";
+        if (kind.startsWith("keepsake:")) return "opened_letter";
+        return kind.replace('-', '_');
+    }
+
+    /** 舊版做的魚餌、圖鑑和信還沒有標記，直接補上去，寫在上面的東西都不動。有補才回傳 true。 */
+    boolean dress(ItemStack i, String kind) {
+        String look = picture(kind);
+        if (kind.startsWith("fish:") || !plugin.looks.has(look, i.getType().getKey().getKey())) return false;
+        ItemMeta meta = i.getItemMeta();
+        if (meta.hasCustomModelDataComponent()) return false;
+        CustomModelDataComponent c = meta.getCustomModelDataComponent();
+        c.setStrings(List.of("randomfishing:" + look));
+        meta.setCustomModelDataComponent(c);
+        i.setItemMeta(meta);
+        return true;
+    }
 
     private ItemStack colored(String id, String base, String name, String color, String rarity, List<String> lore, String... more) {
         StringBuilder s = new StringBuilder(base.contains(":") ? base : "minecraft:" + base).append("[custom_name=").append(Text.component(name, color));

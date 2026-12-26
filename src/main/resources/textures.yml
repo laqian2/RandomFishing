@@ -1,6 +1,6 @@
 # 由 dev/textures/build.py 產生
-url: https://raw.githubusercontent.com/laqian2/RandomFishing/a50a9fef3d1c22b0a51420ce1491ac8c31a975ec/release/textures.zip
-sha1: "83f9173c3120e5fe18f4180454cc6b266279f4e8"
+url: https://raw.githubusercontent.com/laqian2/RandomFishing/25b51fce825ea7edcd80a90bf211af7e559f9b5a/release/textures.zip
+sha1: "a4e27c74b5f30e4a0e7bbf623067c11c5861471d"
 fish:
   pebble_goby: cod
   drizzle_loach: cod
@@ -166,3 +166,14 @@ fish:
   chorus_puffer: chorus_fruit
   shulker_bass: shulker_shell
   elytra_ray: elytra
+things:
+  bait_big: slime_ball
+  bait_rare: glow_ink_sac
+  bait_blood: nether_wart
+  bait_lucky: glow_berries
+  bait_odd: rotten_flesh
+  scale: prismarine_shard
+  blank_book: book
+  fish_book: written_book
+  bottled_letter: paper
+  opened_letter: paper

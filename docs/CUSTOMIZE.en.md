@@ -40,7 +40,7 @@ my_fish:
 
 The small icon in the book follows how the fish looks. To change it, add `icon: item/clock_00` or `icon: block/stone`, using vanilla texture names. A wrong name shows as a purple and black square.
 
-The texture pack only covers the 164 built-in fish. Fish you add, or built-in ones given another `item` or `model`, keep the look you set.
+The texture pack covers the 164 built-in fish, the five baits, the Deep-Sea Scale, books and letters. Anything you add, or a built-in one given another `item` or `model`, keeps the look you set.
 
 To add a place, such as a datapack biome:
 

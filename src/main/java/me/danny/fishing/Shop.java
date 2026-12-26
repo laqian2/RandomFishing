@@ -137,12 +137,16 @@ final class Shop {
         p.playSound(p.getLocation(), "minecraft:entity.wandering_trader.yes", 1f, 1f);
     }
 
-    /** 改過魚的名字、說明或語言之後，舊的魚會對不上交易。打開魚販前換成現在的樣子。 */
+    /** 改過魚的名字、說明或語言之後，舊的魚會對不上交易。打開魚販前換成現在的樣子。魚餌、圖鑑和信只補上材質的標記。 */
     void refresh(Player p) {
         for (int i = 0; i < p.getInventory().getSize(); i++) {
             ItemStack old = p.getInventory().getItem(i);
             String kind = plugin.items.kind(old);
-            if (!kind.startsWith("fish:") && !kind.equals("scale") ) continue;
+            if (kind.isEmpty()) continue;
+            if (!kind.startsWith("fish:") && !kind.equals("scale")) {
+                if (plugin.items.dress(old, kind)) p.getInventory().setItem(i, old);
+                continue;
+            }
             Fish f = kind.equals("scale") ? null : plugin.fish.get(kind.substring(5));
             if (f == null && !kind.equals("scale")) continue;
             double cm = plugin.items.length(old);

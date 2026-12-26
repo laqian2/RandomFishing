@@ -2,6 +2,13 @@
 
 [繁體中文](CHANGELOG.md) | **English**
 
+## 1.14.0
+
+- 10 more pictures in the texture pack: all five baits, the Deep-Sea Scale, the blank and written fishing book, the letter in a bottle and the opened letter. Bait no longer looks like plain slime balls and rotten flesh
+- The pack is still off by default. Turn it on with `/fishing textures on`
+- Older items you carry get the new look when you join or open a fishmonger, with their contents unchanged. Items in chests follow once you carry them
+- Bait you added, or gave another `item`, keeps the look you set
+
 ## 1.13.0
 
 - New: ice fishing. Special fish and encounters now work in a small hole cut in the ice. It needs water two blocks deep, nothing above, and ice around it. A bank on one side is fine. Frosted ice does not count

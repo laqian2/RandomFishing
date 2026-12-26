@@ -22,7 +22,7 @@ import java.util.Set;
 import java.util.UUID;
 
 /**
- * 材質包：每條內建的魚有自己的圖，預設關閉。開了以後玩家進來會問一次，按否也能玩，看到的是原版的樣子。
+ * 材質包：內建的魚、魚餌、鱗片、圖鑑和信有自己的圖，預設關閉。開了以後玩家進來會問一次，按否也能玩，看到的是原版的樣子。
  * 檔案在 GitHub，網址和驗證碼跟著插件版本走（textures.yml），所以圖改版時玩家的遊戲會自己換新。
  */
 final class Looks implements Listener {
@@ -32,6 +32,8 @@ final class Looks implements Listener {
     private final FishingPlugin plugin;
     /** 魚的代號和它畫圖時的外觀。使用者換掉外觀的魚就不套用。 */
     private final Map<String, String> drawn = new HashMap<>();
+    /** 雜物的圖和它畫圖時的外觀。 */
+    private final Map<String, String> things = new HashMap<>();
     private String url = "";
     private byte[] sha1 = {};
     /** 已經套用好的人。 */
@@ -45,9 +47,11 @@ final class Looks implements Listener {
             url = y.getString("url", "");
             sha1 = HexFormat.of().parseHex(y.getString("sha1", ""));
             for (String k : y.getConfigurationSection("fish").getKeys(false)) drawn.put(k, y.getString("fish." + k));
+            for (String k : y.getConfigurationSection("things").getKeys(false)) things.put(k, y.getString("things." + k));
         } catch (IOException | RuntimeException e) {
             plugin.getLogger().warning("材質包資料讀不到，先不用｜Textures are unavailable: " + e);
             drawn.clear();
+            things.clear();
         }
     }
 
@@ -55,6 +59,9 @@ final class Looks implements Listener {
 
     /** 這條魚有沒有專屬的圖。 */
     boolean has(Fish f) { return look(f).equals(drawn.get(f.id())); }
+
+    /** 這樣雜物有沒有專屬的圖。使用者換掉外觀的就不套用。 */
+    boolean has(String thing, String item) { return item.replaceFirst("^minecraft:", "").replaceAll("[^a-z0-9_].*", "").equals(things.get(thing)); }
 
     private static String look(Fish f) { return (f.model() == null ? f.item() : f.model()).replaceAll("[^a-z0-9_].*", ""); }
 
@@ -88,7 +95,7 @@ final class Looks implements Listener {
         // 等他真的進來再做
         plugin.getServer().getScheduler().runTaskLater(plugin, () -> {
             if (!p.isOnline()) return;
-            // 舊版釣到的魚換成新的格式，才疊得起來，也才有圖
+            // 舊版釣到的魚和雜物換成新的格式，才疊得起來，也才有圖
             plugin.shop.refresh(p);
             if (on()) offer(p);
         }, 20L);

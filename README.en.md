@@ -97,12 +97,14 @@ For fully automatic downloads, set `updates: auto` in `config.yml`. Set it to `o
 
 ## Texture pack (optional)
 
-**All 164 built-in fish come with a texture pack**, each with its own picture. It is off by default. To use it:
+**All 164 built-in fish come with a texture pack**, each with its own picture. Bait, Deep-Sea Scales, fishing books and letters have one too. It is off by default. To use it:
 
 - Type `/fishing textures on` in game, which works right away. Or set `textures` to `true` in `config.yml` and run `/fishing reload`
 - Players are asked once as they join. Yes downloads it by itself (about 150 KB)
-- Players who choose No can still play and see vanilla cod and salmon
-- Fish you add yourself have no picture and keep the look set in `fish.yml`
+- Players who choose No can still play and see the vanilla items
+- Fish and bait you add yourself have no picture and keep the look you set
+
+![Bait, scales, books and letters](docs/items.png)
 
 ## Commands
 
