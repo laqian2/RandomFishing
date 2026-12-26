@@ -1,0 +1,26 @@
+"""畫好的魚做成材質包。用法：python3 build.py <misode/mcmeta 的 26.3-assets 資料夾>
+Builds the resource pack: python3 build.py <checkout of misode/mcmeta, tag 26.3-assets>"""
+import sys, os, json, io, zipfile, hashlib, yaml
+HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.join(HERE, '..', '..'); sys.path.insert(0, HERE)
+import a1, a2, a3
+from common import R, img
+fish = yaml.safe_load(open(ROOT + '/src/main/resources/fish.yml', encoding='utf-8'))
+extra = set(R) - set(fish); assert not extra, extra
+files = {'pack.mcmeta': json.dumps({'pack': {'description': 'RandomFishing', 'min_format': 97, 'max_format': 999}})}
+bases = {}
+for k, f in fish.items():
+    if k not in R: continue
+    b = io.BytesIO(); img(k).save(b, "PNG", optimize=True)
+    files[f'assets/randomfishing/textures/item/{k}.png'] = b.getvalue()
+    files[f'assets/randomfishing/models/item/{k}.json'] = json.dumps({'parent': 'minecraft:item/generated', 'textures': {'layer0': f'randomfishing:item/{k}'}})
+    bases.setdefault((f.get('model') or f.get('item', 'cod')).split('[')[0], []).append(k)
+# 原版的樣子放在最後，沒有標記的物品完全不受影響
+for b, ks in bases.items():
+    d = json.load(open(f'{sys.argv[1]}/assets/minecraft/items/{b}.json'))
+    d['model'] = {'type': 'minecraft:select', 'property': 'minecraft:custom_model_data', 'index': 0, 'fallback': d['model'],
+                  'cases': [{'when': f'randomfishing:{k}', 'model': {'type': 'minecraft:model', 'model': f'randomfishing:item/{k}'}} for k in ks]}
+    files[f'assets/minecraft/items/{b}.json'] = json.dumps(d, separators=(',', ':'))
+out = ROOT + '/release/textures.zip'
+with zipfile.ZipFile(out, 'w', zipfile.ZIP_DEFLATED, compresslevel=9) as z:
+    for n in sorted(files): z.writestr(zipfile.ZipInfo(n, (2026, 1, 1, 0, 0, 0)), files[n], zipfile.ZIP_DEFLATED)
+print(len(bases), 'items', len(R), 'fish', os.path.getsize(out), 'bytes', hashlib.sha1(open(out, 'rb').read()).hexdigest())
