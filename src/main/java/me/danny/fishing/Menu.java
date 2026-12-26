@@ -109,6 +109,8 @@ final class Menu {
         ConfigurationSection all = plugin.settings().getConfigurationSection("baits");
         if (all != null) for (String b : all.getKeys(false)) l.add(() -> plugin.items.bait(b));
         l.addAll(List.of(plugin.items::chum, () -> plugin.items.seek(), plugin.items::bottle, plugin.items::scale, plugin.items::blankBook));
+        // 標本每種魚都能做，放一個樣品就好
+        if (!plugin.fish.isEmpty()) l.add(() -> plugin.items.roll("trophy:" + plugin.fish.keySet().iterator().next()).get(0));
         return l;
     }
 

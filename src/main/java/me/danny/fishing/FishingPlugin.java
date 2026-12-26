@@ -60,6 +60,7 @@ public final class FishingPlugin extends JavaPlugin implements Listener {
     Fisherman fisherman;
     Basket basket;
     Tackle tackle;
+    Rumors rumors;
     Odds odds;
     /** data.yml 有東西要存。 */
     volatile boolean changed;
@@ -67,6 +68,9 @@ public final class FishingPlugin extends JavaPlugin implements Listener {
     private int saves, written;
     private YamlConfiguration settings;
     private int age;
+
+    /** 給 FishingApi 用的。 */
+    public String rumor() { return rumors.say(rng); }
 
     /** 目前這個 jar。 */
     File file() { return getFile(); }
@@ -90,6 +94,7 @@ public final class FishingPlugin extends JavaPlugin implements Listener {
         fisherman = new Fisherman(this);
         basket = new Basket(this, rng);
         tackle = new Tackle(this, rng);
+        rumors = new Rumors(this);
         load();
         for (Listener l : new Listener[]{new Chest.Guard(), this, beasts, anglers, letters, fisherman, volumes, looks, tackle}) getServer().getPluginManager().registerEvents(l, this);
         if (getServer().getPluginManager().isPluginEnabled("RandomCaravan")) {
@@ -215,6 +220,7 @@ public final class FishingPlugin extends JavaPlugin implements Listener {
         }
         fisherman.clear();
         basket.check();
+        rumors.reset();
         updates.report();
     }
 
@@ -331,6 +337,9 @@ public final class FishingPlugin extends JavaPlugin implements Listener {
             case "here" -> {
                 if (p != null) new Book(this).open(p, "here");
             }
+            case "rumor" -> {
+                if (p != null) rumors.tell(p);
+            }
             case "top" -> records.top(s);
             // 書裡的連結用的，翻到正在看的那本的下一章
             case "read" -> {
@@ -420,7 +429,7 @@ public final class FishingPlugin extends JavaPlugin implements Listener {
         boolean admin = s.hasPermission("fishing.admin");
         List<String> out = new ArrayList<>();
         if (args.length == 1) {
-            out.addAll(List.of("here", "luck", "top", "help"));
+            out.addAll(List.of("here", "luck", "rumor", "top", "help"));
             if (admin) out.addAll(List.of("menu", "test", "next", "give", "chance", "textures", "update", "reload"));
         } else if (args.length == 2 && admin) {
             if (args[0].equalsIgnoreCase("textures")) out.addAll(List.of("on", "off"));

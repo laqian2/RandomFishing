@@ -44,6 +44,13 @@ final class Fisherman implements Listener {
     public void onClick(PlayerInteractEntityEvent e) {
         if (!(e.getRightClicked() instanceof Villager v) || v.getProfession() != Villager.Profession.FISHERMAN || !v.isAdult()) return;
         Player p = e.getPlayer();
+        if (e.getHand() == EquipmentSlot.HAND) plugin.rumors.hear(p);
+        // 有沒有開攤都會做標本
+        if (p.isSneaking() && plugin.settings().getBoolean("trophies", true) && plugin.shop.big(p.getInventory().getItemInMainHand())) {
+            e.setCancelled(true);
+            if (e.getHand() == EquipmentSlot.HAND) plugin.shop.mount(p);
+            return;
+        }
         if (!open()) {
             bookOnly(e, p);
             return;

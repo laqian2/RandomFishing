@@ -411,6 +411,10 @@ Other tackle:
 | Caravan goods | Deep-Sea Scale ×10 | caravan:gear rare | 1 |  |
 | Caravan goods | Deep-Sea Scale ×12 + rare ×1 | caravan:gear epic | 1 |  |
 
+### Trophies
+
+Hold a big fish and sneak-click the fishmonger or a fisherman villager. Any kind works and it costs nothing else, but that fish can no longer be sold.
+
 ### Local goods
 
 Hold a fish and sneak-click him. Each visit he takes fish from 3 groups of places, any kind, 3 per swap, 2 swaps per group for each player. Common and uncommon only. He never takes rarer fish or big ones this way.

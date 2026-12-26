@@ -15,7 +15,7 @@ import static me.danny.fishing.Text.say;
 /** 指令說明：聊天裡的文字，點了就執行，游標停著會看到細節。後台看到的是一樣的字，只是不能點。 */
 final class Guide {
     /** 指令、說明文字的代號。 */
-    private static final String[][] EVERYONE = {{"", "book"}, {" here", "here"}, {" luck", "luck"}, {" top", "top"}, {" book events", "met"}};
+    private static final String[][] EVERYONE = {{"", "book"}, {" here", "here"}, {" luck", "luck"}, {" rumor", "rumor"}, {" top", "top"}, {" book events", "met"}};
     private static final String[][] ADMIN = {{" menu", "menu"}, {" test", "test"}, {" next", "next"}, {" give", "give"}, {" chance", "chance"}, {" textures", "textures"}, {" reload", "reload"}, {" update", "update"}};
     private static final String TITLE = "#F2EFE6", LINK = "#A9C7D8", PLAIN = "#DAD7CE", SOFT = "#8F8C84";
     /** 聊天背景是深色的，所以比圖鑑裡的亮。 */

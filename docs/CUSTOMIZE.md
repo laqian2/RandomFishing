@@ -17,6 +17,7 @@
 | 魚販換什麼、每類擺幾樣 | `trades.yml` → `trades`、`shelf` |
 | 地方特產、雜魚 | `trades.yml` → `local`、`mix` |
 | 魚吃了的效果 | `fish.yml` → `eat` |
+| 傳聞的地點、天數、台詞 | `advanced.yml` → `hotspot` |
 | 窩料、尋魚單 | `advanced.yml` → `chum`、`seek-chance` |
 | 幸運的效果 | `advanced.yml` → `luck-effect` |
 | 地點和圖鑑章節 | `advanced.yml` → `places` |

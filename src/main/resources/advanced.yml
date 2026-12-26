@@ -152,6 +152,22 @@ chum:
   fish: 1.4                  # 特殊魚變幾倍｜Times as many special fish
   local: 5                   # 當地的魚再多幾倍｜Extra weight for fish that live there
 
+# 傳聞：每幾個遊戲日換一個地方，那裡魚況特別好。跟窩料不相乘，取比較好的
+# Rumors: every few in-game days the fishing is better at another place. It does not multiply with chum, the better one counts
+hotspot:
+  days: 3
+  fish: 1.3                  # 特殊魚變幾倍｜Times as many special fish
+  local: 3                   # 當地的魚再多幾倍｜Extra weight for fish that live there
+  places: [ocean, deep, warm, icy, shore, river, swamp, plains, forest, cherry, jungle, hot, snow, ice-hole, mountain, cave, dark]
+  # %s 是地點｜%s is the place
+  says:
+    - "聽說%s最近魚多到會自己排隊 | They say the fish are lining up. Try: %s"
+    - "昨天有人從%s回來，桶子都裝不下 | Someone came home with a full bucket yesterday. From: %s"
+    - "想釣魚？這幾天去%s就對了 | Want fish? These days, go to: %s"
+    - "我表哥在%s釣到手痠，還一直跟我炫耀 | My cousin's arms are sore from reeling, and he will not stop bragging. The place: %s"
+    - "%s的魚這幾天特別餓，別說是我講的 | The fish are starving these days, and you did not hear it from me. Where: %s"
+
+
 # 尋魚單：帶在身上，在對的地方和時候，每條特殊魚有幾 % 就是單子上那種
 # Fish notes: carry one, and in the right place and time this % of special fish are the one on it
 seek-chance:
@@ -272,7 +288,7 @@ messages:
   letter-found: "找到了 | Found it"
   letter-trap: "箱子是空的，但是旁邊有人 | The chest is empty, but you are not alone"
   not-a-cod: "這條魚很特別，別當成普通的賣掉，留給魚販 | This fish is special. Keep it for the fishmonger"
-  wants: "魚販這趟特別想收%s，只要一半的量。大魚直接拿著對他按右鍵 | The fishmonger really wants %s this visit, at half the amount. Hold a big fish and right-click to hand it over"
+  wants: "魚販這趟特別想收%s，只要一半的量。大魚拿著右鍵賣給他，蹲下右鍵做成標本 | The fishmonger really wants %s this visit, at half the amount. Right-click with a big fish to sell it, sneak-click to mount it"
   wants-sign: "想收 %s ×%d | Wants %s ×%d"
   local-wants: "這趟還收這些地方的魚：%s。拿在手上蹲下右鍵，任 %d 條換當地特產 | He also takes fish from: %s. Hold one and sneak-click, any %d for something local"
   local-short: "%s的魚還差 %d 條 | %s: %d more fish needed"
@@ -283,6 +299,15 @@ messages:
   mix-full: "雜魚他收夠了，下一趟再來 | He has enough mixed fish. Come back next visit"
   mix-off: "他沒有收這裡的魚 | He is not after fish from there"
   basket-rare: "這條太好了，他不敢隨便收。站著右鍵用交易換 | Too good for a basket. Stand up and trade it"
+  trophy: "%s　%.1f 公分 | %s, %.1f cm"
+  trophy-by: "%s 釣到，%s | Caught by %s, %s"
+  trophy-owner: "%s 的收藏 | From the collection of %s"
+  trophy-best: "當時的全服最大 | The biggest on the server at the time"
+  trophy-done: "%s做成標本了，%.1f 公分。掛在展示框裡吧 | Your %s is mounted, %.1f cm. Hang it in an item frame"
+  hotspot-here: "%s這幾天魚況特別好，來對地方了 | The fishing is great here these days: %s"
+  hotspot-now: "最近魚多的地方：%s，還有 %d 天 | Good fishing these days: %s. %d days left"
+  hotspot-ask: "還沒聽到風聲，去找魚販或漁夫村民問問 | No word yet. Ask the fishmonger or a fisherman villager"
+  hotspot-off: "這個伺服器沒有開傳聞 | Rumors are off on this server"
   eat: "吃了： | Eat for:"
   seconds: "%d 秒 | %d s"
   chum: "窩料 | Chum"
@@ -361,6 +386,7 @@ messages:
   guide-book: "翻開圖鑑 | Open your book"
   guide-here: "這裡現在釣得到什麼 | What bites where you stand"
   guide-luck: "你現在的幸運和效果 | Your luck and what it does"
+  guide-rumor: "最近哪裡魚多 | Where the fish are these days"
   guide-top: "全服最大紀錄 | Server records"
   guide-met: "你遇過的奇遇 | What you have met"
   guide-admin: "管理員 | Admins"

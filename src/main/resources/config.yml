@@ -85,6 +85,16 @@ ice-fishing: true
 # Type /fishing luck to see yours. The numbers are under luck-effect in advanced.yml
 luck: true
 
+# 標本：拿著大魚對魚販或漁夫村民蹲下右鍵，做成可以掛在展示框裡的標本，寫著長度、日期和誰釣的
+# Trophies: hold a big fish and sneak-click the fishmonger or a fisherman villager to mount it for an item frame, with its length, date and angler
+trophies: true
+
+# 傳聞：每隔幾個遊戲日，換一個地方魚況特別好。跟魚販或漁夫村民打交道時會聽到
+# 地點和好多少在 advanced.yml 的 hotspot
+# Rumors: every few in-game days fishing is better somewhere else. The fishmonger and fisherman villagers will tell you
+# The places and the numbers are under hotspot in advanced.yml
+rumors: true
+
 # 浮標旁邊的徵兆，覺得不對勁可以不要拉
 # Signs around the bobber, so you can choose not to reel in
 signs: true

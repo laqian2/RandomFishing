@@ -2,6 +2,15 @@
 
 [繁體中文](CHANGELOG.md) | **English**
 
+## 1.16.0
+
+- New: trophies. Hold a big fish and **sneak**-click the fishmonger or a fisherman villager to mount it for an item frame, with its length, the date and who caught it. A normal right-click still sells it
+- Big fish caught before 1.16.0 did not record who caught them, so they name the collector instead
+- New: rumors. Every three in-game days the fishing is better at another place, with 30% more special fish and more local ones. The fishmonger and fisherman villagers will tell you, and `/fishing rumor` shows it again
+- Rumors and chum do not multiply. The better one counts
+- Both can be turned off in `config.yml` (`trophies`, `rumors`)
+- Other plugins can get a line of gossip with `FishingApi.rumor()`
+
 ## 1.15.0
 
 - New stock for the fishmonger: mostly tackle, live animals, sea finds and leads, with some of each always out. Caravan goods went from 16 offers to 6

@@ -1,7 +1,7 @@
 # 插件靠這個檔案知道有沒有新版｜The plugin reads this to find new versions
-version: '1.15.0'
+version: '1.16.0'
 needs: '26.3'
-sha256: 7d4fdb5169e85d9e40889ade93466c0970e8446a2c7893ad1a43b161d03c3872
+sha256: 08b327a044c02e5516c1e687d43c954c53b5f79213b09a64676b4bd06cfb8eeb
 notes:
-  zh: ["魚販換貨：地方特產、雜魚、活的動物、新漁具，拿魚蹲下右鍵就能交", "52 種魚生吃有短短的效果"]
-  en: ["New fishmonger stock: local goods, mixed fish, live animals and new tackle. Sneak-click him with a fish", "52 kinds of fish give a short effect when eaten raw"]
+  zh: ["標本：拿大魚對魚販或漁夫村民蹲下右鍵，做成能掛在展示框的標本", "傳聞：每三天有個地方魚特別多，找魚販或漁夫打聽"]
+  en: ["Trophies: sneak-click the fishmonger or a fisherman with a big fish to mount it", "Rumors: every three days the fishing is better somewhere. Ask the fishmonger or a fisherman"]

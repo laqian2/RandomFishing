@@ -24,12 +24,15 @@ final class Items {
     final NamespacedKey kind;
     /** 大魚的長度，公分。 */
     final NamespacedKey length;
+    /** 大魚是誰、哪一天釣到的，做標本時寫上去。 */
+    private final NamespacedKey catcher;
 
     Items(FishingPlugin plugin, Random rng) {
         this.plugin = plugin;
         this.rng = rng;
         kind = new NamespacedKey(plugin, "kind");
         length = new NamespacedKey(plugin, "length");
+        catcher = new NamespacedKey(plugin, "catcher");
     }
 
     String kind(ItemStack i) {
@@ -109,6 +112,40 @@ final class Items {
         meta.getPersistentDataContainer().set(length, PersistentDataType.DOUBLE, cm);
         i.setItemMeta(meta);
         return i;
+    }
+
+    /** 記下是誰哪一天釣到的。 */
+    void sign(ItemStack fish, String who) { sign(fish, who, java.time.LocalDate.now().toString()); }
+
+    private void sign(ItemStack fish, String who, String day) {
+        ItemMeta m = fish.getItemMeta();
+        m.getPersistentDataContainer().set(catcher, PersistentDataType.STRING, day + " " + who);
+        fish.setItemMeta(m);
+    }
+
+    /** 日期和名字。1.16.0 以前釣到的沒有記，回傳 null。 */
+    private String[] signed(ItemStack fish) {
+        String s = fish.getItemMeta().getPersistentDataContainer().get(catcher, PersistentDataType.STRING);
+        return s == null || !s.contains(" ") ? null : s.split(" ", 2);
+    }
+
+    /** 換成新的樣子時，把釣到的人抄過去。 */
+    void copySign(ItemStack from, ItemStack to) {
+        String[] s = signed(from);
+        if (s != null) sign(to, s[1], s[0]);
+    }
+
+    /**
+     * 標本。底子是紙，不能吃也不會被烤掉，外觀用那條魚的，放進展示框就像掛了一條魚。
+     * 沒有記是誰釣的，就寫收藏的人。
+     */
+    ItemStack trophy(Fish f, double cm, ItemStack from, String owner, boolean best) {
+        String[] by = from == null ? null : signed(from);
+        String look = (f.model() == null ? f.item() : f.model()).replaceFirst("^minecraft:", "").replaceAll("\\[.*", "");
+        List<String> about = new ArrayList<>(List.of(Text.pick(f.lore()), by == null ? Text.say("trophy-owner", owner) : Text.say("trophy-by", by[1], by[0])));
+        if (best) about.add(Text.say("trophy-best"));
+        return colored("trophy:" + f.id(), "paper", Text.say("trophy", Text.pick(f.name()), cm), f.rarity() == Fish.Rarity.MYTHIC ? "#CB9494" : null, f.rarity().vanilla, about,
+                "item_model=\"minecraft:" + look + "\"", "max_stack_size=1", f.glint() ? "enchantment_glint_override=true" : null, plugin.looks.has(f) ? LOOK + "={strings:[\"randomfishing:" + f.id() + "\"]}" : null);
     }
 
     ItemStack bait(String id) {
@@ -203,6 +240,10 @@ final class Items {
         switch (type) {
             case "bait":
                 return bait(rest);
+            case "trophy": {
+                Fish f = plugin.fish.get(rest);
+                return f == null ? null : trophy(f, f.max(), null, "RandomFishing", false);
+            }
             case "fish": {
                 Fish f = plugin.fish.get(rest);
                 if (f == null) f = plugin.randomFish(at, rest.equals("any") ? null : Fish.Rarity.valueOf(rest.toUpperCase(Locale.ROOT)), 1);

@@ -78,6 +78,16 @@ The picture above shows the texture pack, which is off by default. See [Texture 
 - Tackle: chum brings more local fish for everyone nearby, storm and night bait fool fish about the weather and the time, and a fish note makes one you are missing bite more often
 - Also axolotls and unusual tropical fish in buckets, and sealed letters in bottles
 
+**Trophies**
+
+- Hold a big fish and sneak-click the fishmonger or a fisherman villager to mount it, with its length, the date and who caught it
+- It hangs in a vanilla item frame. It cannot be eaten or cooked, and it stays even without the plugin
+
+**Rumors**
+
+- Every three in-game days the fishing is better at another place. The fishmonger and fisherman villagers will tell you
+- Type `/fishing rumor` to see where you heard it is
+
 **Fish are worth eating**
 
 - 52 kinds give a short effect when eaten raw: night vision, water breathing, a little dizziness... It is written on the item
@@ -123,6 +133,7 @@ For fully automatic downloads, set `updates: auto` in `config.yml`. Set it to `o
 | `/fishing help` | List the commands, click to run |
 | `/fishing here` | What bites where you stand |
 | `/fishing luck` | Your luck and what it does |
+| `/fishing rumor` | Where the fish are these days |
 | `/fishing top` | Server records |
 
 For admins (permission `fishing.admin`, ops by default):

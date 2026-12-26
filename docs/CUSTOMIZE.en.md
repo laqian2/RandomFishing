@@ -17,6 +17,7 @@ Texts are written "Chinese | English" and `language` in `config.yml` picks a sid
 | What the fishmonger trades, how many of each kind | `trades.yml` → `trades`, `shelf` |
 | Local goods, mixed fish | `trades.yml` → `local`, `mix` |
 | What eating a fish does | `fish.yml` → `eat` |
+| Rumor places, days and lines | `advanced.yml` → `hotspot` |
 | Chum, fish notes | `advanced.yml` → `chum`, `seek-chance` |
 | What luck does | `advanced.yml` → `luck-effect` |
 | Places and book chapters | `advanced.yml` → `places` |

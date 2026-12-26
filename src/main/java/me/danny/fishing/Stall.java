@@ -198,6 +198,11 @@ final class Stall implements Listener {
         Monger m = met(t);
         if (m == null) return;
         Player p = e.getPlayer();
+        plugin.rumors.hear(p);
+        if (plugin.shop.mount(p)) {
+            e.setCancelled(true);
+            return;
+        }
         if (plugin.shop.big(p.getInventory().getItemInMainHand())) {
             e.setCancelled(true);
             String path = "visits." + m.visit + ".big." + p.getUniqueId();

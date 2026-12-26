@@ -127,13 +127,16 @@ final class Anglers implements Listener {
             }
             roll -= chance;
         }
-        boolean chum = plugin.tackle.chummed(hook.getLocation());
-        if (roll >= plugin.odds.cast("fish") * times(bait, "fish") * (chum ? plugin.tackle.chum("fish", 1.4) : 1)) return nothing;
+        boolean chum = plugin.tackle.chummed(hook.getLocation()), hot = plugin.rumors.here(at);
+        if (hot) plugin.rumors.arrive(p);
+        // 窩料和好魚況不相乘，取比較好的
+        double more = Math.max(chum ? plugin.tackle.chum("fish", 1.4) : 1, hot ? plugin.rumors.number("fish", 1.3) : 1), local = Math.max(chum ? plugin.tackle.chum("local", 5) : 1, hot ? plugin.rumors.number("local", 3) : 1);
+        if (roll >= plugin.odds.cast("fish") * times(bait, "fish") * more) return nothing;
         Fish.Spot pretend = bait == null ? null : Fish.pretend(at, bait.getString("time", ""), bait.getString("weather", ""));
         // 身上有尋魚單，而且牠就住在這裡
         Fish wanted = plugin.tackle.sought(p, at, pretend);
         if (wanted != null && rng.nextDouble() * 100 < plugin.settings().getDouble("seek-chance." + wanted.rarity().key(), 0)) return bite(p, hook, wanted, bait);
-        Fish f = plugin.fishHere(at, pretend, null, times(bait, "rare") * luck.rare(), true, chum ? plugin.tackle.chum("local", 5) : 1);
+        Fish f = plugin.fishHere(at, pretend, null, times(bait, "rare") * luck.rare(), true, local);
         return f == null ? nothing : bite(p, hook, f, bait);
     }
 
@@ -205,6 +208,7 @@ final class Anglers implements Listener {
             return;
         }
         ItemStack i = plugin.items.fish(plan.fish, plan.big ? plan.cm : 0);
+        if (plan.big) plugin.items.sign(i, p.getName());
         // 直接換掉原版那條，飛上岸的樣子和經驗都跟原版一樣
         if (instead && e.getCaught() instanceof Item vanilla) vanilla.setItemStack(i);
         else plugin.toss(p, water, i);

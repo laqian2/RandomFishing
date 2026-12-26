@@ -148,6 +148,23 @@ final class Shop {
     /** 手上這條可不可以直接交。 */
     boolean big(ItemStack hand) { return plugin.items.length(hand) > 0 && plugin.items.kind(hand).startsWith("fish:"); }
 
+    /** 蹲下拿著大魚：不賣，做成標本。有做就回傳 true。 */
+    boolean mount(Player p) {
+        ItemStack hand = p.getInventory().getItemInMainHand();
+        if (!p.isSneaking() || !plugin.settings().getBoolean("trophies", true) || !big(hand)) return false;
+        Fish f = plugin.fish.get(plugin.items.kind(hand).substring(5));
+        if (f == null) return false;
+        double cm = plugin.items.length(hand);
+        // 還沒有人釣過就沒有紀錄，不能說是最大
+        double record = plugin.records.record(f);
+        ItemStack done = plugin.items.trophy(f, cm, hand, p.getName(), record > 0 && cm >= record - 0.01);
+        hand.setAmount(hand.getAmount() - 1);
+        plugin.hand(p, done);
+        Text.send(p, "trophy-done", Text.pick(f.name()), cm);
+        p.playSound(p.getLocation(), "minecraft:entity.item_frame.add_item", 1f, 0.8f);
+        return true;
+    }
+
     /** 收下手上的大魚。sold 記每個人這趟交了幾條。 */
     void handIn(Player p, Map<UUID, Integer> sold) {
         ItemStack hand = p.getInventory().getItemInMainHand();
@@ -187,6 +204,7 @@ final class Shop {
             if (f == null && !kind.equals("scale")) continue;
             double cm = plugin.items.length(old);
             ItemStack now = f == null ? plugin.items.scale() : plugin.items.fish(f, cm);
+            if (cm > 0) plugin.items.copySign(old, now);
             if (now.isSimilar(old)) continue;
             now.setAmount(old.getAmount());
             p.getInventory().setItem(i, now);
