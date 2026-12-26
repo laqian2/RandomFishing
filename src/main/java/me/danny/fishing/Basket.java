@@ -5,10 +5,12 @@ import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
 
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Random;
+import java.util.UUID;
 
 /**
  * 拿著魚對魚販蹲下右鍵：他這趟想收的地方的魚，換當地特產；其他的湊滿幾種，換一份小東西。
@@ -50,13 +52,38 @@ final class Basket {
     /** 這一組的地點，設定裡沒有的就略過。 */
     private List<String> from(String id) { return part(id) == null ? List.of() : part(id).getStringList("from").stream().filter(plugin.places::containsKey).toList(); }
 
-    private String name(String id) { return String.join(Text.say("book-or"), from(id).stream().map(x -> Text.pick(plugin.places.get(x).name())).toList()); }
+    /** 全名，把每個地點都寫出來。 */
+    private String full(String id) { return String.join(Text.mark("book-or"), from(id).stream().map(x -> Text.pick(plugin.places.get(x).name())).toList()); }
 
-    /** 打開交易時講一聲這趟還收什麼。 */
-    void tell(Player p, List<String> local, Ledger done) {
+    /** 聊天裡用的短名，沒寫就用全名。 */
+    private String name(String id) {
+        String s = part(id) == null ? "" : Text.pick(part(id).getString("name", ""));
+        return s.isEmpty() ? full(id) : s;
+    }
+
+    /** 上次跟這個人說了什麼、什麼時候說的。 */
+    private record Told(String what, long at) {}
+
+    private final Map<UUID, Told> told = new HashMap<>();
+    private static final long AGAIN = 10 * 60000;
+
+    /** 打開交易時講他想收什麼，每種做法一個顏色，細節停在字上看。同樣的話十分鐘內不重複，沒有說就回傳 false。 */
+    boolean tell(Player p, Fish wanted, List<String> local, Ledger done) {
         int most = plugin.trades.getInt("local.times", 2);
-        List<String> open = local.stream().filter(k -> !from(k).isEmpty() && done.times("local_" + k) < most).map(this::name).toList();
-        if (!open.isEmpty()) Text.send(p, "local-wants", String.join(" / ", open), take("local", 3));
+        List<String> open = local.stream().filter(k -> !from(k).isEmpty() && done.times("local_" + k) < most).toList();
+        String fish = wanted == null ? "" : Text.pick(wanted.name()), places = String.join(Text.mark("book-or"), open.stream().map(this::name).toList());
+        // 身上有大魚的人才需要知道大魚怎麼處理
+        boolean big = plugin.shop.carries(p);
+        if (fish.isEmpty() && places.isEmpty() && !big) return false;
+        String what = fish + "/" + places + "/" + big;
+        long now = System.currentTimeMillis();
+        told.values().removeIf(x -> now - x.at > AGAIN);
+        Told last = told.get(p.getUniqueId());
+        if (last != null && last.what.equals(what)) return false;
+        told.put(p.getUniqueId(), new Told(what, now));
+        String all = open.isEmpty() ? "" : Text.say("shop-basket-how", take("local", 3)) + "\n§8" + String.join("\n§8", open.stream().map(this::full).toList());
+        Guide.wants(p, fish, places, all, big, plugin.settings().getBoolean("trophies", true));
+        return true;
     }
 
     private int take(String what, int normal) { return Math.max(1, Math.min(36, plugin.trades.getInt(what + ".take", normal))); }
@@ -170,6 +197,7 @@ final class Basket {
 
     /** 設定檔有寫錯的先在後台講，不用等到有人來換。 */
     void check() {
+        told.clear();
         ConfigurationSection all = plugin.trades.getConfigurationSection("local.goods");
         if (all != null) for (String k : all.getKeys(false)) {
             if (part(k) == null || from(k).isEmpty()) plugin.getLogger().warning("trades.yml > local > " + k + " 的 from 沒有寫對地點，先跳過｜has no known place in from, skipped");

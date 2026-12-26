@@ -91,6 +91,35 @@ final class Guide {
         send(to, fill(line, "/fishing chance " + key + " ", say("chance-usual", Odds.show(usual))));
     }
 
+    // ==================== 魚販 ====================
+
+    /** 做法的顏色：用交易換、蹲下交、大魚。同一種做法永遠同一個顏色。 */
+    private static final String TRADE = "#DCC98A", SNEAK = "#A8C6A0", BIG = "#C9A3C7";
+
+    /** 「交易換 泥鰍（半量）　蹲下交 沙漠、洞穴的魚」，身上有大魚再多一行。沒有的那段就不寫。 */
+    static void wants(Player to, String fish, String places, String about, boolean big, boolean mount) {
+        TextComponent line = new TextComponent();
+        if (!fish.isEmpty()) part(line, "shop-trade", TRADE, say("shop-half", fish), say("shop-half-how"));
+        if (!places.isEmpty()) part(line, "shop-basket", SNEAK, say("shop-basket-fish", places), about);
+        if (line.getExtra() != null) send(to, line);
+        if (!big) return;
+        TextComponent more = new TextComponent();
+        part(more, "shop-big", BIG, say(mount ? "shop-big-how" : "shop-big-sell"), "");
+        send(to, more);
+    }
+
+    private static void part(TextComponent line, String title, String color, String s, String about) {
+        if (line.getExtra() != null) line.addExtra(text("　", SOFT));
+        line.addExtra(about.isEmpty() ? text(say(title), color) : hint(say(title), color, about));
+        line.addExtra(about.isEmpty() ? text(" " + s, PLAIN) : hint(" " + s, PLAIN, about));
+    }
+
+    private static TextComponent hint(String s, String color, String about) {
+        TextComponent t = text(s, color);
+        t.setHoverEvent(new HoverEvent(HoverEvent.Action.SHOW_TEXT, new Text(about)));
+        return t;
+    }
+
     // ==================== 組件 ====================
 
     private static TextComponent text(String s, String color) {

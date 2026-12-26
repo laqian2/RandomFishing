@@ -95,6 +95,7 @@ trades:
 # 只收普通和少見的，稀有以上和大魚不會被收走
 # Local goods: hold a fish and sneak-click him. Each visit he picks a few places and takes any fish from there for something local
 # Only common and uncommon fish. He never takes rare ones, better ones or big fish this way
+#   name  聊天裡的短名，不寫就用地點的名字  A short name for chat. Without it, the names of the places
 #   from  advanced.yml 的 places，可以寫好幾個  places from advanced.yml, one or more
 #   give  跟上面一樣，/ 是隨機一樣  as above, / picks one at random
 local:
@@ -102,20 +103,20 @@ local:
   take: 3                    # 一次交幾條｜Fish per swap
   times: 2                   # 每人每趟每組幾次｜Swaps per group, per player per visit
   goods:
-    ocean: {from: [ocean, shore], give: "prismarine_bricks 32 / dark_prismarine 32 / sea_pickle 16 / dried_kelp_block 24"}
-    deep: {from: [deep], give: "sea_lantern 16 / glow_ink_sac 16 / ink_sac 32"}
-    warm: {from: [warm], give: "tube_coral_block 12 / brain_coral_block 12 / bubble_coral_block 12 / fire_coral_block 12 / horn_coral_block 12 / brain_coral 12 / fire_coral_fan 12"}
-    ice: {from: [icy, snow, ice-hole], give: "blue_ice 16 / packed_ice 48 / powder_snow_bucket 3"}
-    river: {from: [river, swamp], give: "slime_ball 16 / clay 32 / mangrove_roots 32 / mud 48"}
-    meadow: {from: [plains, forest], give: "honeycomb 16 / wildflowers 32 / leaf_litter 48 / bone_block 12"}
-    cherry: {from: [cherry], give: "cherry_leaves 48 / pink_petals 48 / cherry_log 32"}
-    jungle: {from: [jungle], give: "bamboo_block 32 / cocoa_beans 32 / vine 32 / jungle_log 32"}
-    desert: {from: [hot], give: "red_sand 48 / orange_terracotta 48 / yellow_terracotta 48 / white_terracotta 48 / brown_terracotta 48 / red_terracotta 48 / cactus_flower 12"}
-    mountain: {from: [mountain], give: "calcite 48 / tuff 64 / snow_block 32"}
-    cave: {from: [cave, sulfur], give: "pointed_dripstone 24 / dripstone_block 32 / amethyst_shard 24 / glow_lichen 24 / moss_block 24 / sulfur 32"}
-    dark: {from: [dark], give: "resin_clump 24 / open_eyeblossom 12 / pale_moss_block 24 / pale_oak_log 32"}
-    mushroom: {from: [mushroom], give: "mycelium 16 / red_mushroom_block 24 / mushroom_stem 24", weight: 4}
-    end: {from: [end], give: "purpur_block 48 / chorus_fruit 32 / end_stone_bricks 48", weight: 4}
+    ocean: {name: "海洋海邊 | seas and shores", from: [ocean, shore], give: "prismarine_bricks 32 / dark_prismarine 32 / sea_pickle 16 / dried_kelp_block 24"}
+    deep: {name: "深海 | deep oceans", from: [deep], give: "sea_lantern 16 / glow_ink_sac 16 / ink_sac 32"}
+    warm: {name: "暖海 | warm seas", from: [warm], give: "tube_coral_block 12 / brain_coral_block 12 / bubble_coral_block 12 / fire_coral_block 12 / horn_coral_block 12 / brain_coral 12 / fire_coral_fan 12"}
+    ice: {name: "冰雪地 | cold lands", from: [icy, snow, ice-hole], give: "blue_ice 16 / packed_ice 48 / powder_snow_bucket 3"}
+    river: {name: "河流沼澤 | rivers and swamps", from: [river, swamp], give: "slime_ball 16 / clay 32 / mangrove_roots 32 / mud 48"}
+    meadow: {name: "草原森林 | plains and forests", from: [plains, forest], give: "honeycomb 16 / wildflowers 32 / leaf_litter 48 / bone_block 12"}
+    cherry: {name: "櫻花林 | cherry groves", from: [cherry], give: "cherry_leaves 48 / pink_petals 48 / cherry_log 32"}
+    jungle: {name: "叢林 | jungles", from: [jungle], give: "bamboo_block 32 / cocoa_beans 32 / vine 32 / jungle_log 32"}
+    desert: {name: "沙漠 | deserts", from: [hot], give: "red_sand 48 / orange_terracotta 48 / yellow_terracotta 48 / white_terracotta 48 / brown_terracotta 48 / red_terracotta 48 / cactus_flower 12"}
+    mountain: {name: "高山 | mountains", from: [mountain], give: "calcite 48 / tuff 64 / snow_block 32"}
+    cave: {name: "洞穴 | caves", from: [cave, sulfur], give: "pointed_dripstone 24 / dripstone_block 32 / amethyst_shard 24 / glow_lichen 24 / moss_block 24 / sulfur 32"}
+    dark: {name: "黑森林 | dark forests", from: [dark], give: "resin_clump 24 / open_eyeblossom 12 / pale_moss_block 24 / pale_oak_log 32"}
+    mushroom: {name: "蘑菇島 | mushroom fields", from: [mushroom], give: "mycelium 16 / red_mushroom_block 24 / mushroom_stem 24", weight: 4}
+    end: {name: "終界 | the End", from: [end], give: "purpur_block 48 / chorus_fruit 32 / end_stone_bricks 48", weight: 4}
 
 # 雜魚：不在上面那幾組的魚，湊滿幾種不同的，各交一條，換一份小東西。give 留空就關掉
 # Mixed fish: any others. Bring this many different kinds, one of each, for a small something. Leave give empty to turn off

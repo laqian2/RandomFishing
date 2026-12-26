@@ -51,9 +51,19 @@ final class Menu {
             String name = b.title(c.getKey());
             l.add(Chest.door(owner, () -> Chest.icon(plugin.items.fish(c.getValue().get(0)), name, say("menu-count", c.getValue().size())), x -> list(x, name, fish(c.getValue()), how(true), this::open)));
         }
-        if (!next) l.add(Chest.door(owner, () -> Chest.icon(Material.GLOW_INK_SAC, say("guide-bait")), x -> list(x, say("guide-bait"), baits(), how(false), this::open)));
+        if (!next) {
+            group(l, "guide-bait", baits());
+            group(l, "guide-tackle", List.of(plugin.items::chum, () -> plugin.items.seek(), plugin.items::bottle));
+            group(l, "guide-other", List.of(plugin.items::scale, plugin.items::blankBook));
+        }
         l.addAll(kinds(this::open));
         list(p, "", l, List.of(say("menu-pick"), say("menu-search", next ? "next" : "menu")), null);
+    }
+
+    /** 一類東西。圖示用第一樣的樣子。 */
+    private void group(List<Chest.Slot> l, String title, List<java.util.function.Supplier<ItemStack>> all) {
+        if (all.isEmpty()) return;
+        l.add(Chest.door(owner, () -> Chest.icon(all.get(0).get(), say(title), say("menu-count", all.size())), x -> list(x, say(title), new ArrayList<>(all.stream().map(s -> Chest.goods(owner, s)).toList()), how(false), this::open)));
     }
 
     /** 只有奇遇。 */
@@ -99,18 +109,17 @@ final class Menu {
         return l;
     }
 
-    private List<Chest.Slot> baits() {
-        return new ArrayList<>(things().stream().map(s -> Chest.goods(owner, s)).toList());
-    }
-
-    /** 魚以外拿得到的東西。 */
-    private List<java.util.function.Supplier<ItemStack>> things() {
+    private List<java.util.function.Supplier<ItemStack>> baits() {
         List<java.util.function.Supplier<ItemStack>> l = new ArrayList<>();
         ConfigurationSection all = plugin.settings().getConfigurationSection("baits");
         if (all != null) for (String b : all.getKeys(false)) l.add(() -> plugin.items.bait(b));
+        return l;
+    }
+
+    /** 魚以外拿得到的東西，搜尋用。 */
+    private List<java.util.function.Supplier<ItemStack>> things() {
+        List<java.util.function.Supplier<ItemStack>> l = baits();
         l.addAll(List.of(plugin.items::chum, () -> plugin.items.seek(), plugin.items::bottle, plugin.items::scale, plugin.items::blankBook));
-        // 標本每種魚都能做，放一個樣品就好
-        if (!plugin.fish.isEmpty()) l.add(() -> plugin.items.roll("trophy:" + plugin.fish.keySet().iterator().next()).get(0));
         return l;
     }
 

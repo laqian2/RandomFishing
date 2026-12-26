@@ -2,6 +2,15 @@
 
 [繁體中文](CHANGELOG.md) | **English**
 
+## 1.16.1
+
+- The fishmonger now says it all in one line: "Trade Mud Loach (half price)  Sneak to give fish from deserts, caves, deep oceans". Each way of doing it has its own color. Open chat and hover for the details
+- How to sell or mount a big fish is only mentioned while you carry one
+- He does not repeat himself within ten minutes, and rumors no longer pile on top
+- Places use short names in chat. Set your own with `name` in each `local` group of `trades.yml`
+- Fixed the test chest hiding its own help, category counts and encounter descriptions on 26.3
+- Bait, tackle, and scales and books are now separate in the test chest, and the sample trophy is gone. To get a trophy, take a biggest fish and sneak-click the fishmonger
+
 ## 1.16.0
 
 - New: trophies. Hold a big fish and **sneak**-click the fishmonger or a fisherman villager to mount it for an item frame, with its length, the date and who caught it. A normal right-click still sells it

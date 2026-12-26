@@ -148,6 +148,12 @@ final class Shop {
     /** 手上這條可不可以直接交。 */
     boolean big(ItemStack hand) { return plugin.items.length(hand) > 0 && plugin.items.kind(hand).startsWith("fish:"); }
 
+    /** 身上有沒有大魚。 */
+    boolean carries(Player p) {
+        for (ItemStack i : p.getInventory().getStorageContents()) if (big(i)) return true;
+        return false;
+    }
+
     /** 蹲下拿著大魚：不賣，做成標本。有做就回傳 true。 */
     boolean mount(Player p) {
         ItemStack hand = p.getInventory().getItemInMainHand();

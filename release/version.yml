@@ -1,7 +1,7 @@
 # 插件靠這個檔案知道有沒有新版｜The plugin reads this to find new versions
-version: '1.16.0'
+version: '1.16.1'
 needs: '26.3'
-sha256: 08b327a044c02e5516c1e687d43c954c53b5f79213b09a64676b4bd06cfb8eeb
+sha256: 3b47e323186eadf08b782b9c5d0496edf704ad5b042091588e5567b992b98924
 notes:
-  zh: ["標本：拿大魚對魚販或漁夫村民蹲下右鍵，做成能掛在展示框的標本", "傳聞：每三天有個地方魚特別多，找魚販或漁夫打聽"]
-  en: ["Trophies: sneak-click the fishmonger or a fisherman with a big fish to mount it", "Rumors: every three days the fishing is better somewhere. Ask the fishmonger or a fisherman"]
+  zh: ["魚販的訊息整理成一行，用顏色分做法，不再重複", "修正測試箱子的說明看不到，漁具另外放一格"]
+  en: ["The fishmonger says it in one line, colored by how to do it, without repeating", "Fixed the test chest hiding its help, and tackle has its own category"]

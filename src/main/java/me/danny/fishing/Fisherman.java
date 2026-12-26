@@ -44,7 +44,6 @@ final class Fisherman implements Listener {
     public void onClick(PlayerInteractEntityEvent e) {
         if (!(e.getRightClicked() instanceof Villager v) || v.getProfession() != Villager.Profession.FISHERMAN || !v.isAdult()) return;
         Player p = e.getPlayer();
-        if (e.getHand() == EquipmentSlot.HAND) plugin.rumors.hear(p);
         // 有沒有開攤都會做標本
         if (p.isSneaking() && plugin.settings().getBoolean("trophies", true) && plugin.shop.big(p.getInventory().getItemInMainHand())) {
             e.setCancelled(true);
@@ -52,12 +51,16 @@ final class Fisherman implements Listener {
             return;
         }
         if (!open()) {
+            if (e.getHand() == EquipmentSlot.HAND) plugin.rumors.hear(p);
             bookOnly(e, p);
             return;
         }
         ItemStack hand = p.getInventory().getItemInMainHand();
         String kind = plugin.items.kind(hand);
-        if (!p.isSneaking() && !kind.startsWith("fish:") && !kind.equals("scale")) return;
+        if (!p.isSneaking() && !kind.startsWith("fish:") && !kind.equals("scale")) {
+            if (e.getHand() == EquipmentSlot.HAND) plugin.rumors.hear(p);
+            return;
+        }
         // 兩隻手各觸發一次，都要擋，不然副手那次會打開原版交易
         e.setCancelled(true);
         if (e.getHand() != EquipmentSlot.HAND) return;
@@ -76,8 +79,7 @@ final class Fisherman implements Listener {
         }
         if (plugin.basket.offer(p, now.local, now)) return;
         plugin.shop.refresh(p);
-        plugin.basket.tell(p, now.local, now);
-        if (now.wanted != null) Text.send(p, "wants", Text.pick(now.wanted.name()));
+        if (!plugin.basket.tell(p, now.wanted, now.local, now)) plugin.rumors.hear(p);
         p.openMerchant(now.shop, true);
     }
 

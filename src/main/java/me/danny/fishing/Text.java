@@ -34,6 +34,12 @@ final class Text {
         }
     }
 
+    /** 標點。設定檔讀進來會去掉頭尾空白，英文的逗號後面要補回來。 */
+    static String mark(String key) {
+        String s = say(key);
+        return s.endsWith(",") ? s + " " : s;
+    }
+
     static void send(CommandSender to, String key, Object... args) {
         String t = say(key, args);
         if (!t.isEmpty()) to.sendMessage("§7" + t);

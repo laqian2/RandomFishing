@@ -198,7 +198,6 @@ final class Stall implements Listener {
         Monger m = met(t);
         if (m == null) return;
         Player p = e.getPlayer();
-        plugin.rumors.hear(p);
         if (plugin.shop.mount(p)) {
             e.setCancelled(true);
             return;
@@ -223,9 +222,8 @@ final class Stall implements Listener {
         }
         plugin.shop.refresh(p);
         plugin.shop.renew(t);
-        plugin.basket.tell(p, local, done);
         Fish w = wanted(m.visit);
-        // 那一格換完了就不用再講
-        if (w != null && m.sign.asks(w) != null) Text.send(p, "wants", Text.pick(w.name()));
+        // 那一格換完了就不用再講。一次只說一件事，想收的講過了才講傳聞
+        if (!plugin.basket.tell(p, w != null && m.sign.asks(w) != null ? w : null, local, done)) plugin.rumors.hear(p);
     }
 }

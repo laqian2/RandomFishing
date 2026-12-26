@@ -262,7 +262,7 @@ final class Book {
     private static String when(Fish f) {
         List<String> l = new ArrayList<>();
         for (String s : List.of(f.time(), f.weather(), f.moon())) if (!s.equals("any")) l.add(Text.say("when-" + s));
-        return String.join(Text.say("book-comma"), l);
+        return String.join(Text.mark("book-comma"), l);
     }
 
     /** 在哪裡、什麼時候釣得到。 */
@@ -271,8 +271,8 @@ final class Book {
         if (!f.hint().isEmpty()) l.add(Text.pick(f.hint()));
         else if (!f.places().isEmpty()) for (Fish.Place x : f.places()) l.add(Text.pick(x.name()));
         else l.add(Text.say(f.world().equals("end") ? "where-end" : f.world().equals("nether") ? "where-nether" : "where-any"));
-        String where = String.join(Text.say("book-or"), l);
+        String where = String.join(Text.mark("book-or"), l);
         String when = when(f);
-        return when.isEmpty() ? where : where + Text.say("book-comma") + when;
+        return when.isEmpty() ? where : where + Text.mark("book-comma") + when;
     }
 }
