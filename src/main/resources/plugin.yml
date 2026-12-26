@@ -1,7 +1,7 @@
 name: RandomFishing
-version: '1.17.0'
+version: '1.17.1'
 author: qian2
-main: me.danny.fishing.FishingPlugin
+main: me.qian2.fishing.FishingPlugin
 api-version: '1.21'
 description: 看浮標決定拉不拉，會釣到特殊魚、威脅、驚喜和離譜的東西
 softdepend: [RandomCaravan]

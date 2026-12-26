@@ -21,6 +21,7 @@ The result is `target/RandomFishing.jar`.
 | Path | Contents |
 | --- | --- |
 | `src/main/java/` | The code |
+| `src/main/java/me/qian2/shared/` | Shared by all four Random plugins. The master copy is in [RandomEvents](https://github.com/laqian2/RandomEvents). Do not edit it here, run `bash .github/shared.sh` to take the newest |
 | `src/main/resources/` | Default settings |
 | `dev/textures/` | Scripts that draw the texture pack |
 | `release/` | Read by the updater. Please do not edit by hand |

@@ -2,6 +2,12 @@
 
 [繁體中文](CHANGELOG.md) | **English**
 
+## 1.17.1
+
+- Follows RandomCaravan 2.27.3. With an older caravan the fishmonger stays away, so update both. One `/fishing update` downloads them together
+- After a rumor, nobody nearby starts other small talk right away
+- The parts all four Random plugins share now come from one copy, so a fix reaches every one of them
+
 ## 1.17.0
 
 - The fishmonger now sells some things for emeralds: bait, chum, enchanted rods, fish in buckets, nautilus shells and small seaside things. Three are always out, on top of the offers for fish

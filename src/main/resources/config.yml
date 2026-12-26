@@ -118,8 +118,8 @@ hook-line: true
 # Sell the fishing book as an item, priced under book in trades.yml. Fishmongers and fisherman villagers (sneak and right-click) have it
 fishing-book: true
 
-# 旅行商團多一位魚販（要裝 RandomCaravan 2.19.0 以上）
-# Adds a fishmonger to the caravan (needs RandomCaravan 2.19.0 or newer)
+# 旅行商團多一位魚販（要裝 RandomCaravan 2.27.3 以上）
+# Adds a fishmonger to the caravan (needs RandomCaravan 2.27.3 or newer)
 fishmonger: true
 
 # 魚販頭上飄著這趟特別想收的魚  Float the fish he wants most above his head

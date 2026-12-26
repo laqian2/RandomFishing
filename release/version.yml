@@ -1,7 +1,7 @@
 # 插件靠這個檔案知道有沒有新版｜The plugin reads this to find new versions
-version: '1.17.0'
+version: '1.17.1'
 needs: '26.3'
-sha256: 715c8c93da3d1cc78609ae75262c3380ffa442dc6ecc4bca1f5e6eba73fa116f
+sha256: 6508a07472f3dd5422422ba19a7006eae20d1bf48b6ab36f2387e2e703ef8037
 notes:
-  zh: ["魚販有些東西可以用綠寶石買：魚餌、窩料、釣竿、桶裝魚"]
-  en: ["Buy bait, chum, rods and fish in buckets from the fishmonger with emeralds"]
+  zh: ["跟上旅行商團 2.27.3，兩個要一起更新，魚販才會來"]
+  en: ["Follows RandomCaravan 2.27.3. Update both, or the fishmonger will stay away"]
