@@ -125,6 +125,11 @@ scale:
   lore: "魚販願意高價收 | The fishmonger pays well for these"
 
 
+# 圖鑑的星星：到這種魚極限的幾成給第二顆、第三顆。釣到過就有第一顆，只是好看，不影響別的
+# Stars in the book: how close to its size limit for the second and third star. Looks only
+book-stars: [0.35, 0.7]
+
+
 # 圖鑑收集獎勵，每人各拿一次。at 是收集幾種魚，all 是神話以外的全部
 # Book rewards, once per player. at is how many kinds of fish, all means every one except mythic
 book-prizes:
@@ -232,15 +237,22 @@ messages:
   book-title: "釣魚圖鑑 | Fishing Book"
   book-fish: "特殊魚 %d/%d | Special fish %d/%d"
   book-events: "奇遇 %d/%d | Encounters %d/%d"
-  book-back: "← 回封面 | ← Cover"
-  book-list: "← 回清單 | ← List"
-  book-here: "這裡現在釣得到 | Biting here right now"
+  book-cover: "← 封面 | ← Cover"
+  book-more: "下一頁 → | More →"
+  book-next: "下一章 → | Next →"
+  book-before: "← 上一條 | ← Prev"
+  book-index: "清單 | List"
+  book-after: "下一條 → | Next →"
+  book-unmet: "還沒釣到 | Not caught yet"
+  book-unmet-when: "%s才有 | Only %s"
+  book-stars-about: "越大越多星，★★★ 是大魚 | Bigger fish, more stars. ★★★ is a trophy"
+  book-here: "這裡現在釣得到 | Biting here now"
   book-places: "照地點看 | By place"
   book-met: "遇過的事 | What you have met"
   book-none: "這裡沒有特殊魚 | No special fish here"
   book-or: "、|, "
-  book-mine: "你釣過最大 %.1f 公分 | Your biggest: %.1f cm"
-  book-theirs: "%s 釣過最大 %.1f 公分 | %s's biggest: %.1f cm"
+  book-yours: "你的　%.1f 公分 | Yours: %.1f cm"
+  book-their: "%s　%.1f 公分 | %s: %.1f cm"
   book-item: "%s 的釣魚圖鑑 | %s's Fishing Book"
   book-item-about: "誰都可以翻，也可以放在講台上 | Anyone can read it. It fits on a lectern too"
   book-blank: "空白的釣魚圖鑑 | Blank Fishing Book"
@@ -248,7 +260,7 @@ messages:
   book-written: "這本是你的了，給別人看也行 | This one is yours now. Show it to anyone"
   book-trade-caravan: "魚可以換給商團的魚販。蹲下對漁夫村民右鍵可以買實體書 | Fishmonger trades fish. Sneak-click fishermen to buy a real book"
   book-trade-villager: "蹲下對漁夫村民右鍵，可以用魚換東西和買實體書 | Sneak-click a fisherman to trade fish and buy a real book"
-  book-best: "全服最大 %.1f 公分，%s | Server best: %.1f cm by %s"
+  book-top: "全服　%.1f 公分　%s | Best: %.1f cm, %s"
   book-comma: "，|, "
   book-some: "圖鑑收集了 %d 種，這是給你的 | %d kinds in your book. This is for you"
   book-all: "圖鑑全部收齊了，總共 %d 種 | Your book is complete, all %d kinds"

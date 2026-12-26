@@ -7,6 +7,7 @@
 # name / lore   名字和說明「中文 | English」
 # item          本體，用 cod、salmon 就能烤來吃  The real item. cod and salmon can be cooked
 # model         外觀換成別的物品（可省略）  Look like another item (optional)
+# icon          圖鑑裡的圖示，不寫就照外觀，例如 item/clock_00、block/stone（可省略）  Icon in the book (optional)
 # rarity        common 普通  uncommon 少見  rare 稀有  legendary 傳說  mythic 神話（太稀有，靠近時全服都聽得到）
 # length        [最小, 最大] 公分  cm
 # place         住在哪裡：ocean、river、swamp……可以寫好幾個，不寫就是到處都有。圖鑑的章節和提示都照這個

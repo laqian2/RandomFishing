@@ -2,6 +2,14 @@
 
 [繁體中文](CHANGELOG.md) | **English**
 
+## 1.9.0
+
+- Redesigned fishing book: a small icon for every fish, a progress bar for every chapter, and uncaught fish say when they bite
+- New stars: one for any catch, more as it nears the size limit of its kind. ★★★ is a trophy. Looks only. Thresholds are `book-stars` in `advanced.yml`
+- Each fish has a length bar, and you can flip straight to the previous or next one
+- The end of a chapter leads to the next. Hover a name for its full name, rarity and your record
+- Icons are vanilla items, no resource pack needed. Set `icon` on a fish in `fish.yml` to change one
+
 ## 1.8.1
 
 - Fixed: when a travelling caravan went out of sight and came back, the fishmonger lost his sign and wanted fish

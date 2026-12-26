@@ -43,7 +43,8 @@ Don't like it? Don't reel in, or switch hotbar slots to cut the line.
 **The fishing book**
 
 - `/fishing` opens a book with your biggest catches and everything you have met
-- Split by place, with hints for fish you have not caught
+- Split by place, each with its own progress. Caught fish show an icon and name, the rest hint when and where they bite
+- One to three stars for the size of your best catch. ★★★ is a trophy
 - Buy it as a real item from the fishmonger or a fisherman villager (sneak and right-click). Hand it over or put it on a lectern, and anyone can read your catches
 - `/fishing here` shows what is biting where you stand
 - Rewards at 10, 25, 50, 80, 120 and all kinds

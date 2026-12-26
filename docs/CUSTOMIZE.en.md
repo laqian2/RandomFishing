@@ -35,6 +35,8 @@ my_fish:
 
 `place` uses the ids under `places` in `advanced.yml`, one or more. The book files it in that chapter and writes the hint for you.
 
+The small icon in the book follows how the fish looks. To change it, add `icon: item/clock_00` or `icon: block/stone`, using vanilla texture names. A wrong name shows as a purple and black square.
+
 To add a place, such as a datapack biome:
 
 ```yaml

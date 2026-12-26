@@ -12,7 +12,7 @@ import java.util.Random;
 import java.util.regex.Pattern;
 
 /** 一種特殊魚，來自 fish.yml。不碰世界，方便獨立測試。places 是住的地方，空的代表到處都有。 */
-record Fish(String id, String name, String lore, String hint, String item, String model, Rarity rarity, double min, double max,
+record Fish(String id, String name, String lore, String hint, String item, String model, String icon, Rarity rarity, double min, double max,
             List<Place> places, List<Pattern> where, String world, String time, String weather, String moon, boolean glint) {
 
     enum Rarity {
@@ -58,10 +58,16 @@ record Fish(String id, String name, String lore, String hint, String item, Strin
             if (!known.containsKey(p)) throw new IllegalArgumentException("沒有這個地點｜unknown place: " + p);
             places.add(known.get(p));
         }
-        return new Fish(id, s.getString("name", id), s.getString("lore", ""), s.getString("hint", ""), s.getString("item", "cod"), s.getString("model"),
+        return new Fish(id, s.getString("name", id), s.getString("lore", ""), s.getString("hint", ""), s.getString("item", "cod"), s.getString("model"), icon(s.getString("icon", "")),
                 Rarity.valueOf(s.getString("rarity", "common").toUpperCase(Locale.ROOT)), cm.get(0), cm.get(1), List.copyOf(places),
                 s.getStringList("where").stream().map(Pattern::compile).toList(), s.getString("world", places.isEmpty() ? "overworld" : "any"),
                 s.getString("time", "any"), s.getString("weather", "any"), s.getString("moon", "any"), s.getBoolean("glint", false));
+    }
+
+    /** 圖鑑的圖示，寫成 item/名字 或 block/名字。 */
+    private static String icon(String s) {
+        if (!s.isEmpty() && !s.matches("(item|block)/[a-z0-9_/]+")) throw new IllegalArgumentException("icon 要寫成 item/名字 或 block/名字｜icon must be item/name or block/name");
+        return s;
     }
 
     boolean lives(Spot at) {

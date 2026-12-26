@@ -35,6 +35,8 @@ my_fish:
 
 `place` 是 `advanced.yml` 裡 `places` 的代號，可以寫好幾個。圖鑑會自動放進那一章，也會自動寫出哪裡釣得到。
 
+圖鑑裡的小圖示會照魚的外觀自己選。想換就加一行 `icon: item/clock_00` 或 `icon: block/stone`，寫的是原版材質的名字，寫錯會變成紫黑格。
+
 想加新地點，例如資料包的生態域：
 
 ```yaml
