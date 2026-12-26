@@ -2,6 +2,15 @@
 
 [繁體中文](CHANGELOG.md) | **English**
 
+## 1.12.0
+
+- New test chest for admins: type `/fishing menu`. Fish are sorted by place, along with bait, scales and every encounter. Click to take, or click to make it happen
+- Left-click takes one, Shift takes a stack, right-click takes the biggest
+- `/fishing test`, `next` and `give` with nothing after them open the chest too, instead of filling the chat
+- `/fishing menu salmon` searches
+- Everything in it is read from the settings files. Whatever you add shows up after a `reload`, with an icon picked for you. Write `icon` to choose one for an encounter
+- Admins only. Things come out but never go in, you take copies, and it closes by itself on a reload or shutdown
+
 ## 1.11.0
 
 - More special fish: about 1 in 4 casts, up from 1 in 5. Threats, surprises, absurd catches and the split between rarities are unchanged. Vanilla catches go from about 70% to 65%

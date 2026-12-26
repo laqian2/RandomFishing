@@ -108,6 +108,7 @@ Minecraft 伺服器插件，支援 Paper、Spigot 26.3
 
 | 指令 | 用途 |
 | --- | --- |
+| `/fishing menu [關鍵字]` | 打開測試箱子，魚、魚餌、奇遇點了就有 |
 | `/fishing test <事件>` | 馬上發生一件事，按 Tab 可以選 |
 | `/fishing next <魚或事件>` | 指定你下一竿釣到什麼 |
 | `/fishing give <東西> [數量]` | 拿魚、魚餌或物品 |
@@ -116,7 +117,7 @@ Minecraft 伺服器插件，支援 Paper、Spigot 26.3
 | `/fishing update` | 檢查並下載新版，其他 Random 系列一起。只更新這個就加 `only` |
 | `/fishing reload` | 重新載入設定檔 |
 
-`test`、`next`、`give` 後面不寫東西，會在聊天列出全部選項，點名字就好。
+`test`、`next`、`give` 後面不寫東西，會打開箱子讓你挑。
 
 不想讓某些人釣到這些東西，就拿掉他們的 `fishing.use` 權限。
 

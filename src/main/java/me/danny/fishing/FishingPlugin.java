@@ -87,7 +87,7 @@ public final class FishingPlugin extends JavaPlugin implements Listener {
         shop = new Shop(this, rng);
         fisherman = new Fisherman(this);
         load();
-        for (Listener l : new Listener[]{this, beasts, anglers, letters, fisherman, volumes, looks}) getServer().getPluginManager().registerEvents(l, this);
+        for (Listener l : new Listener[]{new Chest.Guard(), this, beasts, anglers, letters, fisherman, volumes, looks}) getServer().getPluginManager().registerEvents(l, this);
         if (getServer().getPluginManager().isPluginEnabled("RandomCaravan")) {
             try {
                 stall = Stall.join(this);
@@ -106,6 +106,7 @@ public final class FishingPlugin extends JavaPlugin implements Listener {
 
     @Override
     public void onDisable() {
+        Chest.closeAll();
         if (beasts != null) beasts.clear();
         if (anglers != null) anglers.clear();
         if (stall != null) stall.clear();
@@ -329,20 +330,24 @@ public final class FishingPlugin extends JavaPlugin implements Listener {
             case "test" -> {
                 if (!admin) { Text.send(s, "no-permission"); return true; }
                 Happening h = args.length > 1 ? happenings.get(args[1].toLowerCase(Locale.ROOT)) : null;
-                if (p == null || h == null) { new Guide(this).open(s, "test", null); return true; }
-                anglers.reel(p);
-                anglers.happen(p, water(p), h);
+                if (p == null || h == null) { if (p == null) new Guide(this).open(s); else new Menu(this, false).events(p); return true; }
+                test(p, h);
             }
             case "next" -> {
                 if (!admin) { Text.send(s, "no-permission"); return true; }
                 String id = args.length > 1 ? args[1].toLowerCase(Locale.ROOT) : "";
-                if (p == null || !fish.containsKey(id) && !happenings.containsKey(id)) { new Guide(this).open(s, "next", null); return true; }
+                if (p == null || !fish.containsKey(id) && !happenings.containsKey(id)) {
+                    if (p == null) new Guide(this).open(s);
+                    else if (id.isEmpty()) new Menu(this, true).open(p);
+                    else new Menu(this, true).search(p, String.join(" ", java.util.Arrays.copyOfRange(args, 1, args.length)));
+                    return true;
+                }
                 anglers.next(p, id);
                 Text.send(p, "next-set", Text.pick(fish.containsKey(id) ? fish.get(id).name() : happenings.get(id).name()).replace("%player%", p.getName()));
             }
             case "give" -> {
                 if (!admin) { Text.send(s, "no-permission"); return true; }
-                if (p == null || args.length < 2) { new Guide(this).open(s, "give", null); return true; }
+                if (p == null || args.length < 2) { if (p == null) new Guide(this).open(s); else new Menu(this, false).open(p); return true; }
                 String line = String.join(" ", java.util.Arrays.copyOfRange(args, 1, args.length));
                 List<ItemStack> got = fish.containsKey(args[1]) && args.length > 2 && args[2].equals("big") ? List.of(items.fish(fish.get(args[1]), fish.get(args[1]).max()))
                         : items.rollAll(List.of(fish.containsKey(args[1]) ? "fish:" + line : line), null);
@@ -352,6 +357,12 @@ public final class FishingPlugin extends JavaPlugin implements Listener {
             case "update" -> {
                 if (admin) updater.all(s, args);
                 else Text.send(s, "no-permission");
+            }
+            case "menu", "items" -> {
+                if (!admin) { Text.send(s, "no-permission"); return true; }
+                if (p == null) { new Guide(this).open(s); return true; }
+                if (args.length > 1) new Menu(this, false).search(p, String.join(" ", java.util.Arrays.copyOfRange(args, 1, args.length)));
+                else new Menu(this, false).open(p);
             }
             case "chance" -> {
                 if (admin) odds.command(s, args);
@@ -370,13 +381,20 @@ public final class FishingPlugin extends JavaPlugin implements Listener {
             case "reload" -> {
                 if (!admin) { Text.send(s, "no-permission"); return true; }
                 boolean before = looks.on();
+                Chest.closeAll();
                 load();
                 if (before != looks.on()) looks.changed();
                 Text.send(s, "reloaded", fish.size(), happenings.size());
             }
-            default -> new Guide(this).open(s, args.length > 1 ? args[1].toLowerCase(Locale.ROOT) : "", args.length > 2 ? args[2].toLowerCase(Locale.ROOT) : null);
+            default -> new Guide(this).open(s);
         }
         return true;
+    }
+
+    /** 管理員測試：馬上發生一件奇遇。 */
+    void test(Player p, Happening h) {
+        anglers.reel(p);
+        anglers.happen(p, water(p), h);
     }
 
     /** 測試時把事情放在眼前的水面；附近沒水就放在前方 5 格。 */
@@ -393,7 +411,7 @@ public final class FishingPlugin extends JavaPlugin implements Listener {
         List<String> out = new ArrayList<>();
         if (args.length == 1) {
             out.addAll(List.of("here", "top", "help"));
-            if (admin) out.addAll(List.of("test", "next", "give", "chance", "textures", "update", "reload"));
+            if (admin) out.addAll(List.of("menu", "test", "next", "give", "chance", "textures", "update", "reload"));
         } else if (args.length == 2 && admin) {
             if (args[0].equalsIgnoreCase("textures")) out.addAll(List.of("on", "off"));
             if (args[0].equalsIgnoreCase("chance")) {

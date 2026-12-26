@@ -8,7 +8,7 @@ import java.util.Locale;
 import java.util.Map;
 
 /** events.yml 裡的一件事：威脅、驚喜或離譜。 */
-record Happening(String id, Kind kind, String name, String say, double weight, String sign, boolean announce, String world, List<Map<?, ?>> steps, List<String> prize) {
+record Happening(String id, Kind kind, String name, String say, double weight, String sign, boolean announce, String world, List<Map<?, ?>> steps, List<String> prize, org.bukkit.Material icon) {
     enum Kind { THREAT, SURPRISE, ABSURD }
 
     String title(org.bukkit.entity.Player p) { return title(p.getName()); }
@@ -21,6 +21,6 @@ record Happening(String id, Kind kind, String name, String say, double weight, S
         for (Map<?, ?> m : steps) Actions.Args.verb(m);
         return new Happening(id, kind, s.getString("name", id), s.getString("say", ""), s.getDouble("weight", 10),
                 s.getString("sign", kind == Kind.SURPRISE ? "sparkle" : kind == Kind.ABSURD ? "strange" : "dark").toLowerCase(Locale.ROOT),
-                s.getBoolean("announce", kind == Kind.ABSURD), s.getString("world", "any"), new ArrayList<>(steps), s.getStringList("prize"));
+                s.getBoolean("announce", kind == Kind.ABSURD), s.getString("world", "any"), new ArrayList<>(steps), s.getStringList("prize"), org.bukkit.Material.matchMaterial(s.getString("icon", "")));
     }
 }

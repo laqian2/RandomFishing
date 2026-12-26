@@ -110,6 +110,7 @@ For admins (permission `fishing.admin`, ops by default):
 
 | Command | What it does |
 | --- | --- |
+| `/fishing menu [word]` | Open the test chest: click fish, bait or encounters |
 | `/fishing test <event>` | Make something happen now. Press Tab to choose |
 | `/fishing next <fish or event>` | Pick what your next cast brings up |
 | `/fishing give <item> [count]` | Get fish, bait or items |
@@ -118,7 +119,7 @@ For admins (permission `fishing.admin`, ops by default):
 | `/fishing update` | Check for and download new versions of every Random plugin. Add `only` for just this one |
 | `/fishing reload` | Reload the settings files |
 
-Type `test`, `next` or `give` with nothing after it to pick from a list.
+Type `test`, `next` or `give` with nothing after it to pick from a chest.
 
 Remove the `fishing.use` permission from anyone who should only get vanilla catches.
 
