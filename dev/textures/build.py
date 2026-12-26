@@ -2,7 +2,7 @@
 Builds the resource pack: python3 build.py <checkout of misode/mcmeta, tag 26.3-assets>"""
 import sys, os, json, io, zipfile, hashlib, yaml
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.join(HERE, '..', '..'); sys.path.insert(0, HERE)
-import a1, a2, a3, a4
+import a1, a2, a3, a4, a5
 from icon import icon
 from common import R, img
 fish = yaml.safe_load(open(ROOT + '/src/main/resources/fish.yml', encoding='utf-8'))
