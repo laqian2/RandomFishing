@@ -37,6 +37,8 @@ my_fish:
 
 The small icon in the book follows how the fish looks. To change it, add `icon: item/clock_00` or `icon: block/stone`, using vanilla texture names. A wrong name shows as a purple and black square.
 
+The texture pack only covers the 159 built-in fish. Fish you add, or built-in ones given another `item` or `model`, keep the look you set.
+
 To add a place, such as a datapack biome:
 
 ```yaml

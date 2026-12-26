@@ -52,6 +52,7 @@ public final class FishingPlugin extends JavaPlugin implements Listener {
     Anglers anglers;
     Letters letters;
     Records records;
+    Looks looks;
     Volumes volumes;
     /** 沒裝商團就是 null。 */
     Stall stall;
@@ -73,6 +74,7 @@ public final class FishingPlugin extends JavaPlugin implements Listener {
     @Override
     public void onEnable() {
         data = YamlConfiguration.loadConfiguration(dataFile());
+        looks = new Looks(this);
         items = new Items(this, rng);
         actions = new Actions(this, rng);
         beasts = new Beasts(this);
@@ -83,7 +85,7 @@ public final class FishingPlugin extends JavaPlugin implements Listener {
         shop = new Shop(this, rng);
         fisherman = new Fisherman(this);
         load();
-        for (Listener l : new Listener[]{this, beasts, anglers, letters, fisherman, volumes}) getServer().getPluginManager().registerEvents(l, this);
+        for (Listener l : new Listener[]{this, beasts, anglers, letters, fisherman, volumes, looks}) getServer().getPluginManager().registerEvents(l, this);
         if (getServer().getPluginManager().isPluginEnabled("RandomCaravan")) {
             try {
                 stall = Stall.join(this);
@@ -339,9 +341,21 @@ public final class FishingPlugin extends JavaPlugin implements Listener {
                 if (admin) updater.now(s);
                 else Text.send(s, "no-permission");
             }
+            case "textures" -> {
+                if (!admin) { Text.send(s, "no-permission"); return true; }
+                String to = args.length > 1 ? args[1].toLowerCase(Locale.ROOT) : "";
+                if (to.equals("on") || to.equals("off")) try {
+                    looks.set(to.equals("on"));
+                } catch (java.io.IOException e) {
+                    getLogger().warning("config.yml 寫不進去｜Could not write config.yml: " + e);
+                }
+                Text.send(s, looks.on() ? "textures-on" : "textures-off");
+            }
             case "reload" -> {
                 if (!admin) { Text.send(s, "no-permission"); return true; }
+                boolean before = looks.on();
                 load();
+                if (before != looks.on()) looks.changed();
                 Text.send(s, "reloaded", fish.size(), happenings.size());
             }
             default -> new Guide(this).open(s, args.length > 1 ? args[1].toLowerCase(Locale.ROOT) : "", args.length > 2 ? args[2].toLowerCase(Locale.ROOT) : null);
@@ -363,8 +377,9 @@ public final class FishingPlugin extends JavaPlugin implements Listener {
         List<String> out = new ArrayList<>();
         if (args.length == 1) {
             out.addAll(List.of("here", "top", "help"));
-            if (admin) out.addAll(List.of("test", "next", "give", "update", "reload"));
+            if (admin) out.addAll(List.of("test", "next", "give", "textures", "update", "reload"));
         } else if (args.length == 2 && admin) {
+            if (args[0].equalsIgnoreCase("textures")) out.addAll(List.of("on", "off"));
             if (args[0].equalsIgnoreCase("test")) out.addAll(happenings.keySet());
             if (args[0].equalsIgnoreCase("next")) {
                 out.addAll(fish.keySet());

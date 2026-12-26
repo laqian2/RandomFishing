@@ -1,7 +1,7 @@
 # 插件靠這個檔案知道有沒有新版｜The plugin reads this to find new versions
-version: '1.9.0'
+version: '1.10.0'
 needs: '26.3'
-sha256: 596d6cb0f683a942a65c3747e7b9656a19a65d2a209832bdefdbb9136b93e0df
+sha256: 1b00db233a63fd9773ccf03530ff6c3dac3c7a58e7eb0e1645c7e673df303028
 notes:
-  zh: [圖鑑重新設計，有小圖示、進度條和長度條, 釣過的魚會有一到三顆星，越大越多, 沒釣過的會寫什麼時候才有]
-  en: ["Redesigned fishing book with icons, progress bars and length bars", "One to three stars per fish, more for bigger catches", Uncaught fish say when they bite]
+  zh: ["新增材質包，159 種內建的魚都有自己的圖，預設關閉", "打 /fishing textures on 打開，玩家按「是」就自動下載"]
+  en: ["New texture pack with a picture for all 159 built-in fish, off by default", "Turn it on with /fishing textures on. Players press Yes and it downloads by itself"]

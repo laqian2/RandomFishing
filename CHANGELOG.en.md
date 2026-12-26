@@ -2,6 +2,14 @@
 
 [繁體中文](CHANGELOG.md) | **English**
 
+## 1.10.0
+
+- New texture pack: each of the 159 built-in fish has its own picture, in the inventory, in hand and in the book. **Off by default**
+- `/fishing textures on` turns it on and `off` turns it off, right away. Or set `textures` in `config.yml`
+- When on, players are asked once as they join. Yes downloads it by itself. No still works, and everything looks as before
+- Updates to the pack reach players by themselves. Remove the plugin and the fish look vanilla again
+- Fish you already carry are converted when you join, so they stack with new ones. Take older fish out of chests and visit a fishmonger, or rejoin, to convert them
+
 ## 1.9.0
 
 - Redesigned fishing book: a small icon for every fish, a progress bar for every chapter, and uncaught fish say when they bite

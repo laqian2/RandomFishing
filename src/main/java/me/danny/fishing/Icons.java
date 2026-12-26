@@ -17,7 +17,9 @@ final class Icons {
 
     private Icons() {}
 
-    static String of(Fish f) {
+    /** drawn 是這個人看得到、這條魚也有的專屬圖。 */
+    static String of(Fish f, boolean drawn) {
+        if (drawn && f.icon().isEmpty()) return "{object:\"atlas\",atlas:\"minecraft:items\",sprite:\"randomfishing:item/" + f.id() + "\",color:\"white\"}";
         if (!f.icon().isEmpty()) return sprite(f.icon(), "white");
         String look = f.model() == null ? "" : f.model(), s = look.isEmpty() ? "" : find(look);
         // 沒有平面圖示的（旗幟、箱子這類）就用本體

@@ -44,6 +44,14 @@ danger: 1
 #   true 開  on      false 關  off
 # ------------------------------------------
 
+# 材質包：159 種內建的魚都有自己的圖，預設關閉
+# 打開後，玩家進來會跳出視窗問一次，按「是」就自動下載，按「否」也能玩，只是看到原版的樣子
+# 也可以在遊戲裡打 /fishing textures on 或 off，馬上生效
+# Textures: every one of the 159 built-in fish has its own picture. Off by default
+# When on, players are asked once as they join. Yes downloads it, and No still works with vanilla looks
+# Or type /fishing textures on or off in game
+textures: false
+
 # 只有開放水域才有這些東西（和原版釣寶藏的條件一樣），自動釣魚機就只有原版漁獲
 # Only in open water, the same rule as vanilla treasure, so fish farms keep vanilla loot only
 open-water-only: true

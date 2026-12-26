@@ -28,7 +28,7 @@ final class Page {
 
     static Bit bold(String s, String color) { return new Bit(Book.bold(s, color), s, true, wide(s, true)); }
 
-    static Bit icon(Fish f) { return new Bit(Icons.of(f), "", false, ICON); }
+    static Bit icon(Fish f, boolean drawn) { return new Bit(Icons.of(f, drawn), "", false, ICON); }
 
     /** 剛好這麼寬的空白：一般空白 4，粗體空白 5，湊不出來就取接近的。 */
     static Bit gap(int wide) {

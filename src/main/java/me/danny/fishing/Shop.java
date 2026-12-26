@@ -142,10 +142,11 @@ final class Shop {
         for (int i = 0; i < p.getInventory().getSize(); i++) {
             ItemStack old = p.getInventory().getItem(i);
             String kind = plugin.items.kind(old);
-            if (!kind.startsWith("fish:") && !kind.equals("scale") || plugin.items.length(old) > 0) continue;
+            if (!kind.startsWith("fish:") && !kind.equals("scale") ) continue;
             Fish f = kind.equals("scale") ? null : plugin.fish.get(kind.substring(5));
             if (f == null && !kind.equals("scale")) continue;
-            ItemStack now = f == null ? plugin.items.scale() : plugin.items.fish(f);
+            double cm = plugin.items.length(old);
+            ItemStack now = f == null ? plugin.items.scale() : plugin.items.fish(f, cm);
             if (now.isSimilar(old)) continue;
             now.setAmount(old.getAmount());
             p.getInventory().setItem(i, now);

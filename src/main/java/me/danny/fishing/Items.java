@@ -15,6 +15,8 @@ import java.util.Random;
 
 /** 所有物品。底子都是原版物品，拔掉插件後照樣能吃、能烤、能用。 */
 final class Items {
+    /** 材質包看這個決定畫哪一條。沒裝的人看到原版的樣子。 */
+    private static final String LOOK = "custom_model_data";
     private final FishingPlugin plugin;
     private final Random rng;
     /** 這是什麼：fish:moonfish、bait:big、scale、letter:3。 */
@@ -63,7 +65,7 @@ final class Items {
     ItemStack fish(Fish f, double cm) {
         boolean big = cm > 0;
         ItemStack i = colored("fish:" + f.id(), f.item(), Text.pick(f.name()), f.rarity() == Fish.Rarity.MYTHIC ? "#CB9494" : null, f.rarity().vanilla, big ? List.of(Text.pick(f.lore()), Text.say("length", cm)) : List.of(Text.pick(f.lore())),
-                f.model() == null ? null : "item_model=\"minecraft:" + f.model() + "\"", big || f.glint() ? "enchantment_glint_override=true" : null, big ? "max_stack_size=1" : null);
+                f.model() == null ? null : "item_model=\"minecraft:" + f.model() + "\"", big || f.glint() ? "enchantment_glint_override=true" : null, big ? "max_stack_size=1" : null, plugin.looks.has(f) ? LOOK + "={strings:[\"randomfishing:" + f.id() + "\"]}" : null);
         if (!big) return i;
         ItemMeta meta = i.getItemMeta();
         meta.getPersistentDataContainer().set(length, PersistentDataType.DOUBLE, cm);

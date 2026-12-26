@@ -21,7 +21,7 @@ import static me.danny.fishing.Text.say;
 final class Guide {
     /** 指令、說明文字的代號。 */
     private static final String[][] EVERYONE = {{"", "book"}, {" here", "here"}, {" top", "top"}, {" book events", "met"}};
-    private static final String[][] ADMIN = {{" test", "test"}, {" next", "next"}, {" give", "give"}, {" reload", "reload"}, {" update", "update"}};
+    private static final String[][] ADMIN = {{" test", "test"}, {" next", "next"}, {" give", "give"}, {" textures", "textures"}, {" reload", "reload"}, {" update", "update"}};
     private static final String TITLE = "#F2EFE6", LINK = "#A9C7D8", PLAIN = "#DAD7CE", SOFT = "#8F8C84";
     /** 聊天背景是深色的，所以比圖鑑裡的亮。 */
     private static final Map<Fish.Rarity, String> SHADE = Map.of(Fish.Rarity.COMMON, PLAIN, Fish.Rarity.UNCOMMON, "#DCC98A", Fish.Rarity.RARE, "#8FC0CC", Fish.Rarity.LEGENDARY, "#C9A3C7", Fish.Rarity.MYTHIC, "#CB9494");

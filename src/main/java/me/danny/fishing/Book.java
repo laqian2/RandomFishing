@@ -19,6 +19,8 @@ final class Book {
     static final Map<Fish.Rarity, String> SHADE = Map.of(Fish.Rarity.COMMON, "#55524A", Fish.Rarity.UNCOMMON, "#8A6F2E", Fish.Rarity.RARE, "#3F6F78", Fish.Rarity.LEGENDARY, "#7A5078", Fish.Rarity.MYTHIC, "#93504F");
 
     private final FishingPlugin plugin;
+    /** 看書的人有沒有材質包。 */
+    private boolean drawn;
 
     Book(FishingPlugin plugin) { this.plugin = plugin; }
 
@@ -30,10 +32,16 @@ final class Book {
 
     static Owner self(Player p) { return new Owner(p.getUniqueId(), p.getName(), true); }
 
-    void open(Player p, String chapter) { show(p, pages(p, chapter)); }
+    void open(Player p, String chapter) {
+        drawn = plugin.looks.wears(p);
+        show(p, pages(p, chapter));
+    }
 
     /** 翻別人的圖鑑。 */
-    void open(Player p, Owner of, String chapter) { show(p, "here".equals(chapter) ? pages(of, null) : pages(of, chapter)); }
+    void open(Player p, Owner of, String chapter) {
+        drawn = plugin.looks.wears(p);
+        show(p, "here".equals(chapter) ? pages(of, null) : pages(of, chapter));
+    }
 
     static void show(Player p, List<String> pages) {
         String s = "minecraft:written_book[written_book_content={title:\"Fishing\",author:\"RandomFishing\",pages:[" + String.join(",", pages.stream().map(x -> "{raw:" + x + "}").toList()) + "]}]";
@@ -156,7 +164,7 @@ final class Book {
         // 名字太長先省掉空的星星，還是放不下才截短
         boolean slim = Page.wide(name, false) > room - 24;
         Page.Bit star = rating(slim ? "★".repeat(n) : "★".repeat(n) + "☆".repeat(3 - n));
-        c.ends(List.of(Page.icon(f).with(more), Page.gap(4), Page.text(Page.fit(name, room - star.wide()), SHADE.get(f.rarity())).with(more).with(hover(name + "\n" + rare + "\n" + mine(p, cm)))), star);
+        c.ends(List.of(icon(f).with(more), Page.gap(4), Page.text(Page.fit(name, room - star.wide()), SHADE.get(f.rarity())).with(more).with(hover(name + "\n" + rare + "\n" + mine(p, cm)))), star);
     }
 
     private List<String> events(Owner p) {
@@ -192,7 +200,7 @@ final class Book {
         double cm = r.best(p.id(), f);
         String shade = SHADE.get(f.rarity());
         Page c = new Page();
-        if (cm > 0) c.add(Page.icon(f), Page.gap(4), Page.bold(Text.pick(f.name()), INK));
+        if (cm > 0) c.add(icon(f), Page.gap(4), Page.bold(Text.pick(f.name()), INK));
         else c.add(Page.bold("？？？", SOFT));
         Page.Bit rare = Page.text(Text.say("rarity-" + f.rarity().key()), shade);
         if (cm > 0) c.ends(List.of(rare), rating("★".repeat(stars(f, cm)) + "☆".repeat(3 - stars(f, cm)))).gap().add(Page.text(Text.pick(f.lore()), SOFT));
@@ -212,6 +220,8 @@ final class Book {
     }
 
     // ==================== 小零件 ====================
+
+    private Page.Bit icon(Fish f) { return Page.icon(f, drawn && plugin.looks.has(f)); }
 
     /** 每一章的開頭：名字、進度條、幾分之幾。 */
     private static Page head(String title, int got, int of) {

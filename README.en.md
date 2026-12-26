@@ -12,6 +12,8 @@ The pictures show Traditional Chinese. The in-game text comes in English too.
 
 Fishing brings up more than fish: rare species, a letter, a crowd of creepers, or one very large cow.
 
+The picture above shows the texture pack, which is off by default. See [Texture pack](#texture-pack-optional).
+
 Everything from vanilla fishing can still be caught. About 70% of casts are plain vanilla catches with the usual odds. Players install nothing, and your catches can still be eaten and cooked if the plugin is removed. Your world is not affected.
 
 ## Features
@@ -84,6 +86,15 @@ Admins are told when a new version comes out. Type `/fishing update` to download
 
 For fully automatic downloads, set `updates: auto` in `config.yml`. Set it to `off` to never check. Checking only contacts GitHub and sends nothing about your server.
 
+## Texture pack (optional)
+
+**All 159 built-in fish come with a texture pack**, each with its own picture. It is off by default. To use it:
+
+- Type `/fishing textures on` in game, which works right away. Or set `textures` to `true` in `config.yml` and run `/fishing reload`
+- Players are asked once as they join. Yes downloads it by itself (about 150 KB)
+- Players who choose No can still play and see vanilla cod and salmon
+- Fish you add yourself have no picture and keep the look set in `fish.yml`
+
 ## Commands
 
 | Command | What it does |
@@ -100,6 +111,7 @@ For admins (permission `fishing.admin`, ops by default):
 | `/fishing test <event>` | Make something happen now. Press Tab to choose |
 | `/fishing next <fish or event>` | Pick what your next cast brings up |
 | `/fishing give <item> [count]` | Get fish, bait or items |
+| `/fishing textures <on\|off>` | Turn the fish textures on or off |
 | `/fishing update` | Check for and download a new version |
 | `/fishing reload` | Reload the settings files |
 
