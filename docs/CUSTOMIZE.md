@@ -14,7 +14,7 @@
 | 傷害、開關 | `config.yml` |
 | 魚的名字、大小、哪裡釣 | `fish.yml` |
 | 威脅、驚喜、離譜 | `events.yml` |
-| 魚販換什麼、每類擺幾樣 | `trades.yml` → `trades`、`shelf` |
+| 魚販換什麼、賣什麼、每類擺幾樣 | `trades.yml` → `trades`、`shelf` |
 | 地方特產、雜魚 | `trades.yml` → `local`、`mix` |
 | 魚吃了的效果 | `fish.yml` → `eat` |
 | 傳聞的地點、天數、台詞 | `advanced.yml` → `hotspot` |

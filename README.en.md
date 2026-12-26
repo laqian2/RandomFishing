@@ -99,7 +99,8 @@ The picture above shows the texture pack, which is off by default. See [Texture 
 
 - With [RandomCaravan](https://github.com/laqian2/RandomCaravan) 2.19.0 or newer, a fishmonger travels along. With several caravans at once, each fishmonger wants a different fish
 - The fish he wants most floats above his head, and he takes it at half the amount
-- He pays in blind boxes, charms and rolled gear instead of emeralds
+- Trade fish for tackle, live animals, sea finds, blind boxes and rolled gear
+- Basics such as bait, chum and rods can also be bought with emeralds, so you can start without a catch. The good things still take fish
 - Prizes include caravan goods too
 
 ## Install

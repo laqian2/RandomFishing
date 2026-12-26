@@ -12,6 +12,7 @@
 # take    要交的東西  What he takes
 #         common 3 是「隨機一種普通魚 3 條」，也能寫 fish:moonfish 2、scale 3，兩樣用 + 接
 #         common 3 means 3 of one random common fish. Also fish:moonfish 2, scale 3. Join two with +
+#         原版物品直接寫代號，例如 emerald 6  Vanilla items by their id, such as emerald 6
 # kind    哪一類，配合 shelf，可以不寫  Which kind, for shelf. Optional
 # give    換到的東西，用 / 隔開代表隨機一樣  What you get, / picks one at random
 #         caravan:box 是商團的商品：items 資料夾的類別、lucky-bag、gear rare
@@ -25,7 +26,7 @@
 
 name: "魚販 | Fishmonger"
 # 每趟擺幾樣，海邊主題再多幾樣  Offers per visit, plus extra by the sea
-offers: 12
+offers: 15
 offers-by-the-sea: 3
 
 # 實體的圖鑑，每趟都有。take 留空就不賣
@@ -40,13 +41,14 @@ recent-share: 80
 
 # 每類固定擺幾樣，剩下的位置隨便抽。分類寫在下面每一行的 kind，可以自己取名
 # How many of each kind are always out. The rest are drawn freely. Kinds are named on each line below, and you can add your own
-#   gear 漁具 tackle   live 活的 live animals   sea 海裡撈的 sea finds   news 情報 leads   caravan 商團貨 caravan goods
+#   gear 漁具 tackle   live 活的 live animals   sea 海裡撈的 sea finds   news 情報 leads   caravan 商團貨 caravan goods   buy 用綠寶石買 for emeralds
 shelf:
   gear: 4
   live: 2
   sea: 3
   news: 1
   caravan: 2
+  buy: 3
 
 trades:
   # 漁具  Tackle
@@ -89,6 +91,18 @@ trades:
   - {kind: caravan, take: scale 6, give: "caravan:lucky-bag", times: 2, weight: 12}
   - {kind: caravan, take: scale 10, give: "caravan:gear rare", times: 1}
   - {kind: caravan, take: scale 12 + rare 1, give: "caravan:gear epic", times: 1, weight: 7}
+
+  # 用綠寶石買：只有漁具和基本款，好東西還是要用魚換。價錢比照原版的流浪商人
+  # For emeralds: tackle and basics only. The good things still take fish. Priced like the vanilla wandering trader
+  - {kind: buy, take: emerald 6, give: "bait:big 3", times: 3}
+  - {kind: buy, take: emerald 6, give: "bait:lucky 3", times: 3}
+  - {kind: buy, take: emerald 8, give: "bait:rare 3", times: 3}
+  - {kind: buy, take: emerald 8, give: "bait:storm 3 / bait:night 3", times: 3, weight: 12}
+  - {kind: buy, take: emerald 10, give: "chum 2", times: 2}
+  - {kind: buy, take: emerald 12, give: "fishing_rod[enchantments={lure:2,unbreaking:2}] / fishing_rod[enchantments={luck_of_the_sea:2,unbreaking:2}]", times: 1, weight: 12}
+  - {kind: buy, take: emerald 5, give: "cod_bucket / salmon_bucket / pufferfish_bucket", times: 3}
+  - {kind: buy, take: emerald 6, give: "nautilus_shell", times: 3}
+  - {kind: buy, take: emerald 5, give: "sea_pickle 3 / lily_pad 6 / kelp 16", times: 3}
 
 
 # 地方特產：拿著魚蹲下對他按右鍵。每趟挑幾組地方，那裡的魚不管哪一種都收，換當地的東西

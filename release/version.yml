@@ -1,7 +1,7 @@
 # 插件靠這個檔案知道有沒有新版｜The plugin reads this to find new versions
-version: '1.16.3'
+version: '1.17.0'
 needs: '26.3'
-sha256: c9998a31825c324b89220ea02ca7c6b915b28625c28c12641172af34fb88a57c
+sha256: 715c8c93da3d1cc78609ae75262c3380ffa442dc6ecc4bca1f5e6eba73fa116f
 notes:
-  zh: ["釣上來的怪物不佔生怪名額", "自訂說明補齊所有欄位"]
-  en: ["Fished-up monsters no longer use the mob cap", "The guide lists every field"]
+  zh: ["魚販有些東西可以用綠寶石買：魚餌、窩料、釣竿、桶裝魚"]
+  en: ["Buy bait, chum, rods and fish in buckets from the fishmonger with emeralds"]

@@ -375,7 +375,7 @@ Other tackle:
 
 ## The fishmonger
 
-12 offers per visit, plus 3 on ocean, beach, river and swamp visits. Always out: 4 tackle, 2 live, 3 sea finds, 1 leads, 2 caravan goods. The blank fishing book is always for sale too.
+15 offers per visit, plus 3 on ocean, beach, river and swamp visits. Always out: 4 tackle, 2 live, 3 sea finds, 1 lead, 2 caravan goods, 3 for emeralds. The blank fishing book is always for sale too.
 
 | Kind | You give | You get (a slash means one at random) | Times | Seaside only |
 | --- | --- | --- | --- | --- |
@@ -509,5 +509,14 @@ Hold a big fish and right-click him, up to 3 per visit. The score is where its l
 | 0.8 or more | caravan:box / caravan:hat, emerald 20-32 |
 | 0.9 or more | caravan:lucky-bag, emerald 24-40 |
 | 0.97 or more | caravan:gear epic |
+| For emeralds | Emerald ×6 | bait:big 3 | 3 |  |
+| For emeralds | Emerald ×6 | bait:lucky 3 | 3 |  |
+| For emeralds | Emerald ×8 | bait:rare 3 | 3 |  |
+| For emeralds | Emerald ×8 | bait:storm 3 / bait:night 3 | 3 |  |
+| For emeralds | Emerald ×10 | chum 2 | 2 |  |
+| For emeralds | Emerald ×12 | fishing_rod (Lure II or Luck of the Sea II, with Unbreaking II) | 1 |  |
+| For emeralds | Emerald ×5 | cod_bucket / salmon_bucket / pufferfish_bucket | 3 |  |
+| For emeralds | Emerald ×6 | nautilus_shell | 3 |  |
+| For emeralds | Emerald ×5 | sea_pickle 3 / lily_pad 6 / kelp 16 | 3 |  |
 | 1.1 or more | caravan:gear legendary, caravan:charm |
 | 1.9 or more | caravan:gear mythic, caravan:charm, caravan:lucky-bag 2 |

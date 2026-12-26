@@ -2,6 +2,13 @@
 
 [繁體中文](CHANGELOG.md) | **English**
 
+## 1.17.0
+
+- The fishmonger now sells some things for emeralds: bait, chum, enchanted rods, fish in buckets, nautilus shells and small seaside things. Three are always out, on top of the offers for fish
+- The good things still take fish: local goods, fish notes, unusual live animals and caravan goods
+- Prices and goods are the lines with `kind: buy` in `trades.yml`. Remove those lines to turn it off
+- If you changed the `trades` list, your whole list is kept, so add the new lines yourself
+
 ## 1.16.3
 
 - Monsters you fish up no longer use up the vanilla mob cap, so mob farms nearby keep running

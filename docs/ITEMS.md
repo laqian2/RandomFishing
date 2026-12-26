@@ -375,7 +375,7 @@
 
 ## 魚販
 
-每趟擺 12 樣，海洋、海灘、河流、沼澤主題多 3 樣。固定有漁具 4 樣、活的 2 樣、海裡撈的 3 樣、情報 1 樣、商團貨 2 樣，另外永遠賣空白圖鑑。
+每趟擺 15 樣，海洋、海灘、河流、沼澤主題多 3 樣。固定有漁具 4 樣、活的 2 樣、海裡撈的 3 樣、情報 1 樣、商團貨 2 樣、用綠寶石買的 3 樣，另外永遠賣空白圖鑑。
 
 | 類別 | 交出 | 換到（斜線代表隨機一樣） | 次數 | 海邊限定 |
 | --- | --- | --- | --- | --- |
@@ -509,5 +509,14 @@
 | 0.8 以上 | caravan:box / caravan:hat、emerald 20-32 |
 | 0.9 以上 | caravan:lucky-bag、emerald 24-40 |
 | 0.97 以上 | caravan:gear epic |
+| 用綠寶石買 | 綠寶石 ×6 | bait:big 3 | 3 |  |
+| 用綠寶石買 | 綠寶石 ×6 | bait:lucky 3 | 3 |  |
+| 用綠寶石買 | 綠寶石 ×8 | bait:rare 3 | 3 |  |
+| 用綠寶石買 | 綠寶石 ×8 | bait:storm 3 / bait:night 3 | 3 |  |
+| 用綠寶石買 | 綠寶石 ×10 | chum 2 | 2 |  |
+| 用綠寶石買 | 綠寶石 ×12 | fishing_rod（魚餌 II 或海洋的祝福 II，加耐久 II） | 1 |  |
+| 用綠寶石買 | 綠寶石 ×5 | cod_bucket / salmon_bucket / pufferfish_bucket | 3 |  |
+| 用綠寶石買 | 綠寶石 ×6 | nautilus_shell | 3 |  |
+| 用綠寶石買 | 綠寶石 ×5 | sea_pickle 3 / lily_pad 6 / kelp 16 | 3 |  |
 | 1.1 以上 | caravan:gear legendary、caravan:charm |
 | 1.9 以上 | caravan:gear mythic、caravan:charm、caravan:lucky-bag 2 |
