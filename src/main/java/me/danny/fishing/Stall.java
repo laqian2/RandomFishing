@@ -110,6 +110,7 @@ final class Stall implements Listener {
         while (plugin.data.contains("visits." + Long.toString(now, 36))) now++;
         String visit = Long.toString(now, 36);
         plugin.data.set("visits." + visit + ".wants", s.wanted() == null ? "" : s.wanted().id());
+        plugin.data.set("visits." + visit + ".local", s.local());
         plugin.changed = true;
         forget();
         e.addStall(ID + "_" + visit, Text.pick(plugin.trades.getString("name", "魚販 | Fishmonger")), s.trades());
@@ -126,6 +127,30 @@ final class Stall implements Listener {
 
     /** 這趟特別想收的魚，沒有就是 null。 */
     private Fish wanted(String visit) { return plugin.fish.get(plugin.data.getString("visits." + visit + ".wants", "")); }
+
+    /** 這趟想收哪些地方的魚。1.15.0 以前進的貨沒有記，現在補抽。 */
+    private List<String> local(String visit) {
+        String k = "visits." + visit + ".local";
+        if (!plugin.data.contains(k)) {
+            plugin.data.set(k, plugin.basket.choose());
+            plugin.changed = true;
+        }
+        return plugin.data.getStringList(k);
+    }
+
+    private Basket.Ledger ledger(String visit, Player p) {
+        String path = "visits." + visit + ".gave." + p.getUniqueId() + ".";
+        return new Basket.Ledger() {
+            @Override
+            public int times(String what) { return plugin.data.getInt(path + what); }
+
+            @Override
+            public void add(String what) {
+                plugin.data.set(path + what, times(what) + 1);
+                plugin.changed = true;
+            }
+        };
+    }
 
     // ---- 1.8.0 進的貨沒有編號，用位置認
 
@@ -185,7 +210,15 @@ final class Stall implements Listener {
             }
             return;
         }
+        List<String> local = local(m.visit);
+        Basket.Ledger done = ledger(m.visit, p);
+        if (plugin.basket.offer(p, local, done)) {
+            e.setCancelled(true);
+            return;
+        }
         plugin.shop.refresh(p);
+        plugin.shop.renew(t);
+        plugin.basket.tell(p, local, done);
         Fish w = wanted(m.visit);
         // 那一格換完了就不用再講
         if (w != null && m.sign.asks(w) != null) Text.send(p, "wants", Text.pick(w.name()));

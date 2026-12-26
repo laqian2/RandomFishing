@@ -360,43 +360,140 @@ Share is within its own group. Threats come up 5% of the time by default, then t
 | Blood Bait | Threats ×5 | `blood` |
 | Lucky Bait | Threats ×0.5, surprises ×3 | `lucky` |
 | Questionable Bait | Absurd ×12 | `odd` |
+| Storm Bait | Fish think there is a storm | `storm` |
+| Night Bait | Fish think it is dark | `night` |
 
-## Fishmonger
+Mythic fish are not fooled by storm or night bait.
 
-12 offers per visit, 3 more on ocean, beach, river and swamp visits.
+Other tackle:
 
-| Take | Give (/ means one at random) | Times | Sea only |
-| --- | --- | --- | --- |
-| Common fish ×2 | bait:big 3 | 4 |  |
-| Common fish ×2 | bait:lucky 3 | 4 |  |
-| Common fish ×3 | bait:rare 3 | 4 |  |
-| Common fish ×2 | bait:blood 4 | 4 |  |
-| Common fish ×3 | nautilus_shell 2 | 3 |  |
-| Common fish ×3 | caravan:food / caravan:snack | 3 |  |
-| Common fish ×3 | caravan:toss | 3 |  |
-| Common fish ×3 | experience_bottle 12 | 3 |  |
-| Common fish ×3 | turtle_scute 3 | 2 | Yes |
-| Uncommon fish ×2 | sponge 3 | 2 |  |
-| Uncommon fish ×2 | caravan:box | 3 |  |
-| Uncommon fish ×2 | caravan:hat / caravan:fake / caravan:sound | 2 |  |
-| Uncommon fish ×2 | coast_armor_trim_smithing_template / tide_armor_trim_smithing_template / dune_armor_trim_smithing_template / wild_armor_trim_smithing_template / sentry_armor_trim_smithing_template | 1 |  |
-| Uncommon fish ×2 | music_disc_creator_music_box / music_disc_relic / music_disc_otherside / music_disc_mellohi / music_disc_far / music_disc_stal | 1 |  |
-| Uncommon fish ×2 | caravan:brew | 2 |  |
-| Uncommon fish ×1 | bait:odd 2 | 2 |  |
-| Uncommon fish ×2 | trident | 1 | Yes |
-| Rare fish ×1 | caravan:charm | 1 |  |
-| Rare fish ×1 | caravan:horse / caravan:baby | 1 |  |
-| Rare fish ×1 | caravan:lucky-bag | 2 |  |
-| Rare fish ×1 | caravan:gear rare | 1 |  |
-| Rare fish ×1 | heart_of_the_sea | 1 | Yes |
-| Legendary fish ×1 | caravan:gear legendary | 1 |  |
-| Legendary fish ×1 | caravan:gear epic | 1 |  |
-| Deep-sea scale ×4 | caravan:sack | 2 |  |
-| Deep-sea scale ×6 | caravan:lucky-bag | 2 |  |
-| Deep-sea scale ×10 | caravan:gear rare | 1 |  |
-| Deep-sea scale ×8 | caravan:challenge | 1 |  |
-| Deep-sea scale ×12 + Rare fish ×1 | caravan:gear epic | 1 |  |
-| Deep-sea scale ×5 | wind_charge 24 | 2 |  |
+| Name | How to use | ID |
+| --- | --- | --- |
+| Chum | Right-click water. For 5 minutes within 10 blocks, special fish ×1.4 and more local ones, for everyone | `chum` |
+| Fish Note | Right-click to read. It names a fish you have not caught. Carry it there and that fish bites more often. Used up once you catch it | `seek` |
+| Sealed Letter in a Bottle | Right-click in the Overworld to get a letter with coordinates | `bottle` |
+
+## The fishmonger
+
+12 offers per visit, plus 3 on ocean, beach, river and swamp visits. Always out: 4 tackle, 2 live, 3 sea finds, 1 leads, 2 caravan goods. The blank fishing book is always for sale too.
+
+| Kind | You give | You get (a slash means one at random) | Times | Seaside only |
+| --- | --- | --- | --- | --- |
+| Tackle | common ×2 | bait:big 3 | 4 |  |
+| Tackle | common ×2 | bait:lucky 3 | 4 |  |
+| Tackle | common ×3 | bait:rare 3 | 4 |  |
+| Tackle | common ×2 | bait:blood 4 | 4 |  |
+| Tackle | uncommon ×1 | bait:odd 2 | 2 |  |
+| Tackle | common ×2 | bait:storm 3 | 3 |  |
+| Tackle | common ×2 | bait:night 3 | 3 |  |
+| Tackle | common ×3 | chum 2 | 3 |  |
+| Live | common ×2 | tadpole_bucket / frogspawn 3 / pufferfish_bucket | 3 |  |
+| Live | common ×4 | turtle_egg 4 | 2 |  |
+| Live | uncommon ×2 | axolotl_bucket | 2 |  |
+| Live | uncommon ×1 | tropical_fish_bucket | 4 |  |
+| Live | rare ×1 | sniffer_egg | 1 |  |
+| Sea finds | common ×3 | nautilus_shell 2 | 3 |  |
+| Sea finds | common ×3 | experience_bottle 12 | 3 |  |
+| Sea finds | common ×3 | turtle_scute 3 | 2 | yes |
+| Sea finds | uncommon ×2 | sponge 3 | 2 |  |
+| Sea finds | uncommon ×2 | coast_armor_trim_smithing_template / tide_armor_trim_smithing_template / dune_armor_trim_smithing_template / wild_armor_trim_smithing_template / sentry_armor_trim_smithing_template | 1 |  |
+| Sea finds | uncommon ×2 | music_disc_creator_music_box / music_disc_relic / music_disc_otherside / music_disc_mellohi / music_disc_far / music_disc_stal | 1 |  |
+| Sea finds | uncommon ×2 | trident | 1 |  |
+| Sea finds | rare ×1 | heart_of_the_sea | 1 |  |
+| Sea finds | Deep-Sea Scale ×5 | wind_charge 24 | 2 |  |
+| Sea finds | Deep-Sea Scale ×4 | sponge 4 / nautilus_shell 4 | 2 |  |
+| Leads | uncommon ×1 | seek | 2 |  |
+| Leads | uncommon ×2 | bottle | 1 |  |
+| Caravan goods | uncommon ×2 | caravan:box | 2 |  |
+| Caravan goods | rare ×1 | caravan:charm | 1 |  |
+| Caravan goods | legendary ×1 | caravan:gear legendary | 1 |  |
+| Caravan goods | Deep-Sea Scale ×6 | caravan:lucky-bag | 2 |  |
+| Caravan goods | Deep-Sea Scale ×10 | caravan:gear rare | 1 |  |
+| Caravan goods | Deep-Sea Scale ×12 + rare ×1 | caravan:gear epic | 1 |  |
+
+### Local goods
+
+Hold a fish and sneak-click him. Each visit he takes fish from 3 groups of places, any kind, 3 per swap, 2 swaps per group for each player. Common and uncommon only. He never takes rarer fish or big ones this way.
+
+| Fish from | You get (one at random) |
+| --- | --- |
+| Oceans, Shores | prismarine_bricks 32 / dark_prismarine 32 / sea_pickle 16 / dried_kelp_block 24 |
+| Deep oceans | sea_lantern 16 / glow_ink_sac 16 / ink_sac 32 |
+| Warm seas | tube_coral_block 12 / brain_coral_block 12 / bubble_coral_block 12 / fire_coral_block 12 / horn_coral_block 12 / brain_coral 12 / fire_coral_fan 12 |
+| Icy seas, Snowy lands, Ice holes | blue_ice 16 / packed_ice 48 / powder_snow_bucket 3 |
+| Rivers, Swamps | slime_ball 16 / clay 32 / mangrove_roots 32 / mud 48 |
+| Plains and meadows, Forests | honeycomb 16 / wildflowers 32 / leaf_litter 48 / bone_block 12 |
+| Cherry groves | cherry_leaves 48 / pink_petals 48 / cherry_log 32 |
+| Jungles | bamboo_block 32 / cocoa_beans 32 / vine 32 / jungle_log 32 |
+| Deserts, badlands and savannas | red_sand 48 / orange_terracotta 48 / yellow_terracotta 48 / white_terracotta 48 / brown_terracotta 48 / red_terracotta 48 / cactus_flower 12 |
+| Mountains | calcite 48 / tuff 64 / snow_block 32 |
+| Caves, Sulfur caves | pointed_dripstone 24 / dripstone_block 32 / amethyst_shard 24 / glow_lichen 24 / moss_block 24 / sulfur 32 |
+| Dark forests and pale gardens | resin_clump 24 / open_eyeblossom 12 / pale_moss_block 24 / pale_oak_log 32 |
+| Mushroom fields | mycelium 16 / red_mushroom_block 24 / mushroom_stem 24 |
+| The End, bring water | purpur_block 48 / chorus_fruit 32 / end_stone_bricks 48 |
+
+### Mixed fish
+
+Fish from anywhere else work the same way. With 5 different kinds on you, he takes one of each for one of these, 3 times per visit for each player: bait:big 3 / bait:rare 3 / bait:lucky 3 / bait:storm 2 / bait:night 2 / chum 2 / experience_bottle 10 / caravan:snack / golden_carrot 12
+
+### Fish with an effect when eaten (52)
+
+Only raw. It is written on the item too.
+
+| Fish | Effect | Seconds |
+| --- | --- | --- |
+| King of the Deep | Conduit Power | 45 |
+| Sculk Lurker | Darkness | 10 |
+| Bluefin Tuna | Dolphin's Grace | 12 |
+| Seahorse Knight | Dolphin's Grace | 20 |
+| The Sun Under the Sand | Fire Resistance | 45 |
+| Hand-Warmer Fish | Fire Resistance | 15 |
+| Fish That Escaped the Cauldron | Glowing | 30 |
+| Mud Loach | Haste | 15 |
+| Arapaima | Haste | 30 |
+| Desert Loach | Haste | 20 |
+| Amethyst Tang | Haste | 40 |
+| Glass Ray | Invisibility | 15 |
+| Shade Carp | Invisibility | 8 |
+| Invisible Fish | Invisibility | 20 |
+| Mudskipper | Jump Boost | 20 |
+| Acorn Darter | Jump Boost | 15 |
+| Slime Eel | Jump Boost | 30 |
+| Climbing Goby | Jump Boost | 20 |
+| Goatfish | Jump Boost | 30 |
+| Unfinished Fish | Levitation | 3 |
+| Shulker Bass | Levitation | 5 |
+| Toll-Taking Catfish | Luck | 45 |
+| General Koi | Luck | 30 |
+| Tipsy Carp | Nausea | 8 |
+| Moonfish | Night Vision | 40 |
+| Starlight Sturgeon | Night Vision | 90 |
+| Lantern Eel | Night Vision | 40 |
+| Anglerfish | Night Vision | 60 |
+| Sunflower Bass | Night Vision | 30 |
+| Blind Cave Tetra | Night Vision | 30 |
+| Glow Berry Fish | Night Vision | 45 |
+| Eyeblossom Koi | Night Vision | 60 |
+| The Axolotl's Dad | Regeneration | 6 |
+| Flying Fish | Slow Falling | 15 |
+| Cloud Trout | Slow Falling | 25 |
+| Carp Almost a Dragon | Slow Falling | 60 |
+| Backwards Cod | Slow Falling | 12 |
+| Elytra Ray | Slow Falling | 45 |
+| Noon Perch | Slowness | 8 |
+| Still-Hibernating Bass | Slowness | 10 |
+| Night Market Snapper | Speed | 15 |
+| Thunder Catfish | Speed | 20 |
+| Storm Dragonfish | Speed | 45 |
+| Sakura Trout | Speed | 12 |
+| Fox Trout | Speed | 20 |
+| Mirage Carp | Speed | 30 |
+| Pearl Goby | Speed | 12 |
+| Sardine | Water Breathing | 20 |
+| Fish Who Says It Is a Whale | Water Breathing | 90 |
+| Clown Goby | Water Breathing | 20 |
+| Coral Elder | Water Breathing | 40 |
+| Lungfish | Water Breathing | 60 |
 
 ### Big fish
 

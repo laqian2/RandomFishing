@@ -13,8 +13,8 @@ import java.util.UUID;
 
 /** 魚販的貨和收大魚。商團裡的和漁夫村民共用這裡，不碰商團的類別。 */
 final class Shop {
-    /** 一批貨。wanted 是這批特別想收、只要一半數量的魚。 */
-    record Shelf(List<MerchantRecipe> trades, Fish wanted) {}
+    /** 一批貨。wanted 是這批特別想收、只要一半數量的魚；local 是想收哪幾個地方的魚。 */
+    record Shelf(List<MerchantRecipe> trades, Fish wanted, List<String> local) {}
 
     private final FishingPlugin plugin;
     private final Random rng;
@@ -31,9 +31,18 @@ final class Shop {
         List<MerchantRecipe> out = new ArrayList<>();
         int most = c.getInt("offers", 9) + (sea ? c.getInt("offers-by-the-sea", 3) : 0);
         boolean used = false;
+        // 每一類先各擺幾樣，剩下的位置再隨便抽
+        java.util.Deque<String> first = new java.util.ArrayDeque<>();
+        ConfigurationSection each = c.getConfigurationSection("shelf");
+        if (each != null) for (String k : each.getKeys(false)) for (int i = Math.min(54, each.getInt(k)); i > 0; i--) first.add(k);
         while (out.size() < most && !lines.isEmpty()) {
-            double[] w = lines.stream().mapToDouble(m -> !sea && Boolean.TRUE.equals(m.get("sea")) ? 0 : m.get("weight") instanceof Number n ? n.doubleValue() : 10).toArray();
-            if (java.util.Arrays.stream(w).sum() <= 0) break;
+            String only = first.poll();
+            double[] w = lines.stream().mapToDouble(m -> only != null && !only.equals(String.valueOf(m.get("kind"))) || !sea && Boolean.TRUE.equals(m.get("sea")) ? 0 : m.get("weight") instanceof Number n ? n.doubleValue() : 10).toArray();
+            if (java.util.Arrays.stream(w).sum() <= 0) {
+                // 這一類沒有了，換下一類
+                if (only != null) continue;
+                break;
+            }
             Map<?, ?> m = lines.remove(FishingPlugin.pick(w, rng));
             try {
                 boolean here = !used && want != null && String.valueOf(m.get("take")).startsWith(want.rarity().key() + " ");
@@ -49,7 +58,7 @@ final class Shop {
         }
         MerchantRecipe book = book();
         if (book != null) out.add(book);
-        return new Shelf(out, used ? want : null);
+        return new Shelf(out, used ? want : null, plugin.basket.choose());
     }
 
     /** 實體圖鑑，每趟都有，排在最後。關掉或寫錯就是 null。 */
@@ -105,6 +114,33 @@ final class Shop {
         }
         i.setAmount(Math.max(1, Math.min(i.getMaxStackSize(), n)));
         return i;
+    }
+
+    /** 魚的說明或語言變了，舊攤位要的還是以前的樣子，玩家手上的會對不上。打開前把要的東西換成現在的，順序和次數不動。 */
+    void renew(org.bukkit.inventory.Merchant shop) {
+        List<MerchantRecipe> all = new ArrayList<>(shop.getRecipes());
+        boolean any = false;
+        for (int i = 0; i < all.size(); i++) {
+            MerchantRecipe r = all.get(i);
+            List<ItemStack> take = new ArrayList<>(r.getIngredients());
+            boolean mine = false;
+            for (int j = 0; j < take.size(); j++) {
+                ItemStack old = take.get(j), now = null;
+                String kind = plugin.items.kind(old);
+                if (kind.equals("scale")) now = plugin.items.scale();
+                else if (kind.startsWith("fish:") && plugin.fish.containsKey(kind.substring(5))) now = plugin.items.fish(plugin.fish.get(kind.substring(5)));
+                if (now == null || now.isSimilar(old)) continue;
+                now.setAmount(old.getAmount());
+                take.set(j, now);
+                mine = true;
+            }
+            if (!mine) continue;
+            MerchantRecipe fresh = new MerchantRecipe(r.getResult(), r.getUses(), r.getMaxUses(), r.hasExperienceReward(), r.getVillagerExperience(), r.getPriceMultiplier(), r.getDemand(), r.getSpecialPrice());
+            fresh.setIngredients(take);
+            all.set(i, fresh);
+            any = true;
+        }
+        if (any) shop.setRecipes(all);
     }
 
     // ==================== 交大魚 ====================

@@ -58,6 +58,8 @@ public final class FishingPlugin extends JavaPlugin implements Listener {
     Stall stall;
     Shop shop;
     Fisherman fisherman;
+    Basket basket;
+    Tackle tackle;
     Odds odds;
     /** data.yml 有東西要存。 */
     volatile boolean changed;
@@ -86,8 +88,10 @@ public final class FishingPlugin extends JavaPlugin implements Listener {
         volumes = new Volumes(this);
         shop = new Shop(this, rng);
         fisherman = new Fisherman(this);
+        basket = new Basket(this, rng);
+        tackle = new Tackle(this, rng);
         load();
-        for (Listener l : new Listener[]{new Chest.Guard(), this, beasts, anglers, letters, fisherman, volumes, looks}) getServer().getPluginManager().registerEvents(l, this);
+        for (Listener l : new Listener[]{new Chest.Guard(), this, beasts, anglers, letters, fisherman, volumes, looks, tackle}) getServer().getPluginManager().registerEvents(l, this);
         if (getServer().getPluginManager().isPluginEnabled("RandomCaravan")) {
             try {
                 stall = Stall.join(this);
@@ -210,6 +214,7 @@ public final class FishingPlugin extends JavaPlugin implements Listener {
             if (part != null) each("events.yml", part, (id, s) -> happenings.put(id, Happening.parse(id, k, s)));
         }
         fisherman.clear();
+        basket.check();
         updates.report();
     }
 
@@ -248,9 +253,12 @@ public final class FishingPlugin extends JavaPlugin implements Listener {
     Fish randomFish(Fish.Spot at, Fish.Rarity only, double luck) { return fishHere(at, only, luck, only == Fish.Rarity.MYTHIC); }
 
     /** 這裡釣得到的魚裡抽一條。luck 讓少見以上的更容易出現；at 為 null 代表哪裡的都可以。 */
-    Fish fishHere(Fish.Spot at, Fish.Rarity only, double luck, boolean mythic) {
+    Fish fishHere(Fish.Spot at, Fish.Rarity only, double luck, boolean mythic) { return fishHere(at, null, only, luck, mythic, 1); }
+
+    /** pretend 是魚餌假裝的時間和天氣，神話魚不會上當；chum 是窩料讓當地的魚多幾倍。 */
+    Fish fishHere(Fish.Spot at, Fish.Spot pretend, Fish.Rarity only, double luck, boolean mythic, double chum) {
         List<Fish> pool = new ArrayList<>();
-        for (Fish f : fish.values()) if ((at == null || f.lives(at)) && (only == null || f.rarity() == only) && (mythic || f.rarity() != Fish.Rarity.MYTHIC)) pool.add(f);
+        for (Fish f : fish.values()) if ((at == null || f.lives(at) || pretend != null && f.rarity() != Fish.Rarity.MYTHIC && f.lives(pretend)) && (only == null || f.rarity() == only) && (mythic || f.rarity() != Fish.Rarity.MYTHIC)) pool.add(f);
         if (pool.isEmpty()) return null;
         // 先抽稀有度，再抽魚，這樣某地魚種多寡不會影響稀有度的機率
         Fish.Rarity r = only;
@@ -267,7 +275,8 @@ public final class FishingPlugin extends JavaPlugin implements Listener {
         if (same.isEmpty()) return null;
         // 當地的魚優先，不然走到哪都是同一批
         double here = at == null ? 1 : settings.getDouble("local-bonus", 3);
-        return same.get(pick(same.stream().mapToDouble(f -> f.local() ? here : 1).toArray(), rng));
+        double fooled = settings.getDouble("fooled-bonus", 4);
+        return same.get(pick(same.stream().mapToDouble(f -> (f.local() ? here * chum : 1) * (pretend != null && !f.lives(at) ? fooled : 1)).toArray(), rng));
     }
 
     Happening happens(Happening.Kind kind, Fish.Spot at, Random rng) {
@@ -426,7 +435,7 @@ public final class FishingPlugin extends JavaPlugin implements Listener {
             }
             if (args[0].equalsIgnoreCase("give")) {
                 out.addAll(fish.keySet());
-                out.add("scale");
+                out.addAll(List.of("scale", "chum", "seek", "bottle"));
                 ConfigurationSection b = settings.getConfigurationSection("baits");
                 if (b != null) for (String k : b.getKeys(false)) out.add("bait:" + k);
             }

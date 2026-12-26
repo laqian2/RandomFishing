@@ -13,7 +13,7 @@ import java.util.regex.Pattern;
 
 /** 一種特殊魚，來自 fish.yml。不碰世界，方便獨立測試。places 是住的地方，空的代表到處都有。 */
 record Fish(String id, String name, String lore, String hint, String item, String model, String icon, Rarity rarity, double min, double max,
-            List<Place> places, List<Pattern> where, String world, String time, String weather, String moon, boolean glint) {
+            List<Place> places, List<Pattern> where, String world, String time, String weather, String moon, boolean glint, String eat) {
 
     enum Rarity {
         COMMON("common"), UNCOMMON("uncommon"), RARE("rare"), LEGENDARY("epic"), MYTHIC("epic");
@@ -50,6 +50,12 @@ record Fish(String id, String name, String lore, String hint, String item, Strin
         }
     }
 
+    /** 這個釣點，但是假裝成別的時間或天氣。沒寫就回傳 null。 */
+    static Spot pretend(Spot at, String time, String weather) {
+        if (time.isEmpty() && weather.isEmpty()) return null;
+        return new Spot(at.biome, at.world, time.isEmpty() ? at.day : time.equals("day"), weather.isEmpty() ? at.weather : weather, at.moon, at.ice);
+    }
+
     static Fish parse(String id, ConfigurationSection s, Map<String, Place> known) {
         List<Double> cm = s.getDoubleList("length");
         if (cm.size() != 2 || cm.get(0) <= 0 || cm.get(1) <= cm.get(0)) throw new IllegalArgumentException("length 要寫成 [最小, 最大]｜length must be [min, max]");
@@ -61,7 +67,13 @@ record Fish(String id, String name, String lore, String hint, String item, Strin
         return new Fish(id, s.getString("name", id), s.getString("lore", ""), s.getString("hint", ""), s.getString("item", "cod"), s.getString("model"), icon(s.getString("icon", "")),
                 Rarity.valueOf(s.getString("rarity", "common").toUpperCase(Locale.ROOT)), cm.get(0), cm.get(1), List.copyOf(places),
                 s.getStringList("where").stream().map(Pattern::compile).toList(), s.getString("world", places.isEmpty() ? "overworld" : "any"),
-                s.getString("time", "any"), s.getString("weather", "any"), s.getString("moon", "any"), s.getBoolean("glint", false));
+                s.getString("time", "any"), s.getString("weather", "any"), s.getString("moon", "any"), s.getBoolean("glint", false), eat(s.getString("eat", "")));
+    }
+
+    /** 吃了有什麼效果，寫成「night_vision 30」。最多兩分鐘。 */
+    private static String eat(String s) {
+        if (!s.isEmpty() && !s.matches("[a-z_]+ ([1-9]\\d?|1[01]\\d|120)")) throw new IllegalArgumentException("eat 要寫成「效果 秒數」，最多 120 秒｜eat must be an effect and seconds, up to 120");
+        return s;
     }
 
     /** 圖鑑的圖示，寫成 item/名字 或 block/名字。 */

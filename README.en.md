@@ -73,6 +73,15 @@ The picture above shows the texture pack, which is off by default. See [Texture 
 - Sneak and right-click a fisherman villager, or right-click holding a special fish, to trade for bait, hard-to-find vanilla items and gear
 - A normal right-click still opens vanilla trades. The villager is not changed
 - Hand in big fish by right-clicking with one. Bigger is better
+- Each visit he wants fish from a few places, any kind. Hold one and sneak-click, 3 for something local: blue ice, coral, resin, terracotta...
+- He takes odds and ends too: 5 different kinds for a small something
+- Tackle: chum brings more local fish for everyone nearby, storm and night bait fool fish about the weather and the time, and a fish note makes one you are missing bite more often
+- Also axolotls and unusual tropical fish in buckets, and sealed letters in bottles
+
+**Fish are worth eating**
+
+- 52 kinds give a short effect when eaten raw: night vision, water breathing, a little dizziness... It is written on the item
+- The effect is part of the item, so it stays even without the plugin
 
 **With the caravan (optional)**
 

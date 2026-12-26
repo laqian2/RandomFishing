@@ -98,8 +98,10 @@ luck-effect:
 
 # 魚餌：拿在副手釣魚，有釣到額外的東西才會用掉一個
 # 數字是倍數：fish 特殊魚、rare 少見以上、size 體型、threat 威脅、surprise 驚喜、absurd 離譜。沒寫就是 1
+# time、weather 讓魚以為是那個時間或天氣：day、night、clear、rain、thunder。神話魚不會上當
 # Bait: hold in the off hand. One is used only when something extra is caught
 # Numbers multiply: fish, rare (uncommon and up), size, threat, surprise, absurd. Missing means 1
+# time and weather fool fish into thinking it is day, night, clear, rain or thunder. Mythic fish are not fooled
 baits:
   big:
     item: slime_ball
@@ -128,6 +130,35 @@ baits:
     name: "不明餌 | Questionable Bait"
     lore: "做的人不肯說裡面有什麼 | The maker will not say what is inside"
     absurd: 12
+  storm:
+    item: prismarine_crystals
+    name: "雷雨餌 | Storm Bait"
+    lore: "魚會以為正在打雷下雨 | Fish think there is a storm"
+    weather: thunder
+  night:
+    item: phantom_membrane
+    name: "夜色餌 | Night Bait"
+    lore: "魚會以為天黑了 | Fish think it is dark"
+    time: night
+
+# 被雷雨餌、夜色餌騙來的魚，比平常多幾倍｜How much likelier fish fooled by storm and night bait are
+fooled-bonus: 4
+
+# 窩料：對著水面按右鍵撒一把，附近的人都有用
+# Chum: right-click water to scatter some. It works for everyone nearby
+chum:
+  radius: 10                 # 幾格內｜Blocks
+  minutes: 5
+  fish: 1.4                  # 特殊魚變幾倍｜Times as many special fish
+  local: 5                   # 當地的魚再多幾倍｜Extra weight for fish that live there
+
+# 尋魚單：帶在身上，在對的地方和時候，每條特殊魚有幾 % 就是單子上那種
+# Fish notes: carry one, and in the right place and time this % of special fish are the one on it
+seek-chance:
+  common: 25
+  uncommon: 25
+  rare: 15
+  legendary: 5
 
 # 打贏或撐過威脅會拿到，只有魚販收
 # Earned by beating or surviving threats. Only the fishmonger wants it
@@ -243,6 +274,34 @@ messages:
   not-a-cod: "這條魚很特別，別當成普通的賣掉，留給魚販 | This fish is special. Keep it for the fishmonger"
   wants: "魚販這趟特別想收%s，只要一半的量。大魚直接拿著對他按右鍵 | The fishmonger really wants %s this visit, at half the amount. Hold a big fish and right-click to hand it over"
   wants-sign: "想收 %s ×%d | Wants %s ×%d"
+  local-wants: "這趟還收這些地方的魚：%s。拿在手上蹲下右鍵，任 %d 條換當地特產 | He also takes fish from: %s. Hold one and sneak-click, any %d for something local"
+  local-short: "%s的魚還差 %d 條 | %s: %d more fish needed"
+  local-done: "魚販收下了%s的魚 | The fishmonger takes your fish from: %s"
+  local-full: "這些地方的魚他收夠了，下一趟再來 | He has enough fish from there. Come back next visit"
+  mix-short: "這種魚他要 %d 種不同的各一條，還差 %d 種 | For these he wants %d different kinds, one of each. %d more needed"
+  mix-done: "魚販收下了 %d 種雜魚 | The fishmonger takes %d mixed fish"
+  mix-full: "雜魚他收夠了，下一趟再來 | He has enough mixed fish. Come back next visit"
+  mix-off: "他沒有收這裡的魚 | He is not after fish from there"
+  basket-rare: "這條太好了，他不敢隨便收。站著右鍵用交易換 | Too good for a basket. Stand up and trade it"
+  eat: "吃了： | Eat for:"
+  seconds: "%d 秒 | %d s"
+  chum: "窩料 | Chum"
+  chum-about: "聞起來很糟，魚覺得很香 | Smells awful. Fish disagree"
+  chum-use: "對著水面右鍵，附近的人都有用 | Right-click water. Works for everyone nearby"
+  chum-water: "要對著近一點的水面 | Aim at water that is closer"
+  chum-already: "這裡的窩料還在 | The chum here is still working"
+  chum-done: "撒下去了，%s 分鐘內當地的魚會比較多 | Scattered. More local fish for %s minutes"
+  seek: "尋魚單 | Fish Note"
+  seek-about: "右鍵翻開，寫著一種你還沒釣過的魚 | Right-click to read. It names a fish you have not caught"
+  seek-of: "尋魚單：%s | Fish Note: %s"
+  seek-use: "帶在身上，到那裡釣比較容易遇到 | Carry it there and that fish bites more often"
+  seek-open: "單子上寫著%s，%s | The note says: %s. %s"
+  seek-none: "你都釣過了，沒有東西可以寫 | You have caught them all. Nothing to write"
+  seek-done: "尋魚單上的%s釣到了 | Found the fish on your note: %s"
+  bottle: "還沒打開的瓶中信 | Sealed Letter in a Bottle"
+  bottle-about: "右鍵打開，看看埋在哪裡 | Right-click to open and see where it leads"
+  bottle-open: "拔開了，裡面有一封信 | It pops open. There is a letter inside"
+  bottle-where: "在這裡看不懂信上的座標，回主世界再開 | The directions make no sense here. Open it in the Overworld"
   big-sold: "魚販收下了 %2$.1f 公分的%1$s | The fishmonger takes the %2$.1f cm %1$s"
   big-enough: "魚販這趟收了你 %d 條大魚，下次再來 | The fishmonger has taken %d big fish from you this visit. Come back next time"
   big-no: "魚販現在拿不出東西跟你換 | The fishmonger has nothing to trade for it right now"

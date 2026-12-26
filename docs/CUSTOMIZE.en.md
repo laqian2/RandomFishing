@@ -14,7 +14,10 @@ Texts are written "Chinese | English" and `language` in `config.yml` picks a sid
 | Damage, switches | `config.yml` |
 | Fish names, sizes, places | `fish.yml` |
 | Threats, surprises, absurdities | `events.yml` |
-| What the fishmonger trades | `trades.yml` |
+| What the fishmonger trades, how many of each kind | `trades.yml` → `trades`, `shelf` |
+| Local goods, mixed fish | `trades.yml` → `local`, `mix` |
+| What eating a fish does | `fish.yml` → `eat` |
+| Chum, fish notes | `advanced.yml` → `chum`, `seek-chance` |
 | What luck does | `advanced.yml` → `luck-effect` |
 | Places and book chapters | `advanced.yml` → `places` |
 | Bait, letters, book rewards | `advanced.yml` |
@@ -40,7 +43,7 @@ my_fish:
 
 The small icon in the book follows how the fish looks. To change it, add `icon: item/clock_00` or `icon: block/stone`, using vanilla texture names. A wrong name shows as a purple and black square.
 
-The texture pack covers the 164 built-in fish, the five baits, the Deep-Sea Scale, books and letters. Anything you add, or a built-in one given another `item` or `model`, keeps the look you set.
+The texture pack covers the 164 built-in fish, the built-in bait and tackle, the Deep-Sea Scale, books and letters. Anything you add, or a built-in one given another `item` or `model`, keeps the look you set.
 
 To add a place, such as a datapack biome:
 

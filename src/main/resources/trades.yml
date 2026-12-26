@@ -12,12 +12,15 @@
 # take    要交的東西  What he takes
 #         common 3 是「隨機一種普通魚 3 條」，也能寫 fish:moonfish 2、scale 3，兩樣用 + 接
 #         common 3 means 3 of one random common fish. Also fish:moonfish 2, scale 3. Join two with +
+# kind    哪一類，配合 shelf，可以不寫  Which kind, for shelf. Optional
 # give    換到的東西，用 / 隔開代表隨機一樣  What you get, / picks one at random
 #         caravan:box 是商團的商品：items 資料夾的類別、lucky-bag、gear rare
 #         caravan:box is a caravan item: any category from its items folder, lucky-bag, or gear rare
 #         沒裝商團時換成 advanced.yml 的 without-caravan 寫的東西  Without the caravan, see without-caravan in advanced.yml
 # times   可以換幾次（預設 2）  How many times (default 2)
 # weight  越大越常出現（預設 10）  Higher comes up more often (default 10)
+#         也有 bait:代號、chum 窩料、seek 尋魚單、bottle 沒打開的瓶中信
+#         Also bait:<id>, chum, seek (fish notes) and bottle (a sealed letter)
 # sea     true 代表只有海洋、海灘、河流、沼澤主題的那幾趟才有  Only on ocean, beach, river and swamp visits
 
 name: "魚販 | Fishmonger"
@@ -35,46 +38,91 @@ book:
 # With so many kinds, he mostly asks for fish people caught lately (%). 0 for fully random
 recent-share: 80
 
+# 每類固定擺幾樣，剩下的位置隨便抽。分類寫在下面每一行的 kind，可以自己取名
+# How many of each kind are always out. The rest are drawn freely. Kinds are named on each line below, and you can add your own
+#   gear 漁具 tackle   live 活的 live animals   sea 海裡撈的 sea finds   news 情報 leads   caravan 商團貨 caravan goods
+shelf:
+  gear: 4
+  live: 2
+  sea: 3
+  news: 1
+  caravan: 2
+
 trades:
-  # 普通魚：魚餌和小東西  Common: bait and small things
-  - {take: common 2, give: "bait:big 3", times: 4, weight: 16}
-  - {take: common 2, give: "bait:lucky 3", times: 4, weight: 14}
-  - {take: common 3, give: "bait:rare 3", times: 4, weight: 14}
-  - {take: common 2, give: "bait:blood 4", times: 4, weight: 12}
-  - {take: common 3, give: "nautilus_shell 2", times: 3}
-  - {take: common 3, give: "caravan:food / caravan:snack", times: 3, weight: 12}
-  - {take: common 3, give: "caravan:toss", times: 3}
-  - {take: common 3, give: "experience_bottle 12", times: 3}
-  - {take: common 3, give: "turtle_scute 3", times: 2, sea: true}
+  # 漁具  Tackle
+  - {kind: gear, take: common 2, give: "bait:big 3", times: 4, weight: 12}
+  - {kind: gear, take: common 2, give: "bait:lucky 3", times: 4, weight: 12}
+  - {kind: gear, take: common 3, give: "bait:rare 3", times: 4, weight: 12}
+  - {kind: gear, take: common 2, give: "bait:blood 4", times: 4}
+  - {kind: gear, take: uncommon 1, give: "bait:odd 2", times: 2, weight: 7}
+  - {kind: gear, take: common 2, give: "bait:storm 3", times: 3, weight: 12}
+  - {kind: gear, take: common 2, give: "bait:night 3", times: 3, weight: 12}
+  - {kind: gear, take: common 3, give: "chum 2", times: 3, weight: 14}
 
-  # 少見魚：難找的原版物品和盲盒  Uncommon: hard-to-find vanilla items and blind boxes
-  - {take: uncommon 2, give: "sponge 3", times: 2, weight: 12}
-  - {take: uncommon 2, give: "caravan:box", times: 3, weight: 16}
-  - {take: uncommon 2, give: "caravan:hat / caravan:fake / caravan:sound", times: 2}
-  - {take: uncommon 2, give: "coast_armor_trim_smithing_template / tide_armor_trim_smithing_template / dune_armor_trim_smithing_template / wild_armor_trim_smithing_template / sentry_armor_trim_smithing_template", times: 1}
-  - {take: uncommon 2, give: "music_disc_creator_music_box / music_disc_relic / music_disc_otherside / music_disc_mellohi / music_disc_far / music_disc_stal", times: 1}
-  - {take: uncommon 2, give: "caravan:brew", times: 2}
-  - {take: uncommon 1, give: "bait:odd 2", times: 2, weight: 8}
-  - {take: uncommon 2, give: "trident", times: 1, weight: 8, sea: true}
+  # 活的：放魚缸、放池塘  Live ones for your tanks and ponds
+  - {kind: live, take: common 2, give: "tadpole_bucket / frogspawn 3 / pufferfish_bucket", times: 3}
+  - {kind: live, take: common 4, give: "turtle_egg 4", times: 2}
+  - {kind: live, take: uncommon 2, give: 'axolotl_bucket[axolotl/variant="lucy"] / axolotl_bucket[axolotl/variant="wild"] / axolotl_bucket[axolotl/variant="gold"] / axolotl_bucket[axolotl/variant="cyan"]', times: 2, weight: 14}
+  - {kind: live, take: uncommon 1, give: 'tropical_fish_bucket[tropical_fish/pattern="betty",tropical_fish/base_color="black",tropical_fish/pattern_color="pink"] / tropical_fish_bucket[tropical_fish/pattern="sunstreak",tropical_fish/base_color="purple",tropical_fish/pattern_color="yellow"] / tropical_fish_bucket[tropical_fish/pattern="flopper",tropical_fish/base_color="light_blue",tropical_fish/pattern_color="white"] / tropical_fish_bucket[tropical_fish/pattern="dasher",tropical_fish/base_color="green",tropical_fish/pattern_color="orange"] / tropical_fish_bucket[tropical_fish/pattern="glitter",tropical_fish/base_color="black",tropical_fish/pattern_color="cyan"] / tropical_fish_bucket[tropical_fish/pattern="kob",tropical_fish/base_color="pink",tropical_fish/pattern_color="magenta"] / tropical_fish_bucket[tropical_fish/pattern="clayfish",tropical_fish/base_color="lime",tropical_fish/pattern_color="blue"] / tropical_fish_bucket[tropical_fish/pattern="spotty",tropical_fish/base_color="black",tropical_fish/pattern_color="red"]', times: 4, weight: 14}
+  - {kind: live, take: rare 1, give: "sniffer_egg", times: 1, weight: 2}
 
-  # 稀有魚：商團的好東西  Rare: the good stuff
-  - {take: rare 1, give: "caravan:charm", times: 1, weight: 12}
-  - {take: rare 1, give: "caravan:horse / caravan:baby", times: 1}
-  - {take: rare 1, give: "caravan:lucky-bag", times: 2, weight: 12}
-  - {take: rare 1, give: "caravan:gear rare", times: 1, weight: 6}
-  - {take: rare 1, give: "heart_of_the_sea", times: 1, weight: 8, sea: true}
+  # 海裡撈的  Sea finds
+  - {kind: sea, take: common 3, give: "nautilus_shell 2", times: 3}
+  - {kind: sea, take: common 3, give: "experience_bottle 12", times: 3}
+  - {kind: sea, take: common 3, give: "turtle_scute 3", times: 2, sea: true}
+  - {kind: sea, take: uncommon 2, give: "sponge 3", times: 2, weight: 14}
+  - {kind: sea, take: uncommon 2, give: "coast_armor_trim_smithing_template / tide_armor_trim_smithing_template / dune_armor_trim_smithing_template / wild_armor_trim_smithing_template / sentry_armor_trim_smithing_template", times: 1}
+  - {kind: sea, take: uncommon 2, give: "music_disc_creator_music_box / music_disc_relic / music_disc_otherside / music_disc_mellohi / music_disc_far / music_disc_stal", times: 1}
+  - {kind: sea, take: uncommon 2, give: "trident", times: 1, weight: 7}
+  - {kind: sea, take: rare 1, give: "heart_of_the_sea", times: 1, weight: 9}
+  - {kind: sea, take: scale 5, give: "wind_charge 24", times: 2, weight: 8}
+  - {kind: sea, take: scale 4, give: "sponge 4 / nautilus_shell 4", times: 2, weight: 8}
 
-  # 傳說魚  Legendary
-  - {take: legendary 1, give: "caravan:gear legendary", times: 1, weight: 10}
-  - {take: legendary 1, give: "caravan:gear epic", times: 1, weight: 6}
+  # 情報  Leads
+  - {kind: news, take: uncommon 1, give: "seek", times: 2, weight: 14}
+  - {kind: news, take: uncommon 2, give: "bottle", times: 1}
 
-  # 深海鱗片：不冒險就拿不到  Scales: only for the brave
-  - {take: scale 4, give: "caravan:sack", times: 2}
-  - {take: scale 6, give: "caravan:lucky-bag", times: 2, weight: 12}
-  - {take: scale 10, give: "caravan:gear rare", times: 1}
-  - {take: scale 8, give: "caravan:challenge", times: 1}
-  - {take: scale 12 + rare 1, give: "caravan:gear epic", times: 1, weight: 7}
-  - {take: scale 5, give: "wind_charge 24", times: 2, weight: 8}
+  # 商團貨：稀有魚、傳說魚和鱗片換  Caravan goods, for rare and legendary fish and scales
+  - {kind: caravan, take: uncommon 2, give: "caravan:box", times: 2}
+  - {kind: caravan, take: rare 1, give: "caravan:charm", times: 1, weight: 12}
+  - {kind: caravan, take: legendary 1, give: "caravan:gear legendary", times: 1, weight: 12}
+  - {kind: caravan, take: scale 6, give: "caravan:lucky-bag", times: 2, weight: 12}
+  - {kind: caravan, take: scale 10, give: "caravan:gear rare", times: 1}
+  - {kind: caravan, take: scale 12 + rare 1, give: "caravan:gear epic", times: 1, weight: 7}
+
+
+# 地方特產：拿著魚蹲下對他按右鍵。每趟挑幾組地方，那裡的魚不管哪一種都收，換當地的東西
+# 只收普通和少見的，稀有以上和大魚不會被收走
+# Local goods: hold a fish and sneak-click him. Each visit he picks a few places and takes any fish from there for something local
+# Only common and uncommon fish. He never takes rare ones, better ones or big fish this way
+#   from  advanced.yml 的 places，可以寫好幾個  places from advanced.yml, one or more
+#   give  跟上面一樣，/ 是隨機一樣  as above, / picks one at random
+local:
+  groups: 3                  # 每趟收幾組，0 是關掉｜Groups per visit, 0 to turn off
+  take: 3                    # 一次交幾條｜Fish per swap
+  times: 2                   # 每人每趟每組幾次｜Swaps per group, per player per visit
+  goods:
+    ocean: {from: [ocean, shore], give: "prismarine_bricks 32 / dark_prismarine 32 / sea_pickle 16 / dried_kelp_block 24"}
+    deep: {from: [deep], give: "sea_lantern 16 / glow_ink_sac 16 / ink_sac 32"}
+    warm: {from: [warm], give: "tube_coral_block 12 / brain_coral_block 12 / bubble_coral_block 12 / fire_coral_block 12 / horn_coral_block 12 / brain_coral 12 / fire_coral_fan 12"}
+    ice: {from: [icy, snow, ice-hole], give: "blue_ice 16 / packed_ice 48 / powder_snow_bucket 3"}
+    river: {from: [river, swamp], give: "slime_ball 16 / clay 32 / mangrove_roots 32 / mud 48"}
+    meadow: {from: [plains, forest], give: "honeycomb 16 / wildflowers 32 / leaf_litter 48 / bone_block 12"}
+    cherry: {from: [cherry], give: "cherry_leaves 48 / pink_petals 48 / cherry_log 32"}
+    jungle: {from: [jungle], give: "bamboo_block 32 / cocoa_beans 32 / vine 32 / jungle_log 32"}
+    desert: {from: [hot], give: "red_sand 48 / orange_terracotta 48 / yellow_terracotta 48 / white_terracotta 48 / brown_terracotta 48 / red_terracotta 48 / cactus_flower 12"}
+    mountain: {from: [mountain], give: "calcite 48 / tuff 64 / snow_block 32"}
+    cave: {from: [cave, sulfur], give: "pointed_dripstone 24 / dripstone_block 32 / amethyst_shard 24 / glow_lichen 24 / moss_block 24 / sulfur 32"}
+    dark: {from: [dark], give: "resin_clump 24 / open_eyeblossom 12 / pale_moss_block 24 / pale_oak_log 32"}
+    mushroom: {from: [mushroom], give: "mycelium 16 / red_mushroom_block 24 / mushroom_stem 24", weight: 4}
+    end: {from: [end], give: "purpur_block 48 / chorus_fruit 32 / end_stone_bricks 48", weight: 4}
+
+# 雜魚：不在上面那幾組的魚，湊滿幾種不同的，各交一條，換一份小東西。give 留空就關掉
+# Mixed fish: any others. Bring this many different kinds, one of each, for a small something. Leave give empty to turn off
+mix:
+  take: 5
+  times: 3                   # 每人每趟幾次｜Per player per visit
+  give: "bait:big 3 / bait:rare 3 / bait:lucky 3 / bait:storm 2 / bait:night 2 / chum 2 / experience_bottle 10 / caravan:snack / golden_carrot 12"
 
 
 # 大魚：拿在手上對魚販按右鍵。越接近該魚種的極限越好

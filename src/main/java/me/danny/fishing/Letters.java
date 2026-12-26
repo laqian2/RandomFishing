@@ -50,7 +50,9 @@ final class Letters implements Listener {
     static boolean natural(Material m) { return earth(m) || !m.name().startsWith("STRIPPED") && WILD.matcher(m.name()).matches(); }
 
     /** 挑一個不在海中間的地點，寫成信。沒載入的地方會直接用地形產生器算，不會載入區塊。 */
-    void write(Player p, Location water) {
+    void write(Player p, Location water) { plugin.toss(p, water, compose(water)); }
+
+    ItemStack compose(Location water) {
         World w = water.getWorld();
         ConfigurationSection c = plugin.settings().getConfigurationSection("letter");
         List<Integer> d = c.getIntegerList("distance");
@@ -72,7 +74,7 @@ final class Letters implements Listener {
         String note = notes.isEmpty() ? "" : notes.get(rng.nextInt(notes.size()));
         data.set(k + ".note", note);
         plugin.changed = true;
-        plugin.toss(p, water, plugin.items.letter(String.valueOf(id), note, x, z));
+        return plugin.items.letter(String.valueOf(id), note, x, z);
     }
 
     /** config.yml 的 keep-out：「世界 x1 z1 x2 z2」。 */

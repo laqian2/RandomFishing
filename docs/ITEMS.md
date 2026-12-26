@@ -360,43 +360,140 @@
 | 血腥餌 | 威脅 ×5 | `blood` |
 | 幸運餌 | 威脅 ×0.5，驚喜 ×3 | `lucky` |
 | 不明餌 | 離譜 ×12 | `odd` |
+| 雷雨餌 | 魚以為在打雷下雨 | `storm` |
+| 夜色餌 | 魚以為天黑了 | `night` |
+
+神話魚不會被雷雨餌和夜色餌騙。
+
+其他漁具：
+
+| 名稱 | 怎麼用 | 代號 |
+| --- | --- | --- |
+| 窩料 | 對著水面右鍵。10 格內 5 分鐘，特殊魚 ×1.4，當地的魚更多，大家都有用 | `chum` |
+| 尋魚單 | 右鍵翻開，寫著一種你還沒釣過的魚。帶在身上去那裡釣比較容易遇到，釣到就用掉 | `seek` |
+| 還沒打開的瓶中信 | 在主世界右鍵打開，拿到一封寫著座標的信 | `bottle` |
 
 ## 魚販
 
-每趟擺 12 樣，海洋、海灘、河流、沼澤主題多 3 樣。
+每趟擺 12 樣，海洋、海灘、河流、沼澤主題多 3 樣。固定有漁具 4 樣、活的 2 樣、海裡撈的 3 樣、情報 1 樣、商團貨 2 樣，另外永遠賣空白圖鑑。
 
-| 交出 | 換到（斜線代表隨機一樣） | 次數 | 海邊限定 |
-| --- | --- | --- | --- |
-| 普通魚 ×2 | bait:big 3 | 4 |  |
-| 普通魚 ×2 | bait:lucky 3 | 4 |  |
-| 普通魚 ×3 | bait:rare 3 | 4 |  |
-| 普通魚 ×2 | bait:blood 4 | 4 |  |
-| 普通魚 ×3 | nautilus_shell 2 | 3 |  |
-| 普通魚 ×3 | caravan:food / caravan:snack | 3 |  |
-| 普通魚 ×3 | caravan:toss | 3 |  |
-| 普通魚 ×3 | experience_bottle 12 | 3 |  |
-| 普通魚 ×3 | turtle_scute 3 | 2 | 是 |
-| 少見魚 ×2 | sponge 3 | 2 |  |
-| 少見魚 ×2 | caravan:box | 3 |  |
-| 少見魚 ×2 | caravan:hat / caravan:fake / caravan:sound | 2 |  |
-| 少見魚 ×2 | coast_armor_trim_smithing_template / tide_armor_trim_smithing_template / dune_armor_trim_smithing_template / wild_armor_trim_smithing_template / sentry_armor_trim_smithing_template | 1 |  |
-| 少見魚 ×2 | music_disc_creator_music_box / music_disc_relic / music_disc_otherside / music_disc_mellohi / music_disc_far / music_disc_stal | 1 |  |
-| 少見魚 ×2 | caravan:brew | 2 |  |
-| 少見魚 ×1 | bait:odd 2 | 2 |  |
-| 少見魚 ×2 | trident | 1 | 是 |
-| 稀有魚 ×1 | caravan:charm | 1 |  |
-| 稀有魚 ×1 | caravan:horse / caravan:baby | 1 |  |
-| 稀有魚 ×1 | caravan:lucky-bag | 2 |  |
-| 稀有魚 ×1 | caravan:gear rare | 1 |  |
-| 稀有魚 ×1 | heart_of_the_sea | 1 | 是 |
-| 傳說魚 ×1 | caravan:gear legendary | 1 |  |
-| 傳說魚 ×1 | caravan:gear epic | 1 |  |
-| 深海鱗片 ×4 | caravan:sack | 2 |  |
-| 深海鱗片 ×6 | caravan:lucky-bag | 2 |  |
-| 深海鱗片 ×10 | caravan:gear rare | 1 |  |
-| 深海鱗片 ×8 | caravan:challenge | 1 |  |
-| 深海鱗片 ×12 + 稀有魚 ×1 | caravan:gear epic | 1 |  |
-| 深海鱗片 ×5 | wind_charge 24 | 2 |  |
+| 類別 | 交出 | 換到（斜線代表隨機一樣） | 次數 | 海邊限定 |
+| --- | --- | --- | --- | --- |
+| 漁具 | 普通魚 ×2 | bait:big 3 | 4 |  |
+| 漁具 | 普通魚 ×2 | bait:lucky 3 | 4 |  |
+| 漁具 | 普通魚 ×3 | bait:rare 3 | 4 |  |
+| 漁具 | 普通魚 ×2 | bait:blood 4 | 4 |  |
+| 漁具 | 少見魚 ×1 | bait:odd 2 | 2 |  |
+| 漁具 | 普通魚 ×2 | bait:storm 3 | 3 |  |
+| 漁具 | 普通魚 ×2 | bait:night 3 | 3 |  |
+| 漁具 | 普通魚 ×3 | chum 2 | 3 |  |
+| 活的 | 普通魚 ×2 | tadpole_bucket / frogspawn 3 / pufferfish_bucket | 3 |  |
+| 活的 | 普通魚 ×4 | turtle_egg 4 | 2 |  |
+| 活的 | 少見魚 ×2 | axolotl_bucket | 2 |  |
+| 活的 | 少見魚 ×1 | tropical_fish_bucket | 4 |  |
+| 活的 | 稀有魚 ×1 | sniffer_egg | 1 |  |
+| 海裡撈的 | 普通魚 ×3 | nautilus_shell 2 | 3 |  |
+| 海裡撈的 | 普通魚 ×3 | experience_bottle 12 | 3 |  |
+| 海裡撈的 | 普通魚 ×3 | turtle_scute 3 | 2 | 是 |
+| 海裡撈的 | 少見魚 ×2 | sponge 3 | 2 |  |
+| 海裡撈的 | 少見魚 ×2 | coast_armor_trim_smithing_template / tide_armor_trim_smithing_template / dune_armor_trim_smithing_template / wild_armor_trim_smithing_template / sentry_armor_trim_smithing_template | 1 |  |
+| 海裡撈的 | 少見魚 ×2 | music_disc_creator_music_box / music_disc_relic / music_disc_otherside / music_disc_mellohi / music_disc_far / music_disc_stal | 1 |  |
+| 海裡撈的 | 少見魚 ×2 | trident | 1 |  |
+| 海裡撈的 | 稀有魚 ×1 | heart_of_the_sea | 1 |  |
+| 海裡撈的 | 深海鱗片 ×5 | wind_charge 24 | 2 |  |
+| 海裡撈的 | 深海鱗片 ×4 | sponge 4 / nautilus_shell 4 | 2 |  |
+| 情報 | 少見魚 ×1 | seek | 2 |  |
+| 情報 | 少見魚 ×2 | bottle | 1 |  |
+| 商團貨 | 少見魚 ×2 | caravan:box | 2 |  |
+| 商團貨 | 稀有魚 ×1 | caravan:charm | 1 |  |
+| 商團貨 | 傳說魚 ×1 | caravan:gear legendary | 1 |  |
+| 商團貨 | 深海鱗片 ×6 | caravan:lucky-bag | 2 |  |
+| 商團貨 | 深海鱗片 ×10 | caravan:gear rare | 1 |  |
+| 商團貨 | 深海鱗片 ×12 + 稀有魚 ×1 | caravan:gear epic | 1 |  |
+
+### 地方特產
+
+拿著魚蹲下對魚販按右鍵。每趟收 3 組地方的魚，不管哪一種，3 條換一份，每人每趟每組 2 次。只收普通和少見的，稀有以上和大魚不會被收走。
+
+| 哪裡的魚 | 換到（隨機一樣） |
+| --- | --- |
+| 海洋、海邊 | prismarine_bricks 32 / dark_prismarine 32 / sea_pickle 16 / dried_kelp_block 24 |
+| 深海 | sea_lantern 16 / glow_ink_sac 16 / ink_sac 32 |
+| 溫暖的海 | tube_coral_block 12 / brain_coral_block 12 / bubble_coral_block 12 / fire_coral_block 12 / horn_coral_block 12 / brain_coral 12 / fire_coral_fan 12 |
+| 寒冷的海、雪地、冰洞 | blue_ice 16 / packed_ice 48 / powder_snow_bucket 3 |
+| 河流、沼澤 | slime_ball 16 / clay 32 / mangrove_roots 32 / mud 48 |
+| 平原和草甸、森林 | honeycomb 16 / wildflowers 32 / leaf_litter 48 / bone_block 12 |
+| 櫻花林 | cherry_leaves 48 / pink_petals 48 / cherry_log 32 |
+| 叢林 | bamboo_block 32 / cocoa_beans 32 / vine 32 / jungle_log 32 |
+| 沙漠、惡地和莽原 | red_sand 48 / orange_terracotta 48 / yellow_terracotta 48 / white_terracotta 48 / brown_terracotta 48 / red_terracotta 48 / cactus_flower 12 |
+| 高山 | calcite 48 / tuff 64 / snow_block 32 |
+| 洞穴、硫磺洞穴 | pointed_dripstone 24 / dripstone_block 32 / amethyst_shard 24 / glow_lichen 24 / moss_block 24 / sulfur 32 |
+| 黑森林和蒼白之園 | resin_clump 24 / open_eyeblossom 12 / pale_moss_block 24 / pale_oak_log 32 |
+| 蘑菇島 | mycelium 16 / red_mushroom_block 24 / mushroom_stem 24 |
+| 終界，要自己帶水 | purpur_block 48 / chorus_fruit 32 / end_stone_bricks 48 |
+
+### 雜魚
+
+其他地方的魚也一樣交。身上有 5 種不同的，各收一條，換這裡面隨機一樣，每人每趟 3 次：bait:big 3 / bait:rare 3 / bait:lucky 3 / bait:storm 2 / bait:night 2 / chum 2 / experience_bottle 10 / caravan:snack / golden_carrot 12
+
+### 吃了有效果的魚（52）
+
+生吃才有，烤過就沒有。物品上也會寫。
+
+| 魚 | 效果 | 秒 |
+| --- | --- | --- |
+| 深淵魚王 | 海靈祝福 | 45 |
+| 幽匿潛伏者 | 黑暗 | 10 |
+| 黑鮪 | 海豚悠游 | 12 |
+| 海馬騎士 | 海豚悠游 | 20 |
+| 沉在沙裡的太陽 | 抗火 | 45 |
+| 暖暖魚 | 抗火 | 15 |
+| 女巫鍋裡逃出來的魚 | 發光 | 30 |
+| 泥鰍 | 挖掘加速 | 15 |
+| 象魚 | 挖掘加速 | 30 |
+| 沙漠鰍 | 挖掘加速 | 20 |
+| 紫晶刺尾魚 | 挖掘加速 | 40 |
+| 玻璃魟 | 隱形 | 15 |
+| 影子鯉 | 隱形 | 8 |
+| 隱形魚 | 隱形 | 20 |
+| 彈塗魚 | 跳躍提升 | 20 |
+| 橡實鏢鱸 | 跳躍提升 | 15 |
+| 黏液鰻 | 跳躍提升 | 30 |
+| 攀岩蝦虎 | 跳躍提升 | 20 |
+| 山羊魚 | 跳躍提升 | 30 |
+| 沒做完的魚 | 飄浮 | 3 |
+| 界伏鱸 | 飄浮 | 5 |
+| 收過路費的鯰魚 | 幸運 | 45 |
+| 錦鯉將軍 | 幸運 | 30 |
+| 微醺鯉 | 反胃 | 8 |
+| 月光魚 | 夜視 | 40 |
+| 星河鱘 | 夜視 | 90 |
+| 提燈鰻 | 夜視 | 40 |
+| 鮟鱇 | 夜視 | 60 |
+| 向日葵鱸 | 夜視 | 30 |
+| 盲眼燈魚 | 夜視 | 30 |
+| 發光漿果魚 | 夜視 | 45 |
+| 眼眸花錦鯉 | 夜視 | 60 |
+| 美西螈他爸 | 回復 | 6 |
+| 飛魚 | 緩降 | 15 |
+| 雲霧鱒 | 緩降 | 25 |
+| 快要變成龍的鯉魚 | 緩降 | 60 |
+| 游反的鱈魚 | 緩降 | 12 |
+| 鞘翅魟 | 緩降 | 45 |
+| 午睡鱸 | 緩速 | 8 |
+| 還在冬眠的鱸魚 | 緩速 | 10 |
+| 夜市紅鯛 | 加速 | 15 |
+| 雷鯰 | 加速 | 20 |
+| 雷雨龍魚 | 加速 | 45 |
+| 櫻鱒 | 加速 | 12 |
+| 狐鱒 | 加速 | 20 |
+| 海市蜃樓鯉 | 加速 | 30 |
+| 珍珠蝦虎 | 加速 | 12 |
+| 沙丁魚 | 水下呼吸 | 20 |
+| 自稱鯨魚的魚 | 水下呼吸 | 90 |
+| 小丑蝦虎 | 水下呼吸 | 20 |
+| 珊瑚長老 | 水下呼吸 | 40 |
+| 肺魚 | 水下呼吸 | 60 |
 
 ### 大魚
 

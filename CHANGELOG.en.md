@@ -2,6 +2,17 @@
 
 [繁體中文](CHANGELOG.md) | **English**
 
+## 1.15.0
+
+- New stock for the fishmonger: mostly tackle, live animals, sea finds and leads, with some of each always out. Caravan goods went from 16 offers to 6
+- Local goods: each visit he wants fish from a few places, any kind. Hold one and sneak-click, 3 for local materials such as blue ice, living coral, sea lanterns, resin and terracotta
+- Mixed fish: 5 different kinds, one of each, for a small something. He never takes rare or big fish this way
+- New tackle: chum, storm bait, night bait, fish notes and sealed letters in bottles
+- 52 kinds of fish give a short effect when eaten raw. It is written on the item. Add your own with `eat` in `fish.yml`
+- Pictures for the new tackle in the texture pack, still off by default
+- Older fish you carry are updated when you join or open a fishmonger. If you changed anything in the `trades` list of `trades.yml`, your whole list is kept, so add the new offers yourself, or delete the file and reload to get them
+- Searching with `/fishing menu` now finds bait and tackle too
+
 ## 1.14.0
 
 - 10 more pictures in the texture pack: all five baits, the Deep-Sea Scale, the blank and written fishing book, the letter in a bottle and the opened letter. Bait no longer looks like plain slime balls and rotten flesh

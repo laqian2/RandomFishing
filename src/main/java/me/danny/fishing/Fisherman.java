@@ -12,6 +12,7 @@ import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.Merchant;
 
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 import java.util.UUID;
 
@@ -21,7 +22,11 @@ import java.util.UUID;
  */
 final class Fisherman implements Listener {
     /** 每個人各有一批貨，過一陣子換新的。 */
-    private record Visit(Merchant shop, Fish wanted, long until) {}
+    private record Visit(Merchant shop, Fish wanted, List<String> local, Map<String, Integer> done, long until) implements Basket.Ledger {
+        @Override public int times(String what) { return done.getOrDefault(what, 0); }
+
+        @Override public void add(String what) { done.merge(what, 1, Integer::sum); }
+    }
 
     private final FishingPlugin plugin;
     private final Map<UUID, Visit> visits = new HashMap<>();
@@ -54,7 +59,7 @@ final class Fisherman implements Listener {
             Shop.Shelf s = plugin.shop.stock(true);
             Merchant m = merchant(Text.pick(plugin.trades.getString("name", "魚販 | Fishmonger")));
             m.setRecipes(s.trades());
-            now = new Visit(m, s.wanted(), System.currentTimeMillis() + Math.max(1, plugin.settings().getLong("villager-restock-minutes", 60)) * 60000L);
+            now = new Visit(m, s.wanted(), s.local(), new HashMap<>(), System.currentTimeMillis() + Math.max(1, plugin.settings().getLong("villager-restock-minutes", 60)) * 60000L);
             visits.put(p.getUniqueId(), now);
             sold.remove(p.getUniqueId());
         }
@@ -62,7 +67,9 @@ final class Fisherman implements Listener {
             plugin.shop.handIn(p, sold);
             return;
         }
+        if (plugin.basket.offer(p, now.local, now)) return;
         plugin.shop.refresh(p);
+        plugin.basket.tell(p, now.local, now);
         if (now.wanted != null) Text.send(p, "wants", Text.pick(now.wanted.name()));
         p.openMerchant(now.shop, true);
     }

@@ -64,6 +64,11 @@ final class Menu {
         String w = what.toLowerCase(Locale.ROOT);
         List<Chest.Slot> l = fish(plugin.fish.values().stream().filter(f -> f.id().contains(w) || pick(f.name()).toLowerCase(Locale.ROOT).contains(w)).toList());
         for (Happening h : plugin.happenings.values()) if (h.id().contains(w) || h.title(p).toLowerCase(Locale.ROOT).contains(w)) l.add(event(h));
+        // 指定下一竿的箱子只能挑魚和奇遇
+        if (!next) for (java.util.function.Supplier<ItemStack> s : things()) {
+            ItemStack i = s.get();
+            if (plugin.items.kind(i).contains(w) || i.getItemMeta().getDisplayName().toLowerCase(Locale.ROOT).contains(w)) l.add(Chest.goods(owner, s));
+        }
         if (l.isEmpty()) Text.send(p, "menu-none", what);
         else list(p, what, l, how(true), this::open);
     }
@@ -95,11 +100,15 @@ final class Menu {
     }
 
     private List<Chest.Slot> baits() {
-        List<Chest.Slot> l = new ArrayList<>();
+        return new ArrayList<>(things().stream().map(s -> Chest.goods(owner, s)).toList());
+    }
+
+    /** 魚以外拿得到的東西。 */
+    private List<java.util.function.Supplier<ItemStack>> things() {
+        List<java.util.function.Supplier<ItemStack>> l = new ArrayList<>();
         ConfigurationSection all = plugin.settings().getConfigurationSection("baits");
-        if (all != null) for (String b : all.getKeys(false)) l.add(Chest.goods(owner, () -> plugin.items.bait(b)));
-        l.add(Chest.goods(owner, plugin.items::scale));
-        l.add(Chest.goods(owner, plugin.items::blankBook));
+        if (all != null) for (String b : all.getKeys(false)) l.add(() -> plugin.items.bait(b));
+        l.addAll(List.of(plugin.items::chum, () -> plugin.items.seek(), plugin.items::bottle, plugin.items::scale, plugin.items::blankBook));
         return l;
     }
 

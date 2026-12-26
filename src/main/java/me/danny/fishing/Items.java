@@ -60,6 +60,8 @@ final class Items {
         if (kind.startsWith("book:")) return "fish_book";
         if (kind.startsWith("letter:")) return "bottled_letter";
         if (kind.startsWith("keepsake:")) return "opened_letter";
+        if (kind.startsWith("seek")) return "seek_note";
+        if (kind.equals("bottle")) return "sealed_bottle";
         return kind.replace('-', '_');
     }
 
@@ -79,7 +81,7 @@ final class Items {
     private ItemStack colored(String id, String base, String name, String color, String rarity, List<String> lore, String... more) {
         StringBuilder s = new StringBuilder(base.contains(":") ? base : "minecraft:" + base).append("[custom_name=").append(Text.component(name, color));
         if (rarity != null) s.append(",rarity=").append(rarity);
-        List<String> lines = lore.stream().filter(l -> !l.isEmpty()).map(l -> Text.component(l, "gray")).toList();
+        List<String> lines = lore.stream().filter(l -> !l.isEmpty()).map(l -> l.startsWith("{text:") ? l : Text.component(l, "gray")).toList();
         if (!lines.isEmpty()) s.append(",lore=[").append(String.join(",", lines)).append(']');
         for (String m : more) if (m != null) s.append(',').append(m);
         ItemStack item = Bukkit.getItemFactory().createItemStack(s.append(']').toString());
@@ -94,8 +96,14 @@ final class Items {
 
     ItemStack fish(Fish f, double cm) {
         boolean big = cm > 0;
-        ItemStack i = colored("fish:" + f.id(), f.item(), Text.pick(f.name()), f.rarity() == Fish.Rarity.MYTHIC ? "#CB9494" : null, f.rarity().vanilla, big ? List.of(Text.pick(f.lore()), Text.say("length", cm)) : List.of(Text.pick(f.lore())),
-                f.model() == null ? null : "item_model=\"minecraft:" + f.model() + "\"", big || f.glint() ? "enchantment_glint_override=true" : null, big ? "max_stack_size=1" : null, plugin.looks.has(f) ? LOOK + "={strings:[\"randomfishing:" + f.id() + "\"]}" : null);
+        List<String> about = new ArrayList<>(List.of(Text.pick(f.lore())));
+        if (big) about.add(Text.say("length", cm));
+        String[] eat = f.eat().split(" ");
+        // 效果的名字用原版的翻譯，玩家看到的是他自己的語言
+        if (eat.length == 2) about.add("{text:\"\",italic:false,color:\"gray\",extra:[" + Text.component(Text.say("eat") + " ", "gray") + ",{translate:\"effect.minecraft." + eat[0] + "\"}," + Text.component(" " + Text.say("seconds", Integer.parseInt(eat[1])), "gray") + "]}");
+        ItemStack i = colored("fish:" + f.id(), f.item(), Text.pick(f.name()), f.rarity() == Fish.Rarity.MYTHIC ? "#CB9494" : null, f.rarity().vanilla, about,
+                f.model() == null ? null : "item_model=\"minecraft:" + f.model() + "\"", big || f.glint() ? "enchantment_glint_override=true" : null, big ? "max_stack_size=1" : null, plugin.looks.has(f) ? LOOK + "={strings:[\"randomfishing:" + f.id() + "\"]}" : null,
+                eat.length == 2 ? "consumable={on_consume_effects:[{type:\"minecraft:apply_effects\",effects:[{id:\"minecraft:" + eat[0] + "\",duration:" + Integer.parseInt(eat[1]) * 20 + "}]}]}" : null);
         if (!big) return i;
         ItemMeta meta = i.getItemMeta();
         meta.getPersistentDataContainer().set(length, PersistentDataType.DOUBLE, cm);
@@ -113,6 +121,19 @@ final class Items {
         ConfigurationSection s = plugin.settings().getConfigurationSection("scale");
         return make("scale", s.getString("item", "prismarine_shard"), Text.pick(s.getString("name")), "uncommon", List.of(Text.pick(s.getString("lore", ""))));
     }
+
+    /** 撒在水面上的窩料。 */
+    ItemStack chum() { return make("chum", Tackle.CHUM, Text.say("chum"), null, List.of(Text.say("chum-about"), Text.say("chum-use"))); }
+
+    /** 還沒翻開的尋魚單。 */
+    ItemStack seek() { return make("seek", Tackle.NOTE, Text.say("seek"), null, List.of(Text.say("seek-about"))); }
+
+    ItemStack seek(Fish f) {
+        return make("seek:" + f.id(), Tackle.NOTE, Text.say("seek-of", Text.pick(f.name())), f.rarity().vanilla, List.of(Book.habitat(f), Text.say("seek-use")), "max_stack_size=1");
+    }
+
+    /** 還沒打開的瓶中信。打開才決定埋在哪裡。 */
+    ItemStack bottle() { return make("bottle", Tackle.BOTTLE, Text.say("bottle"), null, List.of(Text.say("bottle-about"))); }
 
     /** 魚販賣的，還沒寫上名字。 */
     ItemStack blankBook() { return make("blank-book", "book", Text.say("book-blank"), null, List.of(Text.say("book-blank-about")), "enchantment_glint_override=true"); }
@@ -135,7 +156,7 @@ final class Items {
 
     /**
      * 「東西 數量 機率」：nautilus_shell 1-3 50%。數量和機率可以省略，用 / 隔開代表隨機挑一樣。
-     * 東西可以是原版物品（可帶組件）、fish:代號、fish:稀有度、bait:代號、scale、chest:寶箱表、caravan:商團商品。
+     * 東西可以是原版物品（可帶組件）、fish:代號、fish:稀有度、bait:代號、scale、chum、seek、bottle、chest:寶箱表、caravan:商團商品。
      * 沒中或做不出來就回傳空的。
      */
     List<ItemStack> roll(String line) { return roll(line, null); }
@@ -170,7 +191,13 @@ final class Items {
     }
 
     private ItemStack one(String s, Fish.Spot at) {
-        if (s.equals("scale")) return scale();
+        switch (s) {
+            case "scale" -> { return scale(); }
+            case "chum" -> { return chum(); }
+            case "seek" -> { return seek(); }
+            case "bottle" -> { return bottle(); }
+            default -> {}
+        }
         int i = s.indexOf(':');
         String type = i < 0 || s.indexOf('[') >= 0 && s.indexOf('[') < i ? "" : s.substring(0, i), rest = s.substring(i + 1);
         switch (type) {

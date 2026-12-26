@@ -127,8 +127,13 @@ final class Anglers implements Listener {
             }
             roll -= chance;
         }
-        if (roll >= plugin.odds.cast("fish") * times(bait, "fish")) return nothing;
-        Fish f = plugin.fishHere(at, null, times(bait, "rare") * luck.rare(), true);
+        boolean chum = plugin.tackle.chummed(hook.getLocation());
+        if (roll >= plugin.odds.cast("fish") * times(bait, "fish") * (chum ? plugin.tackle.chum("fish", 1.4) : 1)) return nothing;
+        Fish.Spot pretend = bait == null ? null : Fish.pretend(at, bait.getString("time", ""), bait.getString("weather", ""));
+        // 身上有尋魚單，而且牠就住在這裡
+        Fish wanted = plugin.tackle.sought(p, at, pretend);
+        if (wanted != null && rng.nextDouble() * 100 < plugin.settings().getDouble("seek-chance." + wanted.rarity().key(), 0)) return bite(p, hook, wanted, bait);
+        Fish f = plugin.fishHere(at, pretend, null, times(bait, "rare") * luck.rare(), true, chum ? plugin.tackle.chum("local", 5) : 1);
         return f == null ? nothing : bite(p, hook, f, bait);
     }
 
@@ -227,6 +232,7 @@ final class Anglers implements Listener {
             for (Player o : plugin.settings().getBoolean("announce", true) ? Bukkit.getOnlinePlayers() : List.of(p)) o.playSound(o.getLocation(), "minecraft:ui.toast.challenge_complete", 1f, 0.8f);
         } else if (plan.big) p.playSound(p.getLocation(), "minecraft:entity.player.levelup", 0.5f, 1.6f);
         plugin.records.caught(p, plan.fish, plan.cm, plan.big);
+        plugin.tackle.found(p, plan.fish);
     }
 
     // ==================== 魚線 ====================
@@ -280,6 +286,7 @@ final class Anglers implements Listener {
             if (h.getShooter() instanceof Player p) plans.put(h.getUniqueId(), plan(p, h));
         }
         ambient = age % 20 == 0;
+        if (age % 40 == 0) plugin.tackle.bubbles();
         for (Plan p : plans.values()) sign(p, false);
         long now = System.currentTimeMillis();
         schools.removeIf(s -> s.until < now);

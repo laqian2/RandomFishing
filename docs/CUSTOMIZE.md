@@ -14,7 +14,10 @@
 | 傷害、開關 | `config.yml` |
 | 魚的名字、大小、哪裡釣 | `fish.yml` |
 | 威脅、驚喜、離譜 | `events.yml` |
-| 魚販換什麼 | `trades.yml` |
+| 魚販換什麼、每類擺幾樣 | `trades.yml` → `trades`、`shelf` |
+| 地方特產、雜魚 | `trades.yml` → `local`、`mix` |
+| 魚吃了的效果 | `fish.yml` → `eat` |
+| 窩料、尋魚單 | `advanced.yml` → `chum`、`seek-chance` |
 | 幸運的效果 | `advanced.yml` → `luck-effect` |
 | 地點和圖鑑章節 | `advanced.yml` → `places` |
 | 魚餌、瓶中信、圖鑑獎勵 | `advanced.yml` |
@@ -40,7 +43,7 @@ my_fish:
 
 圖鑑裡的小圖示會照魚的外觀自己選。想換就加一行 `icon: item/clock_00` 或 `icon: block/stone`，寫的是原版材質的名字，寫錯會變成紫黑格。
 
-材質包只有內建的 164 種魚、五種魚餌、深海鱗片、圖鑑和信。你加的，或把內建的換成別的 `item`、`model`，都會維持你設定的樣子。
+材質包只有內建的 164 種魚、內建的魚餌、漁具、深海鱗片、圖鑑和信。你加的，或把內建的換成別的 `item`、`model`，都會維持你設定的樣子。
 
 想加新地點，例如資料包的生態域：
 

@@ -14,6 +14,8 @@
 #               地點列在 advanced.yml 的 places，可以自己加
 #               Where it lives, one or more. Leave out for anywhere. The book uses it for chapters and hints
 #               Places are listed under places in advanced.yml. Add your own there
+# eat           吃了有什麼效果和幾秒，例如 night_vision 30，最多 120（可省略）
+#               An effect from eating it and its seconds, such as night_vision 30, up to 120 (optional)
 # time          day、night、any（預設 default）
 # weather       clear、rain、thunder、any（預設 default）
 # moon          full 滿月、new 新月、any（預設 default）
@@ -50,6 +52,7 @@ moonfish:
   item: cod
   rarity: uncommon
   length: [30, 110]
+  eat: night_vision 40
   time: night
 
 rain_carp:
@@ -66,6 +69,7 @@ noon_perch:
   item: cod
   rarity: uncommon
   length: [22, 78]
+  eat: slowness 8
   time: day
   weather: clear
 
@@ -75,6 +79,7 @@ night_market_snapper:
   item: tropical_fish
   rarity: uncommon
   length: [20, 64]
+  eat: speed 15
   time: night
   weather: clear
 
@@ -84,6 +89,7 @@ thunder_catfish:
   item: cod
   rarity: rare
   length: [60, 210]
+  eat: speed 20
   weather: thunder
 
 starlight_sturgeon:
@@ -92,6 +98,7 @@ starlight_sturgeon:
   item: salmon
   rarity: legendary
   length: [120, 380]
+  eat: night_vision 90
   time: night
   weather: clear
   glint: true
@@ -102,6 +109,7 @@ storm_dragonfish:
   item: cod
   rarity: legendary
   length: [150, 460]
+  eat: speed 45
   weather: thunder
   glint: true
 
@@ -131,6 +139,7 @@ sardine:
   item: salmon
   rarity: common
   length: [9, 24]
+  eat: water_breathing 20
   place: [ocean]
 
 mackerel:
@@ -155,6 +164,7 @@ tuna:
   item: salmon
   rarity: uncommon
   length: [90, 260]
+  eat: dolphins_grace 12
   place: [ocean]
 
 flying_fish:
@@ -164,6 +174,7 @@ flying_fish:
   model: feather
   rarity: uncommon
   length: [15, 45]
+  eat: slow_falling 15
   place: [ocean, warm]
   time: day
 
@@ -174,6 +185,7 @@ glass_ray:
   model: glass_pane
   rarity: rare
   length: [50, 180]
+  eat: invisibility 15
   place: [ocean]
 
 sunken_clock:
@@ -199,6 +211,7 @@ whale_fry:
   item: salmon
   rarity: legendary
   length: [180, 700]
+  eat: water_breathing 90
   place: [ocean]
   glint: true
 
@@ -211,6 +224,7 @@ lantern_eel:
   item: cod
   rarity: uncommon
   length: [40, 140]
+  eat: night_vision 40
   place: [deep, swamp]
 
 softfish:
@@ -245,6 +259,7 @@ anglerfish:
   model: glow_ink_sac
   rarity: rare
   length: [30, 120]
+  eat: night_vision 60
   place: [deep]
 
 giant_isopod:
@@ -262,6 +277,7 @@ abyss_king:
   item: cod
   rarity: legendary
   length: [200, 620]
+  eat: conduit_power 45
   place: [deep]
   glint: true
 
@@ -282,6 +298,7 @@ clown_goby:
   item: tropical_fish
   rarity: common
   length: [3, 9]
+  eat: water_breathing 20
   place: [warm]
 
 butterfly_fish:
@@ -299,6 +316,7 @@ coral_sage:
   item: tropical_fish
   rarity: uncommon
   length: [30, 95]
+  eat: water_breathing 40
   place: [warm]
 
 box_puffer:
@@ -324,6 +342,7 @@ seahorse_knight:
   model: golden_horse_armor
   rarity: rare
   length: [8, 28]
+  eat: dolphins_grace 20
   place: [warm]
 
 sunset_mola:
@@ -426,6 +445,7 @@ mudskipper:
   item: cod
   rarity: common
   length: [7, 20]
+  eat: jump_boost 20
   place: [shore, swamp]
 
 flounder:
@@ -490,6 +510,7 @@ mud_loach:
   item: cod
   rarity: common
   length: [8, 24]
+  eat: haste 15
   place: [swamp, jungle, river]
 
 ayu:
@@ -522,6 +543,7 @@ sakura_trout:
   item: salmon
   rarity: uncommon
   length: [20, 65]
+  eat: speed 12
   place: [cherry, river]
 
 river_eel:
@@ -549,6 +571,7 @@ toll_catfish:
   model: gold_nugget
   rarity: rare
   length: [50, 170]
+  eat: luck 45
   place: [river]
 
 river_god:
@@ -596,6 +619,7 @@ sunflower_bass:
   model: sunflower
   rarity: uncommon
   length: [22, 66]
+  eat: night_vision 30
   place: [plains]
   time: day
   weather: clear
@@ -614,6 +638,7 @@ petal_koi:
   item: tropical_fish
   rarity: rare
   length: [40, 100]
+  eat: luck 30
   place: [plains, cherry, jungle]
 
 cow_fish:
@@ -654,6 +679,7 @@ acorn_darter:
   item: salmon
   rarity: common
   length: [4, 12]
+  eat: jump_boost 15
   place: [forest]
 
 birch_whitefish:
@@ -680,6 +706,7 @@ fox_trout:
   item: salmon
   rarity: uncommon
   length: [24, 72]
+  eat: speed 20
   place: [forest]
   time: night
 
@@ -738,6 +765,7 @@ sake_carp:
   item: salmon
   rarity: uncommon
   length: [26, 80]
+  eat: nausea 8
   place: [cherry]
   time: night
 
@@ -796,6 +824,7 @@ slime_eel:
   model: slime_ball
   rarity: uncommon
   length: [30, 96]
+  eat: jump_boost 30
   place: [swamp]
   time: night
 
@@ -806,6 +835,7 @@ witch_kettle_fish:
   model: cauldron
   rarity: rare
   length: [16, 54]
+  eat: glowing 30
   place: [swamp]
 
 root_guardian:
@@ -877,6 +907,7 @@ arapaima:
   item: salmon
   rarity: rare
   length: [120, 360]
+  eat: haste 30
   place: [jungle]
 
 temple_idol_fish:
@@ -908,6 +939,7 @@ sand_loach:
   model: sandstone
   rarity: common
   length: [7, 21]
+  eat: haste 20
   place: [hot]
 
 cactus_puffer:
@@ -925,6 +957,7 @@ lungfish:
   item: cod
   rarity: uncommon
   length: [40, 130]
+  eat: water_breathing 60
   place: [hot]
 
 terracotta_tilapia:
@@ -942,6 +975,7 @@ mirage_carp:
   item: salmon
   rarity: rare
   length: [30, 96]
+  eat: speed 30
   place: [hot]
   time: day
   weather: clear
@@ -962,6 +996,7 @@ buried_sun:
   model: blaze_powder
   rarity: legendary
   length: [50, 170]
+  eat: fire_resistance 45
   place: [hot]
   time: day
   glint: true
@@ -1010,6 +1045,7 @@ hibernating_bass:
   item: salmon
   rarity: rare
   length: [40, 120]
+  eat: slowness 10
   place: [snow]
   time: night
 
@@ -1057,6 +1093,7 @@ hand_warmer_fish:
   item: tropical_fish
   rarity: rare
   length: [12, 34]
+  eat: fire_resistance 15
   place: [ice-hole]
 
 thawed_ancient:
@@ -1085,6 +1122,7 @@ cliff_goby:
   model: stone
   rarity: common
   length: [4, 14]
+  eat: jump_boost 20
   place: [mountain]
 
 cloud_trout:
@@ -1093,6 +1131,7 @@ cloud_trout:
   item: salmon
   rarity: uncommon
   length: [24, 76]
+  eat: slow_falling 25
   place: [mountain]
 
 goat_fish:
@@ -1102,6 +1141,7 @@ goat_fish:
   model: goat_horn
   rarity: uncommon
   length: [18, 56]
+  eat: jump_boost 30
   place: [mountain]
 
 echo_char:
@@ -1127,6 +1167,7 @@ sky_carp:
   item: salmon
   rarity: legendary
   length: [110, 330]
+  eat: slow_falling 60
   place: [mountain]
   glint: true
 
@@ -1139,6 +1180,7 @@ blind_tetra:
   item: cod
   rarity: common
   length: [4, 12]
+  eat: night_vision 30
   place: [cave]
 
 moss_loach:
@@ -1157,6 +1199,7 @@ glowberry_fish:
   model: glow_berries
   rarity: uncommon
   length: [6, 20]
+  eat: night_vision 45
   place: [cave]
 
 dripstone_gar:
@@ -1183,6 +1226,7 @@ amethyst_tang:
   model: amethyst_shard
   rarity: rare
   length: [14, 44]
+  eat: haste 40
   place: [cave]
 
 axolotl_dad:
@@ -1192,6 +1236,7 @@ axolotl_dad:
   model: axolotl_bucket
   rarity: rare
   length: [10, 30]
+  eat: regeneration 6
   place: [cave]
 
 sculk_lurker:
@@ -1201,6 +1246,7 @@ sculk_lurker:
   model: sculk
   rarity: legendary
   length: [60, 210]
+  eat: darkness 10
   place: [cave]
   glint: true
 
@@ -1221,6 +1267,7 @@ shade_carp:
   item: cod
   rarity: common
   length: [14, 44]
+  eat: invisibility 8
   place: [dark]
 
 resin_minnow:
@@ -1257,6 +1304,7 @@ eyeblossom_koi:
   model: open_eyeblossom
   rarity: rare
   length: [26, 82]
+  eat: night_vision 60
   place: [dark]
   time: night
 
@@ -1325,6 +1373,7 @@ upside_cod:
   item: cod
   rarity: uncommon
   length: [20, 70]
+  eat: slow_falling 12
   place: [odd]
 
 invisible_fish:
@@ -1334,6 +1383,7 @@ invisible_fish:
   model: light_gray_stained_glass_pane
   rarity: uncommon
   length: [10, 40]
+  eat: invisibility 20
   place: [odd]
 
 cardboard_fish:
@@ -1388,6 +1438,7 @@ developer_fish:
   model: command_block
   rarity: legendary
   length: [40, 130]
+  eat: levitation 3
   place: [odd]
   glint: true
 
@@ -1409,6 +1460,7 @@ pearl_goby:
   model: ender_pearl
   rarity: common
   length: [4, 15]
+  eat: speed 12
   place: [end]
 
 endstone_flounder:
@@ -1436,6 +1488,7 @@ shulker_bass:
   model: shulker_shell
   rarity: uncommon
   length: [20, 64]
+  eat: levitation 5
   place: [end]
 
 ender_oarfish:
@@ -1453,6 +1506,7 @@ elytra_ray:
   model: elytra
   rarity: rare
   length: [60, 190]
+  eat: slow_falling 45
   place: [end]
 
 dragon_fry:

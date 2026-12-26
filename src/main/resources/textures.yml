@@ -1,6 +1,6 @@
 # 由 dev/textures/build.py 產生
-url: https://raw.githubusercontent.com/laqian2/RandomFishing/c04c318b9e360a8e1c32c7d298a715692b5f9133/release/textures.zip
-sha1: "ddf8b90f3f9285cd3a4b34368927f12345975469"
+url: https://raw.githubusercontent.com/laqian2/RandomFishing/010dc140226dbdd7a1ecc8be3a0ae6309a142e51/release/textures.zip
+sha1: "52a8637359c336c1ceb08be9cc5e813de56c2379"
 fish:
   pebble_goby: cod
   drizzle_loach: cod
@@ -177,3 +177,8 @@ things:
   fish_book: written_book
   bottled_letter: paper
   opened_letter: paper
+  bait_storm: prismarine_crystals
+  bait_night: phantom_membrane
+  chum: clay_ball
+  seek_note: paper
+  sealed_bottle: glass_bottle
