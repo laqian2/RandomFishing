@@ -5,7 +5,9 @@ import org.bukkit.command.CommandSender;
 import org.bukkit.configuration.InvalidConfigurationException;
 import org.bukkit.configuration.file.YamlConfiguration;
 import org.bukkit.entity.Player;
+import org.bukkit.plugin.Plugin;
 
+import java.io.DataInputStream;
 import java.io.File;
 import java.io.IOException;
 import java.io.InputStream;
@@ -41,7 +43,10 @@ final class AutoUpdate {
     private HttpClient http;
     /** 有比較新的版本；沒有就是 null。 */
     private volatile Release found;
-    private volatile boolean ready, busy;
+    /** 已經下載好、等重開的版本。 */
+    private volatile String ready;
+    private volatile boolean busy;
+    private String told = "";
     private boolean complained;
 
     AutoUpdate(FishingPlugin plugin) { this.plugin = plugin; }
@@ -54,15 +59,38 @@ final class AutoUpdate {
 
     /** 定時檢查。 */
     void check() {
-        if (!mode().equals("off") && !ready) run(null, mode().equals("auto"));
+        if (!mode().equals("off")) run(null, mode().equals("auto"));
     }
 
+    /** 同系列的插件一起更新：叫每一個已安裝的檢查自己。後面有 only 就只管自己，也才不會互相叫個不停。 */
+    void all(CommandSender s, String[] args) {
+        if (args.length > 1 && args[1].equalsIgnoreCase("only")) {
+            now(s);
+            return;
+        }
+        s.sendMessage("§7" + Text.say("update-checking"));
+        now(s);
+        for (Plugin o : Bukkit.getPluginManager().getPlugins()) {
+            if (o == plugin || !o.isEnabled() || !o.getName().startsWith("Random") || !o.getDescription().getAuthors().contains("qian2")) continue;
+            for (String c : o.getDescription().getCommands().keySet()) {
+                try {
+                    Bukkit.dispatchCommand(s, o.getName().toLowerCase(java.util.Locale.ROOT) + ":" + c + " update only");
+                } catch (RuntimeException e) {
+                    // 別人出錯，不影響其他的
+                    plugin.getLogger().warning(o.getName() + ": " + e);
+                }
+                break;
+            }
+        }
+    }
+
+    /** 好幾個插件一起回報，前面要寫是誰。 */
+    private void say(CommandSender to, String key, Object... detail) { to.sendMessage("§f" + plugin.getName() + "　§7" + Text.say(key, detail)); }
+
     /** 管理員打 /fishing update：馬上檢查，有新版就下載。 */
-    void now(CommandSender s) {
-        if (ready) Text.send(s, "update-ready", found.version);
-        else if (busy) Text.send(s, "update-busy");
+    private void now(CommandSender s) {
+        if (busy) say(s, "update-busy");
         else {
-            Text.send(s, "update-checking");
             run(s, true);
         }
     }
@@ -71,7 +99,7 @@ final class AutoUpdate {
     void greet(Player p) {
         Release r = found;
         if (r == null || mode().equals("off") || !p.hasPermission("fishing.admin")) return;
-        Text.send(p, ready ? "update-ready" : "update-found", r.version);
+        say(p, r.version.equals(ready) ? "update-ready" : "update-found", r.version);
         for (String n : r.notes) p.sendMessage("§7- " + n);
     }
 
@@ -88,17 +116,22 @@ final class AutoUpdate {
                     detail = plugin.getDescription().getVersion();
                 } else if (newer(r.needs, Bukkit.getBukkitVersion())) {
                     key = "update-server-old";
-                    detail = r.needs;
+                    detail = "Minecraft " + r.needs;
                 } else {
                     found = r;
                     detail = r.version;
                     key = "update-found";
-                    if (download) {
+                    // 下載後還沒重開又出更新的版本，就再抓一次
+                    if (download && !r.version.equals(ready)) {
                         fetch(r);
-                        ready = true;
-                        key = "update-ready";
+                        ready = r.version;
                     }
+                    if (r.version.equals(ready)) key = "update-ready";
                 }
+            } catch (TooOld e) {
+                found = null;
+                key = "update-server-old";
+                detail = e.getMessage();
             } catch (IOException | InvalidConfigurationException | RuntimeException e) {
                 key = "update-failed";
                 detail = String.valueOf(e.getMessage());
@@ -117,10 +150,13 @@ final class AutoUpdate {
     private void tell(CommandSender s, String key, String detail) {
         boolean news = key.equals("update-found") || key.equals("update-ready");
         if (s != null) {
-            Text.send(s, key, detail);
+            say(s, key, detail);
             if (news) for (String n : found.notes) s.sendMessage("§7- " + n);
         }
+        // 每天檢查到同一版，不用一直講
+        if (news && s == null && (key + detail).equals(told)) return;
         if (news) {
+            told = key + detail;
             plugin.getLogger().info(Text.say(key, detail));
             if (s == null) for (Player p : Bukkit.getOnlinePlayers()) greet(p);
         } else if (s == null && !key.equals("update-latest") && !complained) {
@@ -154,6 +190,7 @@ final class AutoUpdate {
                 if (f.getEntry("plugin.yml") == null) throw new IOException("not a plugin");
                 YamlConfiguration y = YamlConfiguration.loadConfiguration(new InputStreamReader(f.getInputStream(f.getEntry("plugin.yml")), StandardCharsets.UTF_8));
                 if (!plugin.getName().equals(y.getString("name")) || !r.version.equals(y.getString("version"))) throw new IOException("wrong plugin or version");
+                fits(f, y);
             }
             File folder = Bukkit.getUpdateFolderFile();
             if (Bukkit.getUpdateFolder().isEmpty()) throw new IOException("the update folder is turned off in bukkit.yml");
@@ -162,6 +199,25 @@ final class AutoUpdate {
             Files.move(temp, folder.toPath().resolve(plugin.file().getName()), StandardCopyOption.REPLACE_EXISTING);
         } finally {
             Files.deleteIfExists(temp);
+        }
+    }
+
+    /** 這台伺服器跑不動的新版。 */
+    private static final class TooOld extends IOException {
+        TooOld(String needs) { super(needs); }
+    }
+
+    /** version.yml 寫錯了也擋得住：直接看 jar 需要的 Minecraft 和 Java。不合就留在現在的版本。 */
+    private static void fits(JarFile f, YamlConfiguration y) throws IOException {
+        String api = y.getString("api-version", "0");
+        if (newer(api, Bukkit.getBukkitVersion())) throw new TooOld("Minecraft " + api);
+        java.util.zip.ZipEntry main = f.getEntry(y.getString("main", "").replace('.', '/') + ".class");
+        if (main == null) throw new IOException("not a plugin");
+        try (DataInputStream in = new DataInputStream(f.getInputStream(main))) {
+            in.skipNBytes(6);
+            // class 檔的第 7、8 個位元組，65 是 Java 21
+            int java = in.readUnsignedShort() - 44;
+            if (java > Runtime.version().feature()) throw new TooOld("Java " + java);
         }
     }
 

@@ -21,17 +21,36 @@
 # zh_tw 中文   en_us English
 language: zh_tw
 
-# 每一竿是這些東西的機率（%），剩下的都是原版漁獲（預設大約七成）
-# Chance (%) that a cast is one of these. The rest, about 70% by default, are vanilla catches
+# 在遊戲裡打 /fishing chance 也能看、能改，馬上生效
+# Or type /fishing chance in game to see and change these right away
+# 每一竿是這些東西的機率（%），剩下的都是原版漁獲（預設大約六成五）
+# Chance (%) that a cast is one of these. The rest, about 65% by default, are vanilla catches
 chance:
-  # 特殊魚  Special fish
-  fish: 20
+  # 特殊魚，25 大約 4 竿一條  Special fish, 25 is about 1 in 4 casts
+  fish: 25
   # 威脅：怪物、TNT……  Threats: monsters, TNT...
   threat: 5
   # 驚喜：瓶中信、魚群……  Surprises: letters, fish schools...
   surprise: 5
   # 離譜：一群苦力怕、超大河豚……  Absurd: a crowd of creepers, a giant pufferfish...
   absurd: 0.6
+
+# 釣到特殊魚時，各稀有度佔幾 %。想指定哪一種就把 auto 改成數字，其他的會照原本的比例分剩下的
+# Share (%) of each rarity among special fish. Replace auto with a number to set one, and the rest split what is left as usual
+# 全部 auto 時  With all on auto:  69.5 / 21.8 / 7 / 1.2 / 0.5
+# 例 Example:  legendary: 5
+rarity-percent:
+  # 普通  Common
+  common: auto
+  # 少見  Uncommon
+  uncommon: auto
+  # 稀有  Rare
+  rare: auto
+  # 傳說  Legendary
+  legendary: auto
+  # 神話，只在條件都對時才有  Mythic, only while its conditions hold
+  mythic: auto
+
 
 # 威脅多痛  How much threats hurt
 # 0 不會受傷   1 普通，全套頂裝大多活得下來   2 兩倍痛

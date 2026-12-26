@@ -115,14 +115,14 @@ final class Anglers implements Listener {
                 case THREAT -> "threat";
                 case SURPRISE -> "surprise";
             };
-            double chance = plugin.settings().getDouble("chance." + key, 5) * times(bait, key);
+            double chance = plugin.odds.cast(key) * times(bait, key);
             if (roll < chance) {
                 Happening h = plugin.happens(k, at, rng);
                 return h == null ? nothing : new Plan(hook, null, 0, false, h, baitKind(p));
             }
             roll -= chance;
         }
-        if (roll >= plugin.settings().getDouble("chance.fish", 20) * times(bait, "fish")) return nothing;
+        if (roll >= plugin.odds.cast("fish") * times(bait, "fish")) return nothing;
         Fish f = plugin.fishHere(at, null, times(bait, "rare"), true);
         return f == null ? nothing : bite(p, hook, f, bait);
     }

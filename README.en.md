@@ -12,7 +12,7 @@ The pictures show Traditional Chinese. The in-game text comes in English too.
 
 Fishing brings up more than fish: rare species, a letter, a crowd of creepers, or one very large cow.
 
-Everything from vanilla fishing can still be caught. About 70% of casts are plain vanilla catches with the usual odds. Players install nothing, and your catches can still be eaten and cooked if the plugin is removed. Your world is not affected.
+Everything from vanilla fishing can still be caught. About 65% of casts are plain vanilla catches with the usual odds. Players install nothing, and your catches can still be eaten and cooked if the plugin is removed. Your world is not affected.
 
 ## Features
 
@@ -84,7 +84,7 @@ The default language is Traditional Chinese. For English, set `language: en_us` 
 
 ## Updating
 
-Admins are told when a new version comes out. Type `/fishing update` to download it, then restart the server. Settings update themselves and keep your changes.
+Admins are told when a new version comes out. Type `/fishing update` to download it, then restart the server. Your other Random plugins are updated too, and nothing is downloaded that this server is too old to run. Settings update themselves and keep your changes.
 
 For fully automatic downloads, set `updates: auto` in `config.yml`. Set it to `off` to never check. Checking only contacts GitHub and sends nothing about your server.
 
@@ -113,8 +113,9 @@ For admins (permission `fishing.admin`, ops by default):
 | `/fishing test <event>` | Make something happen now. Press Tab to choose |
 | `/fishing next <fish or event>` | Pick what your next cast brings up |
 | `/fishing give <item> [count]` | Get fish, bait or items |
+| `/fishing chance [name] [%]` | See and change the odds, `default` resets |
 | `/fishing textures <on\|off>` | Turn the fish textures on or off |
-| `/fishing update` | Check for and download a new version |
+| `/fishing update` | Check for and download new versions of every Random plugin. Add `only` for just this one |
 | `/fishing reload` | Reload the settings files |
 
 Type `test`, `next` or `give` with nothing after it to pick from a list.
@@ -123,7 +124,7 @@ Remove the `fishing.use` permission from anyone who should only get vanilla catc
 
 ## Settings
 
-- `config.yml`: chances, damage and switches, enough for most servers
+- `config.yml`: chances, the % of each rarity, damage and switches, enough for most servers
 - `fish.yml`, `events.yml`, `trades.yml`: add your own fish, events and trades
 - `advanced.yml`: places, bait, letters, book rewards and texts
 

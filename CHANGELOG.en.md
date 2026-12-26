@@ -2,6 +2,16 @@
 
 [繁體中文](CHANGELOG.md) | **English**
 
+## 1.11.0
+
+- More special fish: about 1 in 4 casts, up from 1 in 5. Threats, surprises, absurd catches and the split between rarities are unchanged. Vanilla catches go from about 70% to 65%
+- New `/fishing chance`: see the current and default odds, and click a line to change it right away. `/fishing chance default` resets everything
+- New `rarity-percent` in `config.yml`: set the share of any rarity among special fish. The ones you leave alone split the rest as usual
+- Odds you changed yourself are kept
+- `/fishing update` now checks and downloads every installed Random plugin at once. `/fishing update only` does just this one
+- Before a download is used, the Minecraft and Java it needs are checked. If this server is too old, the current version stays and you are told what is missing
+- If an even newer version comes out before you restart, that one is downloaded instead
+
 ## 1.10.1
 
 - `/fishing help` now ends with a GitHub line. Click it to open this page

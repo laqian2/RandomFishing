@@ -1,7 +1,7 @@
 # 插件靠這個檔案知道有沒有新版｜The plugin reads this to find new versions
-version: '1.10.1'
+version: '1.11.0'
 needs: '26.3'
-sha256: 6e2ecf3c41d4873ce4884c9a3a68142ea85a2bf0ab43361e53ca1647fa6eea59
+sha256: 2ae9fbf1430df828f4cff52dea74c576fa9ec46556532c13c7fe569cead1fbfa
 notes:
-  zh: ["材質包有自己的圖標了", "/fishing help 最下面可以點開 GitHub 頁面"]
-  en: ["The texture pack has its own icon", "/fishing help now has a link to the GitHub page"]
+  zh: ["特殊魚變多，大約 4 竿一條", "/fishing chance 看機率、改機率", "/fishing update 一次更新所有已安裝的 Random 系列", "不會下載這台伺服器跑不動的版本"]
+  en: ["More special fish, about 1 in 4 casts", "/fishing chance shows and changes the odds", "/fishing update now covers every installed Random plugin", "Never downloads a version this server cannot run"]

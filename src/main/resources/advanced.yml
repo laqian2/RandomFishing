@@ -70,14 +70,14 @@ places:
 local-bonus: 3
 
 
-# 特殊魚各稀有度的權重。先抽稀有度，再抽這裡釣得到的魚
-# Rarity weights for special fish. Rarity is rolled first, then a fish that lives here
+# 特殊魚各稀有度的比例。想直接指定 %，改 config.yml 的 rarity-percent 就好。先抽稀有度，再抽這裡釣得到的魚
+# Rarity weights for special fish. To set an exact %, use rarity-percent in config.yml. Rarity is rolled first, then a fish that lives here
 rarity:
   common: 70
   uncommon: 22
   rare: 7
   legendary: 1.2
-  mythic: 0.5                # 條件都對的時候大約 1000 竿一條｜About 1 in 1000 casts while its conditions hold
+  mythic: 0.5                # 條件都對的時候大約 800 竿一條｜About 1 in 800 casts while its conditions hold
 
 # 體長超過這個比例算「大魚」：會寫上長度，可以直接拿給魚販。0.7 大約每 7 條有 1 條
 # Above this share of its size range a fish counts as big: it shows its length and can be handed to the fishmonger. 0.7 is about 1 in 7
@@ -295,11 +295,27 @@ messages:
   guide-test: "挑一件奇遇，馬上發生 | Pick an encounter to happen now"
   guide-next: "挑你下一竿釣到什麼 | Pick what your next cast brings up"
   guide-give: "拿魚、魚餌、鱗片 | Get fish, bait and scales"
+  guide-chance: "看機率、改機率 | See and change the odds"
   guide-textures: "魚的材質包，後面加 on 或 off | Fish textures, add on or off"
   guide-reload: "改完設定檔後重新載入 | Reload after editing the settings files"
-  guide-update: "下載新版，重開伺服器換上 | Download a new version, used after a restart"
+  guide-update: "下載新版，Random 系列一起，重開伺服器換上 | Download new versions of every Random plugin, used after a restart"
   guide-github: "說明、更新內容、回報問題（點一下打開） | Guide, changes and bug reports (click to open)"
   guide-fish: "特殊魚 | Special fish"
+  chance-casts: "每一竿釣到什麼 | What each cast brings up"
+  chance-how: "點一行，補上數字 | Click a line, then type a number"
+  chance-fish: "特殊魚 | Special fish"
+  chance-threat: "威脅 | Threats"
+  chance-surprise: "驚喜 | Surprises"
+  chance-absurd: "離譜 | Absurd"
+  chance-vanilla: "原版漁獲 | Vanilla catches"
+  chance-rarity: "特殊魚裡的稀有度 | Rarity among special fish"
+  chance-every: "約 %s 竿一次 | about 1 in %s casts"
+  chance-never: "不會出現 | never"
+  chance-usual: "預設 %s%% | default %s%%"
+  chance-reset: "全部改回預設 | Set everything back to default"
+  chance-bad: "要寫 0 到 100 的數字，或 default 改回預設 | Use a number from 0 to 100, or default"
+  chance-over: "加起來不能超過 100%%，這一項最多 %s%% | The total cannot pass 100%%. This one can be %s%% at most"
+  chance-broken: "config.yml 格式有錯，沒有改。先看後台修好它 | config.yml is not valid, so nothing changed. See the console"
   give-none: "沒有這樣東西 | No such item"
   guide-bait: "魚餌 | Bait"
   guide-scale: "深海鱗片 | Deep-Sea Scales"
@@ -310,7 +326,7 @@ messages:
   update-latest: "已經是最新版 %s | You have the latest version, %s"
   update-checking: "正在檢查新版…… | Checking for a new version..."
   update-busy: "正在下載，等一下 | Already downloading, please wait"
-  update-server-old: "有新版，但需要 Minecraft %s 以上的伺服器 | There is a new version, but it needs a Minecraft %s server or later"
+  update-server-old: "有新版，但這台伺服器太舊，需要 %s 以上 | There is a new version, but this server is too old. It needs %s or later"
   update-failed: "沒辦法檢查或下載新版，現在的版本照常運作（%s） | Could not check for or download a new version. The current one keeps working (%s)"
   textures-ask: "每條特殊魚都有自己的樣子。按「否」也能玩，只是看到原版的魚 | Gives every special fish its own look. You can still play without it"
   textures-on: "材質包開著，玩家進來會問一次。關掉打 /fishing textures off | Textures are on, players are asked as they join. /fishing textures off to turn off"

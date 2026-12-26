@@ -21,7 +21,7 @@ import static me.danny.fishing.Text.say;
 final class Guide {
     /** 指令、說明文字的代號。 */
     private static final String[][] EVERYONE = {{"", "book"}, {" here", "here"}, {" top", "top"}, {" book events", "met"}};
-    private static final String[][] ADMIN = {{" test", "test"}, {" next", "next"}, {" give", "give"}, {" textures", "textures"}, {" reload", "reload"}, {" update", "update"}};
+    private static final String[][] ADMIN = {{" test", "test"}, {" next", "next"}, {" give", "give"}, {" chance", "chance"}, {" textures", "textures"}, {" reload", "reload"}, {" update", "update"}};
     private static final String TITLE = "#F2EFE6", LINK = "#A9C7D8", PLAIN = "#DAD7CE", SOFT = "#8F8C84";
     /** 聊天背景是深色的，所以比圖鑑裡的亮。 */
     private static final Map<Fish.Rarity, String> SHADE = Map.of(Fish.Rarity.COMMON, PLAIN, Fish.Rarity.UNCOMMON, "#DCC98A", Fish.Rarity.RARE, "#8FC0CC", Fish.Rarity.LEGENDARY, "#C9A3C7", Fish.Rarity.MYTHIC, "#CB9494");
@@ -118,6 +118,33 @@ final class Guide {
         send(p, link(text("← " + say("guide-" + topic), LINK), "/fishing " + topic, ""));
     }
 
+    // ==================== 機率 ====================
+
+    /** 現在的機率和預設值。點一行，指令會先打好在輸入列，補上數字就行。 */
+    void odds(CommandSender to) {
+        Odds o = plugin.odds;
+        to.sendMessage("");
+        TextComponent head = text(say("chance-casts"), TITLE);
+        if (to instanceof Player) head.addExtra(text("　" + say("chance-how"), SOFT));
+        send(to, head);
+        for (String k : Odds.CASTS) odds(to, k, say("chance-" + k), PLAIN, o.cast(k), o.usual(k), o.cast(k));
+        TextComponent rest = text(say("chance-vanilla"), SOFT);
+        rest.addExtra(text("　" + Odds.show(o.vanilla()) + "%", SOFT));
+        send(to, rest);
+        send(to, text(say("chance-rarity"), TITLE));
+        for (Fish.Rarity r : Fish.Rarity.values()) odds(to, r.key(), say("rarity-" + r.key()), SHADE.get(r), o.rarity(r), o.usual(r), o.rarity(r) * o.cast("fish") / 100);
+        send(to, fill(text(say("chance-reset"), LINK), "/fishing chance default", ""));
+    }
+
+    private static void odds(CommandSender to, String key, String name, String shade, double now, double usual, double cast) {
+        TextComponent line = text(name, shade);
+        line.addExtra(text("　" + Odds.show(now) + "%", TITLE));
+        String more = cast <= 0 ? say("chance-never") : say("chance-every", Odds.every(cast));
+        if (!Odds.show(now).equals(Odds.show(usual))) more += "　" + say("chance-usual", Odds.show(usual));
+        line.addExtra(text("　" + more, SOFT));
+        send(to, fill(line, "/fishing chance " + key + " ", say("chance-usual", Odds.show(usual))));
+    }
+
     // ==================== 組件 ====================
 
     /** 「標題　甲・乙・丙」，每個都能點。 */
@@ -138,6 +165,13 @@ final class Guide {
 
     private static TextComponent link(TextComponent t, String command, String about) {
         t.setClickEvent(new ClickEvent(ClickEvent.Action.RUN_COMMAND, command));
+        t.setHoverEvent(new HoverEvent(HoverEvent.Action.SHOW_TEXT, new Text(about.isEmpty() ? command : about + "\n§8" + command)));
+        return t;
+    }
+
+    /** 只把指令打進輸入列，不會馬上執行。 */
+    private static TextComponent fill(TextComponent t, String command, String about) {
+        t.setClickEvent(new ClickEvent(ClickEvent.Action.SUGGEST_COMMAND, command));
         t.setHoverEvent(new HoverEvent(HoverEvent.Action.SHOW_TEXT, new Text(about.isEmpty() ? command : about + "\n§8" + command)));
         return t;
     }

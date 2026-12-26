@@ -58,6 +58,7 @@ public final class FishingPlugin extends JavaPlugin implements Listener {
     Stall stall;
     Shop shop;
     Fisherman fisherman;
+    Odds odds;
     /** data.yml 有東西要存。 */
     volatile boolean changed;
     private final Object saving = new Object();
@@ -75,6 +76,7 @@ public final class FishingPlugin extends JavaPlugin implements Listener {
     public void onEnable() {
         data = YamlConfiguration.loadConfiguration(dataFile());
         looks = new Looks(this);
+        odds = new Odds(this);
         items = new Items(this, rng);
         actions = new Actions(this, rng);
         beasts = new Beasts(this);
@@ -187,6 +189,7 @@ public final class FishingPlugin extends JavaPlugin implements Listener {
             }
         }
         settings = all;
+        reodds();
         Text.load(settings.getString("language", "zh_tw"), settings.getConfigurationSection("messages"));
         trades = read("trades.yml");
         places.clear();
@@ -208,6 +211,9 @@ public final class FishingPlugin extends JavaPlugin implements Listener {
         fisherman.clear();
         updates.report();
     }
+
+    /** 設定裡的機率變了，重新算好放著。 */
+    void reodds() { odds.load(builtIn("config.yml")); }
 
     private interface Part { void read(String id, ConfigurationSection s); }
 
@@ -246,11 +252,17 @@ public final class FishingPlugin extends JavaPlugin implements Listener {
         for (Fish f : fish.values()) if ((at == null || f.lives(at)) && (only == null || f.rarity() == only) && (mythic || f.rarity() != Fish.Rarity.MYTHIC)) pool.add(f);
         if (pool.isEmpty()) return null;
         // 先抽稀有度，再抽魚，這樣某地魚種多寡不會影響稀有度的機率
-        double[] w = new double[Fish.Rarity.values().length];
-        for (Fish f : pool) w[f.rarity().ordinal()] = settings.getDouble("rarity." + f.rarity().key(), 1) * (f.rarity() == Fish.Rarity.COMMON ? 1 : luck);
-        if (java.util.Arrays.stream(w).sum() <= 0) return null;
-        Fish.Rarity r = Fish.Rarity.values()[pick(w, rng)];
-        List<Fish> same = pool.stream().filter(f -> f.rarity() == r).toList();
+        Fish.Rarity r = only;
+        if (r == null) {
+            boolean[] here = new boolean[Fish.Rarity.values().length];
+            for (Fish f : pool) here[f.rarity().ordinal()] = true;
+            double[] w = odds.split(here);
+            for (int i = 0; i < w.length; i++) if (i != Fish.Rarity.COMMON.ordinal()) w[i] *= luck;
+            if (java.util.Arrays.stream(w).sum() <= 0) return null;
+            r = Fish.Rarity.values()[pick(w, rng)];
+        }
+        Fish.Rarity rarity = r;
+        List<Fish> same = pool.stream().filter(f -> f.rarity() == rarity).toList();
         if (same.isEmpty()) return null;
         // 當地的魚優先，不然走到哪都是同一批
         double here = at == null ? 1 : settings.getDouble("local-bonus", 3);
@@ -338,7 +350,11 @@ public final class FishingPlugin extends JavaPlugin implements Listener {
                 got.forEach(i -> hand(p, i));
             }
             case "update" -> {
-                if (admin) updater.now(s);
+                if (admin) updater.all(s, args);
+                else Text.send(s, "no-permission");
+            }
+            case "chance" -> {
+                if (admin) odds.command(s, args);
                 else Text.send(s, "no-permission");
             }
             case "textures" -> {
@@ -377,9 +393,13 @@ public final class FishingPlugin extends JavaPlugin implements Listener {
         List<String> out = new ArrayList<>();
         if (args.length == 1) {
             out.addAll(List.of("here", "top", "help"));
-            if (admin) out.addAll(List.of("test", "next", "give", "textures", "update", "reload"));
+            if (admin) out.addAll(List.of("test", "next", "give", "chance", "textures", "update", "reload"));
         } else if (args.length == 2 && admin) {
             if (args[0].equalsIgnoreCase("textures")) out.addAll(List.of("on", "off"));
+            if (args[0].equalsIgnoreCase("chance")) {
+                out.addAll(Odds.names());
+                out.add("default");
+            }
             if (args[0].equalsIgnoreCase("test")) out.addAll(happenings.keySet());
             if (args[0].equalsIgnoreCase("next")) {
                 out.addAll(fish.keySet());
@@ -392,6 +412,7 @@ public final class FishingPlugin extends JavaPlugin implements Listener {
                 if (b != null) for (String k : b.getKeys(false)) out.add("bait:" + k);
             }
         } else if (args.length == 3 && admin && args[0].equalsIgnoreCase("give") && fish.containsKey(args[1])) out.add("big");
+        else if (args.length == 3 && admin && args[0].equalsIgnoreCase("chance") && Odds.names().contains(args[1].toLowerCase(Locale.ROOT))) out.add("default");
         String typed = args[args.length - 1].toLowerCase(Locale.ROOT);
         out.removeIf(o -> !o.startsWith(typed));
         return out;

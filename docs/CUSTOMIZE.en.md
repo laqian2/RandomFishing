@@ -10,13 +10,15 @@ Texts are written "Chinese | English" and `language` in `config.yml` picks a sid
 
 | What | Where |
 | --- | --- |
-| Chances, damage, switches | `config.yml` |
+| Chances | `/fishing chance`, or `config.yml` → `chance` |
+| Damage, switches | `config.yml` |
 | Fish names, sizes, places | `fish.yml` |
 | Threats, surprises, absurdities | `events.yml` |
 | What the fishmonger trades | `trades.yml` |
 | Places and book chapters | `advanced.yml` → `places` |
 | Bait, letters, book rewards | `advanced.yml` |
-| Rarity odds, mob limits | `advanced.yml` |
+| The % of each rarity | `/fishing chance`, or `config.yml` → `rarity-percent` |
+| Mob limits | `advanced.yml` |
 | Chat messages | `advanced.yml` → `messages` |
 
 A broken entry is skipped and the console says which one and why. Add `enabled: false` to turn one off.

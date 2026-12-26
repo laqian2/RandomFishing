@@ -10,13 +10,15 @@
 
 | 想改什麼 | 去哪裡 |
 | --- | --- |
-| 機率、傷害、開關 | `config.yml` |
+| 機率 | `/fishing chance`，或 `config.yml` → `chance` |
+| 傷害、開關 | `config.yml` |
 | 魚的名字、大小、哪裡釣 | `fish.yml` |
 | 威脅、驚喜、離譜 | `events.yml` |
 | 魚販換什麼 | `trades.yml` |
 | 地點和圖鑑章節 | `advanced.yml` → `places` |
 | 魚餌、瓶中信、圖鑑獎勵 | `advanced.yml` |
-| 稀有度機率、怪物數量上限 | `advanced.yml` |
+| 各稀有度佔幾 % | `/fishing chance`，或 `config.yml` → `rarity-percent` |
+| 怪物數量上限 | `advanced.yml` |
 | 聊天文字 | `advanced.yml` → `messages` |
 
 寫壞的一項只會被略過，後台會告訴你是哪一個、哪裡錯。不想要的加 `enabled: false`。

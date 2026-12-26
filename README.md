@@ -10,7 +10,7 @@ Minecraft 伺服器插件，支援 Paper、Spigot 26.3
 
 釣魚會釣到更多東西：特別的魚、一封信、一群苦力怕，或是一頭很大的牛。
 
-原版釣得到的東西都還釣得到，大約七成的竿就是原版漁獲，機率也沒改。玩家不用裝任何東西。拔掉插件後，釣到的魚照樣能吃能烤，存檔不受影響。
+原版釣得到的東西都還釣得到，大約六成五的竿就是原版漁獲，機率也沒改。玩家不用裝任何東西。拔掉插件後，釣到的魚照樣能吃能烤，存檔不受影響。
 
 ## 特色
 
@@ -82,7 +82,7 @@ Minecraft 伺服器插件，支援 Paper、Spigot 26.3
 
 ## 更新
 
-有新版時會通知管理員。打 `/fishing update` 下載，重開伺服器就會換上。設定檔會自動更新，你改過的地方會保留。
+有新版時會通知管理員。打 `/fishing update` 下載，重開伺服器就會換上，其他 Random 系列也會一起更新。伺服器版本太舊時不會下載。設定檔會自動更新，你改過的地方會保留。
 
 想全自動就把 `config.yml` 的 `updates` 改成 `auto`，不想連網檢查就改成 `off`。檢查時只會連到 GitHub，不會傳送伺服器的資料。
 
@@ -111,8 +111,9 @@ Minecraft 伺服器插件，支援 Paper、Spigot 26.3
 | `/fishing test <事件>` | 馬上發生一件事，按 Tab 可以選 |
 | `/fishing next <魚或事件>` | 指定你下一竿釣到什麼 |
 | `/fishing give <東西> [數量]` | 拿魚、魚餌或物品 |
+| `/fishing chance [名稱] [%]` | 看機率、改機率，寫 `default` 改回預設 |
 | `/fishing textures <on\|off>` | 打開或關掉魚的材質包 |
-| `/fishing update` | 檢查並下載新版 |
+| `/fishing update` | 檢查並下載新版，其他 Random 系列一起。只更新這個就加 `only` |
 | `/fishing reload` | 重新載入設定檔 |
 
 `test`、`next`、`give` 後面不寫東西，會在聊天列出全部選項，點名字就好。
@@ -121,7 +122,7 @@ Minecraft 伺服器插件，支援 Paper、Spigot 26.3
 
 ## 設定檔
 
-- `config.yml`：機率、傷害、開關，看這個就夠了
+- `config.yml`：機率、各稀有度的 %、傷害、開關，看這個就夠了
 - `fish.yml`、`events.yml`、`trades.yml`：魚、奇遇、魚販，照格式就能加自己的
 - `advanced.yml`：地點、魚餌、瓶中信、圖鑑獎勵、文字
 
