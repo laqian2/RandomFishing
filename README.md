@@ -117,8 +117,6 @@ Minecraft 伺服器插件，支援 Paper、Spigot 26.3
 
 `test`、`next`、`give` 後面不寫東西，會在聊天列出全部選項，點名字就好。
 
-![指令說明](docs/commands.png)
-
 不想讓某些人釣到這些東西，就拿掉他們的 `fishing.use` 權限。
 
 ## 設定檔

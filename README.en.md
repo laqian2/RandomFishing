@@ -119,8 +119,6 @@ For admins (permission `fishing.admin`, ops by default):
 
 Type `test`, `next` or `give` with nothing after it to pick from a list.
 
-![Commands](docs/commands.png)
-
 Remove the `fishing.use` permission from anyone who should only get vanilla catches.
 
 ## Settings
