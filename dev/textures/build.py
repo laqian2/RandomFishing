@@ -2,7 +2,7 @@
 Builds the resource pack: python3 build.py <checkout of misode/mcmeta, tag 26.3-assets>"""
 import sys, os, json, io, zipfile, hashlib, yaml
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.join(HERE, '..', '..'); sys.path.insert(0, HERE)
-import a1, a2, a3
+import a1, a2, a3, a4
 from common import R, img
 fish = yaml.safe_load(open(ROOT + '/src/main/resources/fish.yml', encoding='utf-8'))
 extra = set(R) - set(fish); assert not extra, extra
@@ -23,4 +23,10 @@ for b, ks in bases.items():
 out = ROOT + '/release/textures.zip'
 with zipfile.ZipFile(out, 'w', zipfile.ZIP_DEFLATED, compresslevel=9) as z:
     for n in sorted(files): z.writestr(zipfile.ZipInfo(n, (2026, 1, 1, 0, 0, 0)), files[n], zipfile.ZIP_DEFLATED)
+sha = hashlib.sha1(open(out, 'rb').read()).hexdigest()
+# 網址用 commit 編號，內容永遠不變。先推材質包，再把那次的編號當第二個參數跑一次
+url = f'https://raw.githubusercontent.com/laqian2/RandomFishing/{sys.argv[2]}/release/textures.zip' if len(sys.argv) > 2 else ''
+if url:
+    with open(ROOT + '/src/main/resources/textures.yml', 'w', encoding='utf-8') as t:
+        t.write(f'# 由 dev/textures/build.py 產生\nurl: {url}\nsha1: "{sha}"\nfish:\n' + ''.join(f'  {k}: {b}\n' for b, ks in bases.items() for k in ks))
 print(len(bases), 'items', len(R), 'fish', os.path.getsize(out), 'bytes', hashlib.sha1(open(out, 'rb').read()).hexdigest())
