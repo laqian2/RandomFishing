@@ -206,7 +206,7 @@ Only from a small hole in the ice.
 
 ### High places (8)
 
-Only in water at Y 180 or above with open sky, on sky islands or mountain tops.
+Only in water on floating islands, or at Y 180 and above, with open sky.
 
 | Name | Rarity | cm | Where | ID |
 | --- | --- | --- | --- | --- |

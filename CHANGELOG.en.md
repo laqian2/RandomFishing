@@ -2,6 +2,10 @@
 
 [繁體中文](CHANGELOG.md) | **English**
 
+## 1.22.0
+
+- Ponds on floating islands now have the high altitude fish too, even below Y 180. `high-above` in `advanced.yml` is how far above the ground an island must be, 30 by default
+
 ## 1.21.1
 
 - Textures: 113 fish touched up and centred. Eyes that sat on the outline are moved in, gaps in the outlines are closed, and loaches are redrawn

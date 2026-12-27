@@ -72,7 +72,7 @@ places:
     biomes: [volcanic_crater, ".*lava.*"]
 ```
 
-Add `ice-hole: true` to a place and it only counts in small holes in the ice. `high-up: true` only counts in high places, above `high-from` in `advanced.yml` (180 by default).
+Add `ice-hole: true` to a place and it only counts in small holes in the ice. `high-up: true` only counts in high places, above `high-from` in `advanced.yml` (Y 180 by default), or on a floating island `high-above` blocks over the ground (30 by default).
 
 For a one-off spot, `where: [desert]` works too, with `hint` for the text.
 

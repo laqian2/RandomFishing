@@ -72,7 +72,7 @@ places:
     biomes: [volcanic_crater, ".*lava.*"]
 ```
 
-地點加上 `ice-hole: true`，就變成只在冰上的小洞才算；`high-up: true` 是只在高空才算，多高由 `advanced.yml` 的 `high-from` 決定（預設 180）。
+地點加上 `ice-hole: true`，就變成只在冰上的小洞才算；`high-up: true` 是只在高空才算，`advanced.yml` 的 `high-from` 決定多高（預設 Y 180），`high-above` 決定空島離地多高就算（預設 30 格）。
 
 只有一種魚要特別的地方，也可以直接寫 `where: [desert]`，提示用 `hint` 寫。
 

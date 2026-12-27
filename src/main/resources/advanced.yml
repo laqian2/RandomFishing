@@ -50,7 +50,7 @@ places:
     ice-hole: true             # 只在冰上敲的小洞｜Only in small holes in the ice
   high:
     name: "高空 | High places"
-    high-up: true              # 只在 high-from 以上、看得到天的水裡｜Only in water above high-from with open sky
+    high-up: true              # 只在高空、看得到天的水裡｜Only in high water with open sky
   mountain:
     name: "高山 | Mountains"
     biomes: [".*_peaks", ".*slopes", windswept_hills, windswept_gravelly_hills, meadow]
@@ -77,6 +77,8 @@ places:
 
 # 多高算高空（Y）｜How high counts as a high place (Y)
 high-from: 180
+# 空島不用到那麼高，離地這麼多格就算｜On a floating island, this many blocks above the ground is enough
+high-above: 30
 
 # 當地的魚比到處都有的魚容易釣到幾倍｜How much more often local fish bite than ones found anywhere
 local-bonus: 3

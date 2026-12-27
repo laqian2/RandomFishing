@@ -79,8 +79,8 @@ open-water-only: true
 # Ice fishing: small holes in the ice count too, and some fish live only there. Needs water two blocks deep and nothing above
 ice-fishing: true
 
-# 高空的魚：Y 180 以上、看得到天的水裡，有只住在天上的魚。空島上的小池子也行，3×3、兩格深就夠
-# Fish of the high places: water at Y 180 or above with open sky has fish found nowhere else. A small pool on a sky island will do, 3×3 and two deep
+# 高空的魚：空島上，或 Y 180 以上、看得到天的水裡，有只住在天上的魚。小池子就行，3×3、兩格深就夠
+# Fish of the high places: water on a floating island, or at Y 180 and above, with open sky has fish found nowhere else. A small pool will do, 3×3 and two deep
 high-fishing: true
 
 # ---- 異界釣魚 Fishing in other dimensions ----

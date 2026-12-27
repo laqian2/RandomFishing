@@ -1,5 +1,6 @@
 package me.qian2.fishing;
 
+import me.qian2.shared.Sky;
 import org.bukkit.Location;
 import org.bukkit.Material;
 import org.bukkit.Tag;
@@ -17,11 +18,13 @@ final class SmallPool {
 
     private SmallPool() {}
 
-    /** 夠不夠高、頭上有沒有遮住。先看高度，大部分的地方到這裡就結束。 */
-    static boolean high(Location at, int from) {
-        if (at.getBlockY() < from) return false;
+    /** 夠不夠高、頭上有沒有遮住。Y 到了 from，或在離地 above 格以上的空島上都算。先看高度，大部分的地方到這裡就結束。 */
+    static boolean high(Location at, int from, int above) {
         World w = at.getWorld();
-        return w.getEnvironment() == World.Environment.NORMAL && w.getHighestBlockYAt(at) <= at.getBlockY() + 1;
+        int y = at.getBlockY();
+        if (w.getEnvironment() != World.Environment.NORMAL || y < Math.min(from, w.getSeaLevel() + above) || w.getHighestBlockYAt(at) > y + 1) return false;
+        if (y >= from) return true;
+        return Sky.afloat(w, at.getBlockX(), y, at.getBlockZ()) >= above;
     }
 
     static boolean at(Location bobber) {

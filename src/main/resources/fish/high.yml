@@ -1,6 +1,6 @@
 # 高空 High places
 # 寫法在 example.yml，改完打 /fishing reload  How to write one is in example.yml. Then /fishing reload
-# Y 180 以上、看得到天的水裡才釣得到  Only in water at Y 180 or above, with open sky
+# 空島上，或 Y 180 以上、看得到天的水裡才釣得到  Only in water on floating islands or at Y 180 and above, with open sky
 
 dozing_cloud_carp:
   name: "打瞌睡的雲鯽 | Dozing Cloud Carp"

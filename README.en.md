@@ -38,7 +38,7 @@ Don't like it? Don't reel in, or switch hotbar slots to cut the line.
 
 - 182 special fish. Every kind of terrain has its own, some only at certain times or weather, each with its own length
 - Ice fishing: cut a small hole in the ice and fish there, with 5 fish found nowhere else. The water must be two blocks deep with nothing above it
-- High places: water at Y 180 or above with open sky has 8 fish found nowhere else. A pool of 3×3, two deep, on a sky island will do
+- High places: water on a floating island, or at Y 180 and above, with open sky has 8 fish found nowhere else. A pool of 3×3, two deep, will do
 - You bring your own water to the End, and there too 3×3, two deep, is enough
 - The Nether: put **Fire Protection** on a rod at an anvil and fish in lava, with 10 fish of its own
 - 20 threats: TNT, empty boots, an electric eel, a siren song, a giant of the deep...
