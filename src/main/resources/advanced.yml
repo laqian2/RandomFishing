@@ -48,6 +48,9 @@ places:
   ice-hole:
     name: "冰洞 | Ice holes"
     ice-hole: true             # 只在冰上敲的小洞｜Only in small holes in the ice
+  high:
+    name: "高空 | High places"
+    high-up: true              # 只在 high-from 以上、看得到天的水裡｜Only in water above high-from with open sky
   mountain:
     name: "高山 | Mountains"
     biomes: [".*_peaks", ".*slopes", windswept_hills, windswept_gravelly_hills, meadow]
@@ -68,6 +71,9 @@ places:
   end:
     name: "終界，要自己帶水 | The End, bring water"
     world: end
+
+# 多高算高空（Y）｜How high counts as a high place (Y)
+high-from: 180
 
 # 當地的魚比到處都有的魚容易釣到幾倍｜How much more often local fish bite than ones found anywhere
 local-bonus: 3
@@ -158,7 +164,7 @@ hotspot:
   days: 3
   fish: 1.3                  # 特殊魚變幾倍｜Times as many special fish
   local: 3                   # 當地的魚再多幾倍｜Extra weight for fish that live there
-  places: [ocean, deep, warm, icy, shore, river, swamp, plains, forest, cherry, jungle, hot, snow, ice-hole, mountain, cave, dark]
+  places: [ocean, deep, warm, icy, shore, river, swamp, plains, forest, cherry, jungle, hot, snow, ice-hole, high, mountain, cave, dark]
   # %s 是地點｜%s is the place
   says:
     - "聽說%s最近魚多到會自己排隊 | They say the fish are lining up. Try: %s"

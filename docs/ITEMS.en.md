@@ -2,9 +2,9 @@
 
 [繁體中文](ITEMS.md) | **English**
 
-164 special fish and 50 oddities. Everything can be changed in the settings files.
+172 special fish and 50 oddities. Everything can be changed in the settings files.
 
-## Special fish (164)
+## Special fish (172)
 
 Grouped like the chapters in the book. Fish that live in several places are listed once.
 
@@ -203,6 +203,21 @@ Only from a small hole in the ice.
 | Seal-Faced Fish | Uncommon | 40–120 | Ice holes | `seal_faced_fish` |
 | Hand-Warmer Fish | Rare | 12–34 | Ice holes | `hand_warmer_fish` |
 | Freshly Thawed Ancient | Legendary | 90–240 | Ice holes | `thawed_ancient` |
+
+### High places (8)
+
+Only in water at Y 180 or above with open sky, on sky islands or mountain tops.
+
+| Name | Rarity | cm | Where | ID |
+| --- | --- | --- | --- | --- |
+| Dozing Cloud Carp | Common | 9–30 | High places | `dozing_cloud_carp` |
+| Lost Kite Fish | Common | 12–40 | High places | `lost_kite_fish` |
+| Updraft Ray | Uncommon | 40–150 | High places | `updraft_ray` |
+| String Thief Bream | Uncommon | 28–85 | High places | `string_thief_bream` |
+| Islet Grouper | Rare | 80–240 | High places | `islet_grouper` |
+| Raincloud Catfish | Rare | 60–190 | High places | `raincloud_catfish` |
+| Moonlighting Mola | Legendary | 150–330 | High places, night | `moonlighting_mola` |
+| Kun Above the Clouds | Mythic | 900–3600 | High places, clear, day | `cloud_kun` |
 
 ### Mountains (7)
 
@@ -431,6 +446,7 @@ Hold a fish and sneak-click him. Each visit he takes fish from 3 groups of place
 | Jungles | bamboo_block 32 / cocoa_beans 32 / vine 32 / jungle_log 32 |
 | Deserts, badlands and savannas | red_sand 48 / orange_terracotta 48 / yellow_terracotta 48 / white_terracotta 48 / brown_terracotta 48 / red_terracotta 48 / cactus_flower 12 |
 | Mountains | calcite 48 / tuff 64 / snow_block 32 |
+| High places | wind_charge 16 / feather 32 / phantom_membrane 6 / spruce_log 48 / white_wool 32 |
 | Caves, Sulfur caves | pointed_dripstone 24 / dripstone_block 32 / amethyst_shard 24 / glow_lichen 24 / moss_block 24 / sulfur 32 |
 | Dark forests and pale gardens | resin_clump 24 / open_eyeblossom 12 / pale_moss_block 24 / pale_oak_log 32 |
 | Mushroom fields | mycelium 16 / red_mushroom_block 24 / mushroom_stem 24 |
@@ -440,12 +456,17 @@ Hold a fish and sneak-click him. Each visit he takes fish from 3 groups of place
 
 Fish from anywhere else work the same way. With 5 different kinds on you, he takes one of each for one of these, 3 times per visit for each player: bait:big 3 / bait:rare 3 / bait:lucky 3 / bait:storm 2 / bait:night 2 / chum 2 / experience_bottle 10 / caravan:snack / golden_carrot 12
 
-### Fish with an effect when eaten (52)
+### Fish with an effect when eaten (57)
 
 Only raw. It is written on the item too.
 
 | Fish | Effect | Seconds |
 | --- | --- | --- |
+| Dozing Cloud Carp | Slow Falling | 10 |
+| Updraft Ray | Slow Falling | 30 |
+| String Thief Bream | Jump Boost | 20 |
+| Raincloud Catfish | Speed | 20 |
+| Moonlighting Mola | Night Vision | 90 |
 | King of the Deep | Conduit Power | 45 |
 | Sculk Lurker | Darkness | 10 |
 | Bluefin Tuna | Dolphin's Grace | 12 |

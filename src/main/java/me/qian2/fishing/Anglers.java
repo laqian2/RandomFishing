@@ -91,7 +91,13 @@ final class Anglers implements Listener {
     }
 
     private boolean fits(FishHook hook) {
-        return hook.isInOpenWater() || !plugin.settings().getBoolean("open-water-only", true) || hole(hook);
+        return hook.isInOpenWater() || !plugin.settings().getBoolean("open-water-only", true) || hole(hook) || small(hook.getLocation());
+    }
+
+    /** 高空和終界的池子可以小一點。 */
+    private boolean small(Location at) {
+        boolean end = at.getWorld().getEnvironment() == org.bukkit.World.Environment.THE_END;
+        return (end ? plugin.settings().getBoolean("end-fishing", true) : plugin.high(at)) && SmallPool.at(at);
     }
 
     private boolean hole(FishHook hook) { return plugin.settings().getBoolean("ice-fishing", true) && IceHole.at(hook.getLocation()); }
@@ -112,7 +118,7 @@ final class Anglers implements Listener {
         if (id != null && plugin.fish.containsKey(id)) return bite(p, hook, plugin.fish.get(id), null);
         if (id != null && plugin.happenings.containsKey(id)) return new Plan(hook, null, 0, false, plugin.happenings.get(id), "");
         ConfigurationSection bait = bait(p);
-        Fish.Spot at = Fish.Spot.of(hook.getWorld(), hook.getLocation().getBlock().getBiome(), hole(hook));
+        Fish.Spot at = Fish.Spot.of(hook.getWorld(), hook.getLocation().getBlock().getBiome(), hole(hook), plugin.high(hook.getLocation()));
         Luck luck = Luck.of(plugin, p);
         double threat = plugin.odds.cast("threat") * times(bait, "threat"), surprise = plugin.odds.cast("surprise") * times(bait, "surprise");
         double roll = rng.nextDouble() * 100;
@@ -225,10 +231,12 @@ final class Anglers implements Listener {
             for (Player o : Bukkit.getOnlinePlayers()) if (!o.equals(p)) Text.send(o, "announce", p.getName(), h.title(p));
         }
         plugin.records.met(p, h);
-        plugin.actions.play(new Scene(h, p, water.clone(), Fish.Spot.of(water.getWorld(), water.getBlock().getBiome(), false)));
+        plugin.actions.play(new Scene(h, p, water.clone(), Fish.Spot.of(water.getWorld(), water.getBlock().getBiome(), false, false)));
     }
 
     private void caught(Player p, Plan plan) {
+        // 天上的魚帶一點雲上來
+        if (plan.fish.places().stream().anyMatch(Fish.Place::high)) Actions.particle(plan.hook.getLocation().add(0, 0.2, 0), "cloud", 14, 0.35);
         Text.send(p, plan.big ? "caught-big" : "caught", Text.pick(plan.fish.name()), plan.cm);
         if (plan.mythic()) {
             Location at = p.getLocation();

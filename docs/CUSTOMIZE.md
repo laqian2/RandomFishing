@@ -44,7 +44,7 @@ my_fish:
 
 圖鑑裡的小圖示會照魚的外觀自己選。想換就加一行 `icon: item/clock_00` 或 `icon: block/stone`，寫的是原版材質的名字，寫錯會變成紫黑格。
 
-材質包只有內建的 164 種魚、內建的魚餌、漁具、深海鱗片、圖鑑和信。你加的，或把內建的換成別的 `item`、`model`，都會維持你設定的樣子。
+材質包只有內建的 172 種魚、內建的魚餌、漁具、深海鱗片、圖鑑和信。你加的，或把內建的換成別的 `item`、`model`，都會維持你設定的樣子。
 
 想加新地點，例如資料包的生態域：
 
@@ -55,7 +55,7 @@ places:
     biomes: [volcanic_crater, ".*lava.*"]
 ```
 
-地點加上 `ice-hole: true`，就變成只在冰上的小洞才算。
+地點加上 `ice-hole: true`，就變成只在冰上的小洞才算；`high-up: true` 是只在高空才算，多高由 `advanced.yml` 的 `high-from` 決定（預設 180）。
 
 只有一種魚要特別的地方，也可以直接寫 `where: [desert]`，提示用 `hint` 寫。
 
@@ -79,7 +79,7 @@ places:
 | `glint` | `true` 有附魔光澤 | 否 |
 | `enabled` | `false` 就不會出現 | `true` |
 
-`places` 的欄位：`name` 名字、`biomes` 生態域、`world` 哪個世界、`ice-hole` 只算冰洞。
+`places` 的欄位：`name` 名字、`biomes` 生態域、`world` 哪個世界、`ice-hole` 只算冰洞、`high-up` 只算高空。
 
 ## 加一件事
 

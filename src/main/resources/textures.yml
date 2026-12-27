@@ -1,6 +1,6 @@
 # 由 dev/textures/build.py 產生
-url: https://raw.githubusercontent.com/laqian2/RandomFishing/010dc140226dbdd7a1ecc8be3a0ae6309a142e51/release/textures.zip
-sha1: "52a8637359c336c1ceb08be9cc5e813de56c2379"
+url: https://raw.githubusercontent.com/laqian2/RandomFishing/8b44252dd53a2832c61f114fcd8d385a5d1c3f83/release/textures.zip
+sha1: "be2735e12e7a8e2cf5f7b38ab32172a64a32e679"
 fish:
   pebble_goby: cod
   drizzle_loach: cod
@@ -32,6 +32,9 @@ fish:
   swamp_oracle: cod
   jaguar_catfish: cod
   lungfish: cod
+  dozing_cloud_carp: cod
+  string_thief_bream: cod
+  islet_grouper: cod
   queueing_smelt: cod
   seal_faced_fish: cod
   thawed_ancient: cod
@@ -70,6 +73,8 @@ fish:
   mirage_carp: salmon
   mitten_grayling: salmon
   hibernating_bass: salmon
+  updraft_ray: salmon
+  raincloud_catfish: salmon
   crevice_char: salmon
   cloud_trout: salmon
   echo_char: salmon
@@ -77,6 +82,7 @@ fish:
   mycelium_emperor: salmon
   dragon_fry: salmon
   moonlit_kun: salmon
+  cloud_kun: salmon
   night_market_snapper: tropical_fish
   gold_koi: tropical_fish
   parrot_wrasse: tropical_fish
@@ -91,6 +97,8 @@ fish:
   jungle_archer: tropical_fish
   piranha: tropical_fish
   neon_tetra: tropical_fish
+  lost_kite_fish: tropical_fish
+  moonlighting_mola: tropical_fish
   hand_warmer_fish: tropical_fish
   sakura_hime: tropical_fish
   desert_rain_god: tropical_fish

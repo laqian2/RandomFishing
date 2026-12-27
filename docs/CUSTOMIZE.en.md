@@ -44,7 +44,7 @@ my_fish:
 
 The small icon in the book follows how the fish looks. To change it, add `icon: item/clock_00` or `icon: block/stone`, using vanilla texture names. A wrong name shows as a purple and black square.
 
-The texture pack covers the 164 built-in fish, the built-in bait and tackle, the Deep-Sea Scale, books and letters. Anything you add, or a built-in one given another `item` or `model`, keeps the look you set.
+The texture pack covers the 172 built-in fish, the built-in bait and tackle, the Deep-Sea Scale, books and letters. Anything you add, or a built-in one given another `item` or `model`, keeps the look you set.
 
 To add a place, such as a datapack biome:
 
@@ -55,7 +55,7 @@ places:
     biomes: [volcanic_crater, ".*lava.*"]
 ```
 
-Add `ice-hole: true` to a place and it only counts in small holes in the ice.
+Add `ice-hole: true` to a place and it only counts in small holes in the ice. `high-up: true` only counts in high places, above `high-from` in `advanced.yml` (180 by default).
 
 For a one-off spot, `where: [desert]` works too, with `hint` for the text.
 
@@ -79,7 +79,7 @@ Every field of `fish.yml`:
 | `glint` | `true` for an enchanted glint | No |
 | `enabled` | `false` turns it off | `true` |
 
-`places` take `name`, `biomes`, `world` and `ice-hole` for holes in the ice only.
+`places` take `name`, `biomes`, `world` `ice-hole` for holes in the ice only, and `high-up` for high places only.
 
 ## Adding an event
 

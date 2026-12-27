@@ -127,6 +127,7 @@ local:
     jungle: {name: "叢林 | jungles", from: [jungle], give: "bamboo_block 32 / cocoa_beans 32 / vine 32 / jungle_log 32"}
     desert: {name: "沙漠 | deserts", from: [hot], give: "red_sand 48 / orange_terracotta 48 / yellow_terracotta 48 / white_terracotta 48 / brown_terracotta 48 / red_terracotta 48 / cactus_flower 12"}
     mountain: {name: "高山 | mountains", from: [mountain], give: "calcite 48 / tuff 64 / snow_block 32"}
+    high: {name: "高空 | high places", from: [high], give: "wind_charge 16 / feather 32 / phantom_membrane 6 / spruce_log 48 / white_wool 32", weight: 6}
     cave: {name: "洞穴 | caves", from: [cave, sulfur], give: "pointed_dripstone 24 / dripstone_block 32 / amethyst_shard 24 / glow_lichen 24 / moss_block 24 / sulfur 32"}
     dark: {name: "黑森林 | dark forests", from: [dark], give: "resin_clump 24 / open_eyeblossom 12 / pale_moss_block 24 / pale_oak_log 32"}
     mushroom: {name: "蘑菇島 | mushroom fields", from: [mushroom], give: "mycelium 16 / red_mushroom_block 24 / mushroom_stem 24", weight: 4}

@@ -2,9 +2,9 @@
 
 **繁體中文** | [English](ITEMS.en.md)
 
-特殊魚 164 種，怪事 50 種。全部都能在設定檔改。
+特殊魚 172 種，怪事 50 種。全部都能在設定檔改。
 
-## 特殊魚（164）
+## 特殊魚（172）
 
 照圖鑑的章節分。同一種魚如果住在好幾個地方，只列在第一個。
 
@@ -203,6 +203,21 @@
 | 海豹臉的魚 | 少見 | 40–120 | 冰洞 | `seal_faced_fish` |
 | 暖暖魚 | 稀有 | 12–34 | 冰洞 | `hand_warmer_fish` |
 | 剛解凍的古代魚 | 傳說 | 90–240 | 冰洞 | `thawed_ancient` |
+
+### 高空（8）
+
+Y 180 以上、看得到天的水裡才釣得到，空島和高山頂都行。
+
+| 名稱 | 稀有度 | 公分 | 哪裡釣 | 代號 |
+| --- | --- | --- | --- | --- |
+| 打瞌睡的雲鯽 | 普通 | 9–30 | 高空 | `dozing_cloud_carp` |
+| 斷線的紙鳶魚 | 普通 | 12–40 | 高空 | `lost_kite_fish` |
+| 上升氣流魟 | 少見 | 40–150 | 高空 | `updraft_ray` |
+| 偷風箏線的鯛 | 少見 | 28–85 | 高空 | `string_thief_bream` |
+| 背著小島的石斑 | 稀有 | 80–240 | 高空 | `islet_grouper` |
+| 積雨鯰 | 稀有 | 60–190 | 高空 | `raincloud_catfish` |
+| 代班月亮的翻車魚 | 傳說 | 150–330 | 高空，晚上 | `moonlighting_mola` |
+| 雲上之鯤 | 神話 | 900–3600 | 高空，晴天，白天 | `cloud_kun` |
 
 ### 高山（7）
 
@@ -431,6 +446,7 @@
 | 叢林 | bamboo_block 32 / cocoa_beans 32 / vine 32 / jungle_log 32 |
 | 沙漠、惡地和莽原 | red_sand 48 / orange_terracotta 48 / yellow_terracotta 48 / white_terracotta 48 / brown_terracotta 48 / red_terracotta 48 / cactus_flower 12 |
 | 高山 | calcite 48 / tuff 64 / snow_block 32 |
+| 高空 | wind_charge 16 / feather 32 / phantom_membrane 6 / spruce_log 48 / white_wool 32 |
 | 洞穴、硫磺洞穴 | pointed_dripstone 24 / dripstone_block 32 / amethyst_shard 24 / glow_lichen 24 / moss_block 24 / sulfur 32 |
 | 黑森林和蒼白之園 | resin_clump 24 / open_eyeblossom 12 / pale_moss_block 24 / pale_oak_log 32 |
 | 蘑菇島 | mycelium 16 / red_mushroom_block 24 / mushroom_stem 24 |
@@ -440,12 +456,17 @@
 
 其他地方的魚也一樣交。身上有 5 種不同的，各收一條，換這裡面隨機一樣，每人每趟 3 次：bait:big 3 / bait:rare 3 / bait:lucky 3 / bait:storm 2 / bait:night 2 / chum 2 / experience_bottle 10 / caravan:snack / golden_carrot 12
 
-### 吃了有效果的魚（52）
+### 吃了有效果的魚（57）
 
 生吃才有，烤過就沒有。物品上也會寫。
 
 | 魚 | 效果 | 秒 |
 | --- | --- | --- |
+| 打瞌睡的雲鯽 | 緩降 | 10 |
+| 上升氣流魟 | 緩降 | 30 |
+| 偷風箏線的鯛 | 跳躍提升 | 20 |
+| 積雨鯰 | 加速 | 20 |
+| 代班月亮的翻車魚 | 夜視 | 90 |
 | 深淵魚王 | 海靈祝福 | 45 |
 | 幽匿潛伏者 | 黑暗 | 10 |
 | 黑鮪 | 海豚悠游 | 12 |

@@ -27,33 +27,33 @@ record Fish(String id, String name, String lore, String hint, String item, Strin
     }
 
     /** advanced.yml 的 places：一種地形，也是圖鑑的一章。 */
-    record Place(String id, String name, String world, List<Pattern> biomes, boolean ice) {
+    record Place(String id, String name, String world, List<Pattern> biomes, boolean ice, boolean high) {
         static Place parse(String id, ConfigurationSection s) {
-            return new Place(id, s.getString("name", id), s.getString("world", "overworld"), s.getStringList("biomes").stream().map(Pattern::compile).toList(), s.getBoolean("ice-hole", false));
+            return new Place(id, s.getString("name", id), s.getString("world", "overworld"), s.getStringList("biomes").stream().map(Pattern::compile).toList(), s.getBoolean("ice-hole", false), s.getBoolean("high-up", false));
         }
 
         boolean has(Spot at) {
-            return (!ice || at.ice) && (world.equals("any") || world.equals(at.world)) && (biomes.isEmpty() || biomes.stream().anyMatch(p -> p.matcher(at.biome).matches()));
+            return (!ice || at.ice) && (!high || at.high) && (world.equals("any") || world.equals(at.world)) && (biomes.isEmpty() || biomes.stream().anyMatch(p -> p.matcher(at.biome).matches()));
         }
     }
 
-    /** 某個釣點現在的狀況。ice 是在冰洞裡釣。 */
-    record Spot(String biome, String world, boolean day, String weather, int moon, boolean ice) {
-        Spot(String biome, String world, boolean day, String weather) { this(biome, world, day, weather, 2, false); }
+    /** 某個釣點現在的狀況。ice 是在冰洞裡釣，high 是在高空。 */
+    record Spot(String biome, String world, boolean day, String weather, int moon, boolean ice, boolean high) {
+        Spot(String biome, String world, boolean day, String weather) { this(biome, world, day, weather, 2, false, false); }
 
-        static Spot of(World w, Biome b, boolean ice) {
+        static Spot of(World w, Biome b, boolean ice, boolean high) {
             return new Spot(b.getKey().getKey(), switch (w.getEnvironment()) {
                 case NETHER -> "nether";
                 case THE_END -> "end";
                 default -> "overworld";
-            }, w.getTime() < 12500 || w.getTime() > 23500, w.isThundering() && w.hasStorm() ? "thunder" : w.hasStorm() ? "rain" : "clear", (int) (w.getFullTime() / 24000 % 8), ice);
+            }, w.getTime() < 12500 || w.getTime() > 23500, w.isThundering() && w.hasStorm() ? "thunder" : w.hasStorm() ? "rain" : "clear", (int) (w.getFullTime() / 24000 % 8), ice, high);
         }
     }
 
     /** 這個釣點，但是假裝成別的時間或天氣。沒寫就回傳 null。 */
     static Spot pretend(Spot at, String time, String weather) {
         if (time.isEmpty() && weather.isEmpty()) return null;
-        return new Spot(at.biome, at.world, time.isEmpty() ? at.day : time.equals("day"), weather.isEmpty() ? at.weather : weather, at.moon, at.ice);
+        return new Spot(at.biome, at.world, time.isEmpty() ? at.day : time.equals("day"), weather.isEmpty() ? at.weather : weather, at.moon, at.ice, at.high);
     }
 
     static Fish parse(String id, ConfigurationSection s, Map<String, Place> known) {
@@ -98,7 +98,7 @@ record Fish(String id, String name, String lore, String hint, String item, Strin
     }
 
     /** 不是到處都有的魚。在當地比較容易釣到。 */
-    boolean local() { return !where.isEmpty() || places.stream().anyMatch(p -> p.ice || !p.biomes.isEmpty()); }
+    boolean local() { return !where.isEmpty() || places.stream().anyMatch(p -> p.ice || p.high || !p.biomes.isEmpty()); }
 
     /** 大多偏小，偶爾很大。luck 是魚餌的加成，1 為平常。 */
     double grow(Random rng, double luck) {

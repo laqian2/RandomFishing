@@ -2,6 +2,16 @@
 
 [繁體中文](CHANGELOG.md) | **English**
 
+## 1.19.0
+
+- New: fish of the high places. Water at Y 180 or above with open sky has 8 fish found nowhere else, with their own chapter in the book. They bring a little cloud up with them
+- A small pool on a sky island is enough: 3×3 water, two deep, nothing above. Ground, leaves or thin air around it are fine. Trapdoors, fences and the like are not
+- The End is relaxed the same way, to 3×3 and two deep
+- The fishmonger also takes fish from high places, for wind charges, feathers, phantom membranes and such. Rumors can point there too
+- 172 fish in total, all with textures. If your book was complete it now shows 8 left. Rewards already claimed stay yours
+- Both can be turned off in `config.yml` (`high-fishing`, `end-fishing`). How high counts is `high-from` in `advanced.yml`
+- For other authors: places have a new `high-up` option
+
 ## 1.18.0
 
 - Right-click the fishmonger with a fish in hand to sell it, no more sneaking. If he wants it in his trades, they open first. The rest goes straight for local goods or something small. Sneaking is only for mounting big fish

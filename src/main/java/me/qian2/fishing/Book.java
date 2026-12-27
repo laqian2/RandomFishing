@@ -78,7 +78,7 @@ final class Book {
     /** 封面加目錄。chapter 是地點代號、events 或 here。每章是一本，點了會換書，所以加再多魚也翻得完。 */
     List<String> pages(Player p, String chapter) {
         if ("here".equals(chapter)) {
-            Fish.Spot at = Fish.Spot.of(p.getWorld(), p.getLocation().getBlock().getBiome(), IceHole.near(p.getLocation()));
+            Fish.Spot at = Fish.Spot.of(p.getWorld(), p.getLocation().getBlock().getBiome(), IceHole.near(p.getLocation()), plugin.high(p.getLocation()));
             return fish(self(p), Text.say("book-here"), null, plugin.fish.values().stream().filter(f -> f.lives(at)).toList());
         }
         return pages(self(p), chapter);

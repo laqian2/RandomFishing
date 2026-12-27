@@ -263,6 +263,9 @@ public final class FishingPlugin extends JavaPlugin implements Listener {
     Fish randomFish(Fish.Spot at, Fish.Rarity only, double luck) { return fishHere(at, only, luck, only == Fish.Rarity.MYTHIC); }
 
     /** 這裡釣得到的魚裡抽一條。luck 讓少見以上的更容易出現；at 為 null 代表哪裡的都可以。 */
+    /** 這裡算不算高空。 */
+    boolean high(org.bukkit.Location at) { return settings.getBoolean("high-fishing", true) && SmallPool.high(at, settings.getInt("high-from", 180)); }
+
     Fish fishHere(Fish.Spot at, Fish.Rarity only, double luck, boolean mythic) { return fishHere(at, null, only, luck, mythic, 1); }
 
     /** pretend 是魚餌假裝的時間和天氣，神話魚不會上當；chum 是窩料讓當地的魚多幾倍。 */

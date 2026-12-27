@@ -1,7 +1,7 @@
 # 插件靠這個檔案知道有沒有新版｜The plugin reads this to find new versions
-version: '1.18.0'
+version: '1.19.0'
 needs: '26.3'
-sha256: dc302dc37dbd89f616498a3ee7aa827f9be8e8a278bf5af6bff8a139221d1f1b
+sha256: 4856bd48e8a625b59b2081ecac521c1ab4e37e1971d60627e99375ea6354606b
 notes:
-  zh: ["拿著魚右鍵就是賣，蹲下只用來做標本", "快捷欄上面會先說右鍵會怎樣", "奇遇改叫怪事"]
-  en: ["Right-click with a fish to sell it. Sneaking only mounts big ones", "A hint says what a right-click will do", "Fishing encounters are now called oddities"]
+  zh: ["高空的魚：Y 180 以上、看得到天的水裡有 8 種新的魚，空島上 3×3 的小池子就能釣", "終界也放寬成 3×3、兩格深"]
+  en: ["Fish of the high places: 8 new fish in water at Y 180 or above, even in a 3×3 pool on a sky island", "The End is relaxed to 3×3 and two deep as well"]
