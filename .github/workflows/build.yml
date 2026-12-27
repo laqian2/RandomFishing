@@ -19,7 +19,7 @@ jobs:
           java-version: '25'
           cache: maven
       # 和商團串接要用到它的 API
-      - run: mkdir -p libs && curl -fsSL --retry 5 --retry-all-errors -o libs/RandomCaravan.jar https://raw.githubusercontent.com/laqian2/RandomCaravan/main/release/RandomCaravan.jar
+      - run: mkdir -p libs && curl -fsSL --retry 8 --retry-delay 5 --retry-all-errors -o libs/RandomCaravan.jar https://raw.githubusercontent.com/laqian2/RandomCaravan/main/release/RandomCaravan.jar
       - run: bash .github/shared.sh check
       - run: mvn -B package
       - uses: actions/upload-artifact@v4

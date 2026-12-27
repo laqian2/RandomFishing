@@ -8,7 +8,7 @@ cd "$(dirname "$0")/../src/main/java/me/qian2/shared"
 from=${SHARED_FROM:-https://raw.githubusercontent.com/laqian2/RandomEvents/main/src/main/java/me/qian2/shared}
 bad=0
 for f in *.java; do
-  new=$(curl -fsSL "$from/$f")
+  new=$(curl -fsSL --retry 8 --retry-delay 5 --retry-all-errors "$from/$f")
   if [ "$new" = "$(cat "$f")" ]; then continue; fi
   if [ "${1:-}" = check ]; then echo "::error::$f 跟共用的那份不一樣，先跑 bash .github/shared.sh｜$f differs from the shared copy"; bad=1
   else printf '%s\n' "$new" > "$f"; echo "$f"; fi
