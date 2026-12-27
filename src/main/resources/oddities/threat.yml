@@ -1,0 +1,238 @@
+# 威脅：要打、要躲  Threats: fight them or run
+# 寫法在 example.yml，改完打 /fishing reload  How to write one is in example.yml. Then /fishing reload
+
+tnt:
+  kind: threat
+  name: "點燃的 TNT | Lit TNT"
+  say: "這條魚怎麼在冒煙 | Why is this fish smoking"
+  sign: smoke
+  weight: 14
+  do:
+    - {tnt: 1, fuse: 45, power: 3}
+  prize: ["scale"]
+
+tnt_bundle:
+  kind: threat
+  name: "一整串 TNT | A String of TNT"
+  say: "後面還有 | There is more behind it"
+  sign: smoke
+  weight: 5
+  do:
+    - {tnt: 4, fuse: 40, power: 3}
+  prize: ["scale 2"]
+
+drowned_angler:
+  kind: threat
+  name: "溺屍釣客 | Drowned Angler"
+  say: "你們釣到了彼此 | You caught each other"
+  weight: 12
+  do:
+    - {mob: drowned, name: "溺屍釣客 | Drowned Angler", health: 60, damage: 12, ranged: 14, hand: "trident", head: "leather_helmet", drops: ["fish:any 1-2", "trident 8%"]}
+  prize: ["scale"]
+
+puffer_rain:
+  kind: threat
+  name: "一堆河豚 | A Heap of Pufferfish"
+  say: "整串拉上來了，每隻都在生氣 | The whole bunch came up, all of them angry"
+  weight: 9
+  do:
+    - {mob: pufferfish, count: [10, 14], chase: 3, seconds: 25}
+    - {sound: entity.puffer_fish.blow_up, far: true}
+  prize: ["scale"]
+
+guardian_curse:
+  kind: threat
+  name: "遠古守衛者的怨念 | Elder Guardian's Grudge"
+  say: "水底有東西看了你一眼 | Something below just looked at you"
+  weight: 8
+  do:
+    - {particle: elder_guardian, player: true, count: 1, spread: 0}
+    - {sound: entity.elder_guardian.curse, far: true}
+    - {effect: mining_fatigue, seconds: 60, level: 3}
+    - {mob: guardian, count: [2, 3], health: 40, stay: true}
+  prize: ["scale 2"]
+
+pulled_in:
+  kind: threat
+  name: "反被釣 | Caught by the Fish"
+  say: "現在是牠在釣你 | It is fishing you now"
+  weight: 10
+  do:
+    - {pull: 1}
+    - {effect: slowness, seconds: 6, level: 2}
+    - {wait: 15}
+    - {mob: drowned, count: 2, damage: 9, stay: true}
+  prize: ["scale"]
+
+deep_giant:
+  kind: threat
+  name: "深海巨物 | Giant of the Deep"
+  say: "水面整個隆起來了 | The whole surface is rising"
+  announce: true
+  weight: 2
+  do:
+    - {sound: entity.warden.emerge, far: true, volume: 2, pitch: 0.6}
+    - {particle: splash, count: 200, spread: 2}
+    - {wait: 30}
+    - mob: drowned
+      name: "老船長 | The Old Captain"
+      bar: "老船長 | The Old Captain"
+      scale: 3
+      health: 420
+      damage: 24
+      ranged: 16
+      speed: 0.27
+      sturdy: 0.9
+      hand: trident
+      head: "golden_helmet"
+      seconds: 420
+      drops: ["scale 4-6", "chest:shipwreck_treasure 2", "chest:buried_treasure", "heart_of_the_sea 25%", "netherite_scrap 1-2", "caravan:gear epic 50%"]
+    - {mob: drowned, count: 4, health: 40, damage: 9}
+
+haunted_boots:
+  kind: threat
+  name: "沒有人的靴子 | Empty Boots"
+  say: "釣到一雙靴子，它自己站起來了 | You caught a pair of boots. They stood up"
+  weight: 10
+  do:
+    - {mob: zombie, baby: true, invisible: true, silent: true, health: 30, damage: 10, feet: "leather_boots[dyed_color=7561558]", drops: ["leather_boots[custom_name={text:\"跑過步的靴子 | Well-Run Boots\",italic:false},enchantments={depth_strider:3,feather_falling:4,unbreaking:3}]"]}
+  prize: ["scale"]
+
+electric_eel:
+  kind: threat
+  name: "電鰻 | Electric Eel"
+  say: "牠要放電了，打掉牠或離牠遠一點 | It is about to discharge. Kill it or get away from it"
+  weight: 10
+  do:
+    # 蓄力兩秒才放電，離牠 7 格以上就電不到｜Charges for two seconds, and cannot reach past 7 blocks
+    - {mob: salmon, name: "電鰻 | Electric Eel", scale: 2, health: 40, chase: 3, aura: electric_spark, seconds: 40}
+    - {wait: 40}
+    - {zap: 3, charge: 40, damage: 12, reach: 6, escape: 7, stun: 3}
+    - {wait: 140}
+    - {zap: 3, charge: 40, damage: 12, reach: 6, escape: 7, stun: 3}
+  prize: ["scale", "fish:lantern_eel 50%"]
+
+siren:
+  kind: threat
+  name: "海妖的歌 | Siren Song"
+  say: "好好聽，離水遠一點 | How lovely. Get away from the water"
+  weight: 9
+  do:
+    - {sound: entity.allay.ambient_with_item, volume: 2, pitch: 0.5}
+    - {effect: nausea, seconds: 7}
+    - {siren: 7, escape: 14}
+    - {mob: drowned, count: 2, damage: 9, stay: true}
+  prize: ["scale"]
+
+ink_bomb:
+  kind: threat
+  name: "墨汁炸彈 | Ink Bomb"
+  say: "噗 | Splat"
+  weight: 9
+  do:
+    - {particle: squid_ink, player: true, count: 80, spread: 1}
+    - {sound: entity.squid.squirt, far: true}
+    - {effect: blindness, seconds: 8, radius: 6}
+    - {mob: squid, count: [4, 6], harmless: true, seconds: 20}
+  prize: ["scale", "ink_sac 4-8"]
+
+wet_hive:
+  kind: threat
+  name: "泡水蜂窩 | Soaked Hive"
+  say: "裡面還有住戶 | Still occupied"
+  weight: 8
+  do:
+    - {give: ["bee_nest"]}
+    - {mob: bee, count: [6, 9], health: 16, damage: 6, seconds: 60}
+  prize: ["scale", "honeycomb 3-6"]
+
+cold_snap:
+  kind: threat
+  name: "極地寒流 | Cold Snap"
+  say: "線另一頭是冬天 | There is winter on the other end"
+  weight: 8
+  do:
+    - {particle: snowflake, player: true, count: 120, spread: 1.5}
+    - {sound: entity.player.hurt_freeze, far: true}
+    - {freeze: 12}
+    - {effect: slowness, seconds: 12, level: 3}
+    - {mob: stray, count: 2, damage: 7}
+  prize: ["scale", "blue_ice 2-4"]
+
+chicken_jockey:
+  kind: threat
+  name: "溺屍騎雞 | Drowned Chicken Jockey"
+  say: "小、快、煩 | Small, fast, annoying"
+  weight: 8
+  do:
+    - {mob: drowned, count: 3, baby: true, rides: chicken, health: 24, damage: 8, speed: 0.34}
+  prize: ["scale"]
+
+ghost_crew:
+  kind: threat
+  name: "幽靈船員 | Ghost Crew"
+  say: "他們說你站的是他們的船 | They say you are standing on their ship"
+  weight: 6
+  do:
+    - {sound: event.raid.horn, far: true, volume: 3, pitch: 0.7}
+    - {mob: skeleton, count: 3, name: "船員 | Deckhand", health: 36, damage: 9, hand: "iron_sword", head: "leather_helmet[dyed_color=3949738]"}
+    - {mob: skeleton, count: 2, name: "瞭望手 | Lookout", health: 28, hand: "bow", ranged: 9}
+    - {mob: skeleton, name: "大副 | First Mate", bar: "大副 | First Mate", health: 120, damage: 15, scale: 1.25, sturdy: 0.6, hand: "golden_axe", head: "chainmail_helmet", drops: ["scale", "chest:shipwreck_supply", "spyglass 40%"]}
+  prize: ["scale 2"]
+
+wisps:
+  kind: threat
+  name: "海上鬼火 | Sea Wisps"
+  say: "那不是燈塔 | That is not a lighthouse"
+  weight: 6
+  do:
+    - {particle: soul_fire_flame, count: 60, spread: 1}
+    - {mob: vex, count: 3, health: 20, damage: 8, seconds: 60}
+  prize: ["scale 2"]
+
+phantoms:
+  kind: threat
+  name: "幻翼群 | Phantom Flock"
+  say: "魚線勾到天上去了 | The line went up instead of down"
+  weight: 6
+  do:
+    - {mob: phantom, count: [3, 4], size: 3, from: sky, height: 14, health: 30, damage: 9}
+  prize: ["scale", "phantom_membrane 2-4"]
+
+sticky_slime:
+  kind: threat
+  name: "超黏的史萊姆 | Very Sticky Slime"
+  say: "拉不太動 | It will not come loose"
+  weight: 7
+  do:
+    - {mob: slime, size: 5, health: 60, damage: 8}
+    - {effect: slowness, seconds: 8, level: 2}
+  prize: ["scale", "slime_ball 6-12"]
+
+drowned_choir:
+  kind: threat
+  name: "水鬼合唱團 | Drowned Choir"
+  say: "他們練很久了 | They have been practicing"
+  weight: 6
+  do:
+    - {sound: entity.drowned.ambient_water, far: true, volume: 2, pitch: 0.6}
+    - {wait: 10}
+    - {sound: entity.drowned.ambient_water, far: true, volume: 2, pitch: 0.8}
+    - {wait: 10}
+    - {sound: entity.drowned.ambient_water, far: true, volume: 2, pitch: 1.2}
+    - {wait: 10}
+    - {mob: drowned, count: 6, from: around, health: 24, damage: 7}
+  prize: ["scale 2"]
+
+potion_barrel:
+  kind: threat
+  name: "壞掉的藥水桶 | Broken Potion Barrel"
+  say: "釣到一桶過期藥水，桶子一落地就會破 | A barrel of expired potions. It will burst when it lands"
+  weight: 8
+  sign: strange
+  do:
+    - {block: barrel}
+    - {wait: 55}
+    # 「效果 等級 秒數」｜"effect level seconds"
+    - {rain: [poison 2 6, weakness 2 20, slowness 2 12, levitation 2 3, nausea 1 8, hunger 2 20, speed 2 30, regeneration 2 8, jump_boost 3 20, glowing 1 30], count: 6}
+  prize: ["scale", "glass_bottle 3-6"]

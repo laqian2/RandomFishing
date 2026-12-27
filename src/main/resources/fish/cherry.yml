@@ -1,0 +1,50 @@
+# 櫻花林 Cherry groves
+# 寫法在 example.yml，改完打 /fishing reload  How to write one is in example.yml. Then /fishing reload
+
+petal_minnow:
+  name: "花瓣魚 | Petal Minnow"
+  lore: "風大的時候會被吹走 | Blows away on windy days"
+  item: tropical_fish
+  model: pink_petals
+  rarity: common
+  length: [3, 10]
+  place: [cherry]
+
+hanami_gudgeon:
+  name: "賞花鮈 | Hanami Gudgeon"
+  lore: "佔位子佔得很早 | Arrives early to save a spot"
+  item: salmon
+  rarity: common
+  length: [8, 22]
+  place: [cherry]
+  time: day
+
+sake_carp:
+  name: "微醺鯉 | Tipsy Carp"
+  lore: "游得歪歪的，但是很開心 | Swims crooked, but happily"
+  item: salmon
+  rarity: uncommon
+  length: [26, 80]
+  eat: nausea 8
+  place: [cherry]
+  time: night
+
+paper_lantern_koi:
+  name: "燈籠錦鯉 | Paper Lantern Koi"
+  lore: "祭典結束了，牠還亮著 | The festival is over and it is still lit"
+  item: tropical_fish
+  model: lantern
+  rarity: rare
+  length: [34, 96]
+  place: [cherry]
+  time: night
+
+thousand_year_sakura:
+  name: "千年櫻鯛 | Thousand-Year Sakura Bream"
+  lore: "每年春天忘記一件事 | Forgets one thing every spring"
+  item: tropical_fish
+  model: cherry_sapling
+  rarity: legendary
+  length: [60, 180]
+  place: [cherry]
+  glint: true

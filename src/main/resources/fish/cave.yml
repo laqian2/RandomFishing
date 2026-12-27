@@ -1,0 +1,78 @@
+# 洞穴 Caves
+# 寫法在 example.yml，改完打 /fishing reload  How to write one is in example.yml. Then /fishing reload
+
+blind_tetra:
+  name: "盲眼燈魚 | Blind Cave Tetra"
+  lore: "不用眼睛，也不會迷路 | No eyes, and never lost"
+  item: cod
+  rarity: common
+  length: [4, 12]
+  eat: night_vision 30
+  place: [cave]
+
+moss_loach:
+  name: "苔蘚鰍 | Moss Loach"
+  lore: "很久沒動，就長滿了 | It sat still for a while"
+  item: cod
+  model: moss_block
+  rarity: common
+  length: [8, 25]
+  place: [cave]
+
+glowberry_fish:
+  name: "發光漿果魚 | Glow Berry Fish"
+  lore: "不要跟真的漿果放在一起 | Do not store with actual berries"
+  item: tropical_fish
+  model: glow_berries
+  rarity: uncommon
+  length: [6, 20]
+  eat: night_vision 45
+  place: [cave]
+
+dripstone_gar:
+  name: "鐘乳雀鱔 | Dripstone Gar"
+  lore: "一百年長一公分，牠很有耐心 | Grows one centimeter a century. Patient"
+  item: cod
+  model: dripstone_block
+  rarity: uncommon
+  length: [40, 125]
+  place: [cave]
+
+sulfur_eel:
+  name: "硫磺鰻 | Sulfur Eel"
+  lore: "味道不是牠的錯 | The smell is not its fault"
+  item: cod
+  rarity: uncommon
+  length: [30, 100]
+  place: [sulfur]
+
+amethyst_tang:
+  name: "紫晶刺尾魚 | Amethyst Tang"
+  lore: "游過去的時候叮叮噹噹 | Chimes as it swims by"
+  item: tropical_fish
+  model: amethyst_shard
+  rarity: rare
+  length: [14, 44]
+  eat: haste 40
+  place: [cave]
+
+axolotl_dad:
+  name: "美西螈他爸 | The Axolotl's Dad"
+  lore: "不像吧 | No resemblance at all"
+  item: tropical_fish
+  model: axolotl_bucket
+  rarity: rare
+  length: [10, 30]
+  eat: regeneration 6
+  place: [cave]
+
+sculk_lurker:
+  name: "幽匿潛伏者 | Sculk Lurker"
+  lore: "不要出聲 | Do not make a sound"
+  item: cod
+  model: sculk
+  rarity: legendary
+  length: [60, 210]
+  eat: darkness 10
+  place: [cave]
+  glint: true

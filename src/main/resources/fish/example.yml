@@ -1,0 +1,39 @@
+# 自訂的魚範例：照抄一段就多一種  Custom fish example: copy a block to add one
+# ==========================================
+# 一個檔案可以寫一種或很多種魚，檔名隨便取，也可以自己開子資料夾整理。最外層的名字就是代號，不能重複
+# A file can hold one fish or many. Name files as you like, and use subfolders if it helps. The outermost name is the id
+#
+# 新增：複製下面這段到新的檔案，改代號，把 enabled 改成 true，再打 /fishing reload
+# To add one: copy the block below into a new file, change the id, set enabled to true, then /fishing reload
+# 馬上拿一條看看：/fishing give 代號  Get one right away: /fishing give <id>
+# 不要某一種：整段刪掉，或寫 enabled: false  To drop one: delete its block, or write enabled: false
+# 改壞了：把整個 fish 資料夾刪掉再 reload，內建的會全部回來
+# Broke something? Delete the whole fish folder and reload to get the built-in ones back
+#
+# name / lore   名字和說明「中文 | English」
+# item          本體，用 cod、salmon 就能烤來吃  The real item. cod and salmon can be cooked
+# model         外觀換成別的物品（可省略）  Look like another item (optional)
+# icon          圖鑑裡的圖示，不寫就照外觀，例如 item/clock_00、block/stone（可省略）  Icon in the book (optional)
+# rarity        common 普通  uncommon 少見  rare 稀有  legendary 傳說  mythic 神話（太稀有，靠近時全服都聽得到）
+# length        [最小, 最大] 公分  cm
+# place         住在哪裡：ocean、river、swamp……可以寫好幾個，不寫就是到處都有。圖鑑的章節和提示都照這個
+#               地點列在 advanced.yml 的 places，可以自己加
+#               Where it lives, one or more. Leave out for anywhere. The book uses it for chapters and hints
+#               Places are listed under places in advanced.yml. Add your own there
+# eat           吃了有什麼效果和幾秒，例如 night_vision 30，最多 120（可省略）
+#               An effect from eating it and its seconds, such as night_vision 30, up to 120 (optional)
+# time          day、night、any（預設 default）
+# weather       clear、rain、thunder、any（預設 default）
+# moon          full 滿月、new 新月、any（預設 default）
+# enabled       false 就不會出現  false turns it off
+
+my_fish:
+  enabled: false
+  name: "我的魚 | My Fish"
+  lore: "自己加的 | I made this one"
+  item: cod
+  rarity: uncommon
+  length: [20, 80]
+  place: [river, swamp]
+  time: night
+  eat: night_vision 30

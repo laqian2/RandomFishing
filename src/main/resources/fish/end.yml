@@ -1,0 +1,75 @@
+# 終界 The End
+# 寫法在 example.yml，改完打 /fishing reload  How to write one is in example.yml. Then /fishing reload
+
+void_minnow:
+  name: "虛空小魚 | Void Minnow"
+  lore: "不知道牠平常在哪裡游 | Nobody knows where it usually swims"
+  item: cod
+  rarity: common
+  length: [5, 20]
+  place: [end]
+
+pearl_goby:
+  name: "珍珠蝦虎 | Pearl Goby"
+  lore: "丟出去之後，換你在牠的位置 | Throw it and you trade places"
+  item: cod
+  model: ender_pearl
+  rarity: common
+  length: [4, 15]
+  eat: speed 12
+  place: [end]
+
+endstone_flounder:
+  name: "終界石比目魚 | End Stone Flounder"
+  lore: "躺在那裡一萬年，沒人發現 | Lay there ten thousand years unnoticed"
+  item: cod
+  model: end_stone
+  rarity: common
+  length: [18, 56]
+  place: [end]
+
+chorus_puffer:
+  name: "歌萊河豚 | Chorus Puffer"
+  lore: "受到驚嚇會出現在別的地方 | Shows up somewhere else when startled"
+  item: pufferfish
+  model: chorus_fruit
+  rarity: uncommon
+  length: [14, 48]
+  place: [end]
+
+shulker_bass:
+  name: "界伏鱸 | Shulker Bass"
+  lore: "殼裡還裝著你的東西 | Your stuff is still in its shell"
+  item: cod
+  model: shulker_shell
+  rarity: uncommon
+  length: [20, 64]
+  eat: levitation 5
+  place: [end]
+
+ender_oarfish:
+  name: "終界帶魚 | Ender Oarfish"
+  lore: "不要跟牠對到眼 | Avoid eye contact"
+  item: cod
+  rarity: rare
+  length: [150, 520]
+  place: [end]
+
+elytra_ray:
+  name: "鞘翅魟 | Elytra Ray"
+  lore: "滑翔比游泳拿手 | Better at gliding than swimming"
+  item: salmon
+  model: elytra
+  rarity: rare
+  length: [60, 190]
+  eat: slow_falling 45
+  place: [end]
+
+dragon_fry:
+  name: "龍門前的小魚 | Fry Before the Dragon Gate"
+  lore: "再跳一次就成功了 | One more jump and it would have made it"
+  item: salmon
+  rarity: legendary
+  length: [40, 130]
+  place: [end]
+  glint: true

@@ -1,0 +1,151 @@
+# 驚喜：好東西  Surprises: good things
+# 寫法在 example.yml，改完打 /fishing reload  How to write one is in example.yml. Then /fishing reload
+
+letter:
+  kind: surprise
+  name: "瓶中信 | Letter in a Bottle"
+  say: "瓶子裡有一張紙 | There is a note inside"
+  weight: 16
+  do:
+    - {letter: true}
+
+driftwood_crate:
+  kind: surprise
+  name: "沉船木箱 | Shipwreck Crate"
+  say: "蓋子還釘著 | Still nailed shut"
+  weight: 14
+  do:
+    - {give: ["chest:shipwreck_supply / chest:shipwreck_treasure / chest:buried_treasure / chest:underwater_ruin_big"]}
+
+school:
+  kind: surprise
+  name: "魚群 | Fish School"
+  say: "整片水面都在跳，快拋竿 | The whole surface is jumping. Cast now"
+  weight: 14
+  do:
+    - {sound: entity.dolphin.splash, volume: 2}
+    - {particle: splash, count: 120, spread: 3}
+    - {school: 30, radius: 16}
+
+fish_thief:
+  kind: surprise
+  name: "偷魚賊 | Fish Thief"
+  say: "你的魚被叼走了，摸到牠就會還你 | It took your fish. Tag it to get it back"
+  weight: 12
+  do:
+    - {thief: fox, speed: 0.36, seconds: 45, drops: ["fish:any 1-2"]}
+    - {sound: entity.fox.sniff, far: true}
+
+wet_cat:
+  kind: surprise
+  name: "落水的貓 | Soggy Cat"
+  say: "牠看起來不太高興 | It does not look pleased"
+  weight: 7
+  do:
+    - {mob: cat, keep: true}
+    - {give: ["cod 2"]}
+
+rainbow_sheep:
+  kind: surprise
+  name: "彩虹羊 | Rainbow Sheep"
+  say: "洗過之後顏色跑掉了 | The colors ran in the wash"
+  weight: 5
+  do:
+    - {mob: sheep, keep: true, name: "jeb_"}
+
+blue_axolotl:
+  kind: surprise
+  name: "藍色美西螈 | Blue Axolotl"
+  say: "很少見的顏色 | A very rare color"
+  weight: 2
+  do:
+    - {mob: axolotl, keep: true, nbt: "Variant:4"}
+
+lost_allay:
+  kind: surprise
+  name: "落水的悅靈 | Drenched Allay"
+  say: "牠好像在找東西 | It seems to be looking for something"
+  weight: 4
+  do:
+    - {mob: allay, keep: true}
+
+baby_turtles:
+  kind: surprise
+  name: "小烏龜 | Baby Turtles"
+  say: "一次三隻 | Three at once"
+  weight: 6
+  do:
+    - {mob: turtle, count: 3, baby: true, keep: true}
+
+dolphin_thanks:
+  kind: surprise
+  name: "海豚的謝禮 | A Dolphin's Thanks"
+  say: "上次的魚，牠還記得 | It remembers the fish"
+  weight: 9
+  do:
+    - {sound: entity.dolphin.play, volume: 2}
+    - {effect: dolphins_grace, seconds: 180, radius: 12}
+    - {effect: luck, seconds: 180, level: 2, radius: 12}
+
+xp_bubbles:
+  kind: surprise
+  name: "經驗泡泡 | Experience Bubbles"
+  say: "水裡冒上來的都是經驗 | It is all experience, bubbling up"
+  weight: 10
+  do:
+    - {sound: entity.experience_orb.pickup, volume: 1, pitch: 0.7}
+    - {xp: [200, 400]}
+
+two_for_one:
+  kind: surprise
+  name: "一鉤雙魚 | Two on One Hook"
+  say: "後面那條咬著前面那條 | The second one was biting the first"
+  weight: 12
+  do:
+    - {give: ["fish:any 2"]}
+
+soggy_cake:
+  kind: surprise
+  name: "泡水的蛋糕 | Soggy Cake"
+  say: "上面寫著生日快樂，名字糊掉了 | It says happy birthday. The name is smudged"
+  weight: 7
+  do:
+    - {give: ["cake", "white_candle 3-6"]}
+    - {fireworks: 3}
+
+lost_rod:
+  kind: surprise
+  name: "別人掉的釣竿 | Someone's Lost Rod"
+  say: "上面刻著：請歸還 | Engraved: please return"
+  weight: 5
+  do:
+    - {give: ["fishing_rod[custom_name={text:\"請歸還 | Please Return\",italic:false},enchantments={lure:3,luck_of_the_sea:3,unbreaking:3},damage=20] / fishing_rod[custom_name={text:\"請歸還 | Please Return\",italic:false},enchantments={lure:2,luck_of_the_sea:3,mending:1},damage=40]"]}
+
+sea_rainbow:
+  kind: surprise
+  name: "彩虹的盡頭 | End of the Rainbow"
+  say: "剛好就在你的魚鉤上，底下真的有黃金。附近的人也會回血 | It is right on your hook, and there really is gold. Everyone nearby heals too"
+  weight: 7
+  do:
+    - {rainbow: 20}
+    - {sound: block.amethyst_block.resonate, volume: 2}
+    - {effect: regeneration, seconds: 15, level: 2, radius: 24}
+    - {effect: absorption, seconds: 120, level: 2, radius: 24}
+    - {wait: 40}
+    - {give: ["gold_ingot 6-12", "gold_nugget 8-24"]}
+
+drifting_disc:
+  kind: surprise
+  name: "漂流的唱片 | Drifting Disc"
+  say: "還能播 | It still plays"
+  weight: 5
+  do:
+    - {give: ["music_disc_13 / music_disc_cat / music_disc_blocks / music_disc_chirp / music_disc_far / music_disc_mall / music_disc_mellohi / music_disc_stal / music_disc_strad / music_disc_ward / music_disc_11 / music_disc_wait"]}
+
+lunch_box:
+  kind: surprise
+  name: "漁夫的便當 | A Fisher's Lunch"
+  say: "還是溫的，他應該在附近 | Still warm. He must be close"
+  weight: 9
+  do:
+    - {give: ["golden_carrot 6-10", "cooked_salmon 4-8", "pumpkin_pie 2-4", "bait:lucky 2 60%"]}

@@ -1,0 +1,65 @@
+# 高空 High places
+# 寫法在 example.yml，改完打 /fishing reload  How to write one is in example.yml. Then /fishing reload
+# Y 180 以上、看得到天的水裡才釣得到  Only in water at Y 180 or above, with open sky
+
+dozing_cloud_carp:
+  name: "打瞌睡的雲鯽 | Dozing Cloud Carp"
+  lore: "飄著飄著就睡著了，醒來已經換一個國家 | Dozes off while drifting, wakes up in another country"
+  item: cod
+  rarity: common
+  length: [9, 30]
+  eat: slow_falling 10
+  place: [high]
+
+lost_kite_fish:
+  name: "斷線的紙鳶魚 | Lost Kite Fish"
+  lore: "線斷了以後就沒有回過家 | Has not been home since the string snapped"
+  item: tropical_fish
+  rarity: common
+  length: [12, 40]
+  place: [high]
+
+updraft_ray:
+  name: "上升氣流魟 | Updraft Ray"
+  lore: "不用游，風會帶牠走 | Never swims. The wind does it"
+  item: salmon
+  rarity: uncommon
+  length: [40, 150]
+  eat: slow_falling 30
+  place: [high]
+
+string_thief_bream:
+  name: "偷風箏線的鯛 | String Thief Bream"
+  lore: "肚子裡有三十公尺的線，紙鳶魚還在找 | Thirty metres of string in its belly. The kite fish is still looking"
+  item: cod
+  rarity: uncommon
+  length: [28, 85]
+  eat: jump_boost 20
+  place: [high]
+
+islet_grouper:
+  name: "背著小島的石斑 | Islet Grouper"
+  lore: "背上那棵樹今年第一次開花 | The tree on its back bloomed for the first time this year"
+  item: cod
+  rarity: rare
+  length: [80, 240]
+  place: [high]
+
+raincloud_catfish:
+  name: "積雨鯰 | Raincloud Catfish"
+  lore: "變重就是快下雨了 | When it gets heavy, rain is coming"
+  item: salmon
+  rarity: rare
+  length: [60, 190]
+  eat: speed 20
+  place: [high]
+
+moonlighting_mola:
+  name: "代班月亮的翻車魚 | Moonlighting Mola"
+  lore: "月亮請假的時候牠就上去掛著 | Hangs up there whenever the moon takes a night off"
+  item: tropical_fish
+  rarity: legendary
+  length: [150, 330]
+  eat: night_vision 90
+  place: [high]
+  time: night

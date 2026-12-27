@@ -1,0 +1,64 @@
+# 海邊 Shores
+# 寫法在 example.yml，改完打 /fishing reload  How to write one is in example.yml. Then /fishing reload
+
+sand_lance:
+  name: "沙鑽 | Sand Lance"
+  lore: "一緊張就把自己埋起來 | Buries itself when nervous"
+  item: cod
+  rarity: common
+  length: [8, 24]
+  place: [shore]
+
+mudskipper:
+  name: "彈塗魚 | Mudskipper"
+  lore: "走路來的 | It walked here"
+  item: cod
+  rarity: common
+  length: [7, 20]
+  eat: jump_boost 20
+  place: [shore, swamp]
+
+flounder:
+  name: "比目魚 | Flounder"
+  lore: "躺平專家 | A professional at lying flat"
+  item: cod
+  rarity: common
+  length: [20, 58]
+  place: [shore]
+
+driftwood_bass:
+  name: "漂流木鱸 | Driftwood Bass"
+  lore: "假裝是木頭，已經三年了 | Has been pretending to be wood for three years"
+  item: cod
+  model: stick
+  rarity: uncommon
+  length: [28, 84]
+  place: [shore]
+
+message_bottle_fish:
+  name: "住在瓶子裡的魚 | Fish in a Bottle"
+  lore: "信呢？牠吃掉了 | The letter? It ate the letter"
+  item: salmon
+  model: glass_bottle
+  rarity: uncommon
+  length: [10, 30]
+  place: [shore]
+
+castle_keeper:
+  name: "沙堡守衛 | Sandcastle Guard"
+  lore: "漲潮的時候會很難過 | High tide makes it very sad"
+  item: tropical_fish
+  model: sandstone
+  rarity: rare
+  length: [14, 46]
+  place: [shore]
+  time: day
+
+tide_elder:
+  name: "潮汐老人 | Old Man Tide"
+  lore: "牠說漲就漲 | The tide comes in when it says so"
+  item: cod
+  rarity: legendary
+  length: [90, 270]
+  place: [shore]
+  glint: true

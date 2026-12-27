@@ -1,0 +1,66 @@
+# 陰森地帶 Dark places
+# 寫法在 example.yml，改完打 /fishing reload  How to write one is in example.yml. Then /fishing reload
+
+pale_blindfish:
+  name: "蒼白盲魚 | Pale Blindfish"
+  lore: "沒有眼睛，但牠知道你在這裡 | No eyes, but it knows you are here"
+  item: cod
+  rarity: rare
+  length: [20, 70]
+  place: [dark, cave]
+
+shade_carp:
+  name: "影子鯉 | Shade Carp"
+  lore: "本體在別的地方 | The real one is somewhere else"
+  item: cod
+  rarity: common
+  length: [14, 44]
+  eat: invisibility 8
+  place: [dark]
+
+resin_minnow:
+  name: "樹脂小魚 | Resin Minnow"
+  lore: "卡住過一次，後來就喜歡上了 | Got stuck once and came to enjoy it"
+  item: salmon
+  model: resin_clump
+  rarity: common
+  length: [4, 13]
+  place: [dark]
+
+bone_pike:
+  name: "骨頭狗魚 | Bone Pike"
+  lore: "很瘦，但是很開朗 | Thin, but cheerful"
+  item: cod
+  model: bone
+  rarity: uncommon
+  length: [40, 120]
+  place: [dark]
+  time: night
+
+whispering_eel:
+  name: "耳語鰻 | Whispering Eel"
+  lore: "牠在講你的事 | It is talking about you"
+  item: cod
+  rarity: uncommon
+  length: [34, 108]
+  place: [dark]
+
+eyeblossom_koi:
+  name: "眼眸花錦鯉 | Eyeblossom Koi"
+  lore: "白天是閉著的 | Closed during the day"
+  item: tropical_fish
+  model: open_eyeblossom
+  rarity: rare
+  length: [26, 82]
+  eat: night_vision 60
+  place: [dark]
+  time: night
+
+mansion_heir:
+  name: "林間府邸的繼承人 | Heir to the Woodland Mansion"
+  lore: "房子有點漏水，牠很滿意 | The house leaks. It is delighted"
+  item: cod
+  rarity: legendary
+  length: [80, 240]
+  place: [dark]
+  glint: true

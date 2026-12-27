@@ -1,0 +1,124 @@
+# 離譜：不合理的事  Absurdities: things that make no sense
+# 寫法在 example.yml，改完打 /fishing reload  How to write one is in example.yml. Then /fishing reload
+
+creeper_party:
+  kind: absurd
+  name: "苦力怕團體票 | a Creeper Group Ticket"
+  say: "他們是一起來的 | They came together"
+  sign: smoke
+  weight: 10
+  do:
+    - {sound: entity.creeper.primed, far: true, volume: 2, pitch: 0.6}
+    - {wait: 12}
+    - {mob: creeper, count: [12, 16], from: water}
+  prize: ["scale 4", "gunpowder 16-32", "caravan:box 50%"]
+
+giant_puffer:
+  kind: absurd
+  name: "超巨大河豚 | a Gigantic Pufferfish"
+  say: "魚線沒有斷，是你的運氣斷了 | The line held. Your luck did not"
+  weight: 9
+  do:
+    - {sound: entity.puffer_fish.blow_up, far: true, volume: 3, pitch: 0.4}
+    - {mob: pufferfish, name: "河豚 | Pufferfish", bar: "只是一隻河豚 | Just a Pufferfish", scale: 9, health: 260, chase: 16, sturdy: 0.9, seconds: 300, nbt: "PuffState:2", drops: ["pufferfish 24-48", "scale 4", "bait:odd 2-4"]}
+
+giant_chicken:
+  kind: absurd
+  name: "超巨大雞 | a Gigantic Chicken"
+  say: "牠不記得為什麼會在水裡 | It does not remember why it was underwater"
+  weight: 9
+  do:
+    - {sound: entity.chicken.ambient, far: true, volume: 3, pitch: 0.4}
+    - {mob: chicken, name: "雞 | Chicken", bar: "雞 | Chicken", scale: 8, health: 240, chase: 14, sturdy: 0.8, seconds: 300, drops: ["feather 32-64", "cooked_chicken 16-32", "egg 8-16", "scale 4"]}
+
+mob_tower:
+  kind: absurd
+  name: "怪物疊疊樂 | a Tower of Monsters"
+  say: "最下面那隻看起來很累 | The one at the bottom looks tired"
+  weight: 9
+  do:
+    - {tower: [spider, zombie, skeleton, slime, creeper, chicken, husk, stray, drowned, witch, pillager, vindicator, cave_spider, bogged, magma_cube, pig, sheep], count: [5, 7], seconds: 240, stay: true}
+  prize: ["scale 4", "caravan:box 50%"]
+
+anvil_rain:
+  kind: absurd
+  name: "一整串鐵砧 | a Whole String of Anvils"
+  say: "難怪這麼重，快閃開 | No wonder it was heavy. Move"
+  weight: 8
+  do:
+    - {sound: block.anvil.place, far: true, volume: 2, pitch: 0.5}
+    - {anvils: 18, damage: 18, from: water}
+    - {wait: 140}
+  prize: ["scale 3", "anvil"]
+
+bat_bombers:
+  kind: absurd
+  name: "閃電苦力怕空軍 | the Charged Creeper Air Force"
+  say: "飛上去的比掉下來的可怕 | Worse going up than coming down"
+  sign: smoke
+  weight: 6
+  do:
+    - {mob: creeper, count: 3, rides: bat, powered: true, from: sky, height: 5}
+  prize: ["scale 4", "creeper_head 30%"]
+
+mini_wardens:
+  kind: absurd
+  name: "迷你監守者 | Tiny Wardens"
+  say: "聲音很大，個子很小 | Big voice, small body"
+  weight: 6
+  do:
+    - {sound: entity.warden.roar, far: true, volume: 2, pitch: 1.8}
+    - {mob: warden, count: 5, scale: 0.35, health: 50, damage: 8, ranged: 4, seconds: 90}
+  prize: ["scale 5", "sculk_catalyst", "echo_shard 1-3"]
+
+big_cow:
+  kind: absurd
+  name: "一頭牛 | a Cow"
+  say: "就只是一頭牛，但是牠很大 | It is just a cow. A large one"
+  weight: 9
+  do:
+    - {mob: cow, keep: true, scale: 4, health: 60}
+
+another_you:
+  kind: absurd
+  name: "另一個%player% | another %player%"
+  say: "牠說牠才是本人 | It says it is the real one"
+  weight: 9
+  do:
+    - {mob: zombie, name: "%player%", bar: "%player%？ | %player%?", health: 160, damage: 16, speed: 0.33, head: player, chest: "leather_chestplate", legs: "leather_leggings", feet: "leather_boots", hand: "fishing_rod", sturdy: 0.4, drops: ["fishing_rod[custom_name={text:\"另一支釣竿 | The Other Rod\",italic:false},enchantments={lure:3,luck_of_the_sea:3,unbreaking:3,mending:1}]", "scale 3"]}
+
+false_alarm:
+  kind: absurd
+  name: "凋零怪 | the Wither"
+  say: "快跑 | Run"
+  weight: 8
+  do:
+    - {sound: entity.wither.spawn, far: true, volume: 3}
+    - {effect: darkness, seconds: 5, radius: 24}
+    - {wait: 60}
+    - {mob: chicken, baby: true, name: "凋零怪 | Wither", bar: "凋零怪 | Wither", harmless: true, seconds: 120, drops: ["wither_rose", "wither_skeleton_skull 30%"]}
+
+upside_down_flock:
+  kind: absurd
+  name: "倒立羊群 | an Upside-Down Flock"
+  say: "牠們覺得是你站反了 | They think you are the one upside down"
+  weight: 7
+  do:
+    - {mob: sheep, count: 6, keep: true, name: "Dinnerbone"}
+
+sky_pig:
+  kind: absurd
+  name: "騎著幻翼的豬 | a Pig Riding a Phantom"
+  say: "豬真的飛了 | Pigs do fly"
+  weight: 7
+  do:
+    - {mob: pig, rides: phantom, from: sky, height: 6, harmless: true, name: "機長 | Captain", seconds: 120, drops: ["saddle", "cooked_porkchop 8-16", "elytra 3%"]}
+  prize: ["scale 2"]
+
+ravager:
+  kind: absurd
+  name: "剛睡醒的劫毀獸 | a Freshly Woken Ravager"
+  say: "你打擾到牠泡澡了 | You interrupted its bath"
+  weight: 6
+  do:
+    - {mob: ravager, bar: "還沒睡飽的劫毀獸 | Grumpy Ravager", name: "還沒睡飽的劫毀獸 | Grumpy Ravager", scale: 1.6, health: 260, damage: 20, sturdy: 1, seconds: 300, drops: ["scale 5", "saddle", "caravan:gear rare 60%", "caravan:charm 40%"]}

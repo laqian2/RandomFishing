@@ -163,7 +163,8 @@ Remove the `fishing.use` permission from anyone who should only get vanilla catc
 ## Settings
 
 - `config.yml`: chances, the % of each rarity, damage and switches, enough for most servers
-- `fish.yml`, `events.yml`, `trades.yml`: add your own fish, events and trades
+- `fish/`, `oddities/`: fish and strange events. Copy the `example.yml` inside to add your own. A file can hold many, and subfolders work too
+- `trades.yml`: what the fishmonger trades
 - `advanced.yml`: places, bait, letters, book rewards and texts
 
 More: [fish and events](docs/ITEMS.en.md), [customizing](docs/CUSTOMIZE.en.md), [changelog](CHANGELOG.en.md)

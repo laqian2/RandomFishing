@@ -12,11 +12,11 @@ Texts are written "Chinese | English" and `language` in `config.yml` picks a sid
 | --- | --- |
 | Chances | `/fishing chance`, or `config.yml` → `chance` |
 | Damage, switches | `config.yml` |
-| Fish names, sizes, places | `fish.yml` |
-| Threats, surprises, absurdities | `events.yml` |
+| Fish names, sizes, places | `fish/` |
+| Threats, surprises, absurdities | `oddities/` |
 | What the fishmonger trades, how many of each kind | `trades.yml` → `trades`, `shelf` |
 | Local goods, mixed fish | `trades.yml` → `local`, `mix` |
-| What eating a fish does | `fish.yml` → `eat` |
+| What eating a fish does | `eat` in `fish/` |
 | Rumor places, days and lines | `advanced.yml` → `hotspot` |
 | Chum, fish notes | `advanced.yml` → `chum`, `seek-chance` |
 | What luck does | `advanced.yml` → `luck-effect` |
@@ -28,7 +28,22 @@ Texts are written "Chinese | English" and `language` in `config.yml` picks a sid
 
 A broken entry is skipped and the console says which one and why. Add `enabled: false` to turn one off.
 
+## How the files work
+
+`fish/` and `oddities/` follow the same rules, much like MythicMobs:
+
+- The outermost name is the id. No two of the same kind may share one
+- A file can hold one entry or many. Name files as you like
+- Use subfolders if it helps, such as `fish/mine/lake.yml`
+- Built-in files can be deleted, moved or renamed and will not come back. Delete the whole folder and run `/fishing reload` to get them all back
+- Use the id of a built-in one and yours wins. The console mentions it
+- A mistake only loses that one entry, and the console names the file and the entry
+
+`fish.yml` and `events.yml` from 1.19.0 and before move over by themselves with your changes. The old files are in `backup/before-split`.
+
 ## Adding a fish
+
+Make a file in `fish/`, such as `mine.yml`:
 
 ```yaml
 my_fish:
@@ -59,7 +74,7 @@ Add `ice-hole: true` to a place and it only counts in small holes in the ice. `h
 
 For a one-off spot, `where: [desert]` works too, with `hint` for the text.
 
-Every field of `fish.yml`:
+Every field of a fish:
 
 | Field | Meaning | If left out |
 | --- | --- | --- |
@@ -79,25 +94,28 @@ Every field of `fish.yml`:
 | `glint` | `true` for an enchanted glint | No |
 | `enabled` | `false` turns it off | `true` |
 
-`places` take `name`, `biomes`, `world` `ice-hole` for holes in the ice only, and `high-up` for high places only.
+`places` take `name`, `biomes`, `world`, `ice-hole` for holes in the ice only, and `high-up` for high places only.
 
-## Adding an event
+## Adding an oddity
+
+Make a file in `oddities/`, such as `mine.yml`:
 
 ```yaml
-threat:
-  my_event:
-    name: "三隻生氣的山羊 | Three Angry Goats"
-    say: "為什麼是山羊 | Why goats"
-    weight: 10
-    do:
-      - {sound: entity.goat.screaming.ambient, far: true}
-      - {wait: 20}
-      - {mob: goat, count: 3, chase: 8, health: 40}
-    prize: ["scale", "goat_horn 30%"]
+my_event:
+  kind: threat
+  name: "三隻生氣的山羊 | Three Angry Goats"
+  say: "為什麼是山羊 | Why goats"
+  weight: 10
+  do:
+    - {sound: entity.goat.screaming.ambient, far: true}
+    - {wait: 20}
+    - {mob: goat, count: 3, chase: 8, health: 40}
+  prize: ["scale", "goat_horn 30%"]
 ```
 
 | Field | Meaning | If left out |
 | --- | --- | --- |
+| `kind` | `threat`, `surprise` or `absurd` | Required |
 | `name`, `say` | Name, and a line only the angler sees. `%player%` is the angler | The id, empty |
 | `weight` | Higher comes up more often | 10 |
 | `sign` | `smoke` `dark` `sparkle` `strange` `bubbles` `none` | Threats `dark`, surprises `sparkle`, absurd ones `strange` |

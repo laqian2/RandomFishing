@@ -158,7 +158,7 @@ worlds: []
 keep-out: []
 
 
-# 想加自己的魚？看 fish.yml       Your own fish? See fish.yml
-# 想加自己的威脅或驚喜？看 events.yml   Your own threats or surprises? See events.yml
+# 想加自己的魚？看 fish 資料夾的 example.yml       Your own fish? See example.yml in the fish folder
+# 想加自己的威脅或驚喜？看 oddities 資料夾   Your own threats or surprises? See the oddities folder
 # 想改魚販換什麼？看 trades.yml     What the fishmonger trades? See trades.yml
 # 想調更細？看 advanced.yml（不看也沒關係）  Finer control? See advanced.yml (optional)

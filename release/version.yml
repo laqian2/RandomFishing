@@ -1,7 +1,7 @@
 # 插件靠這個檔案知道有沒有新版｜The plugin reads this to find new versions
-version: '1.19.0'
+version: '1.20.0'
 needs: '26.3'
-sha256: 4856bd48e8a625b59b2081ecac521c1ab4e37e1971d60627e99375ea6354606b
+sha256: d30137ff6fd62f9017b41bac5e363778393bab0de8d7a92f4bd46f2519895869
 notes:
-  zh: ["高空的魚：Y 180 以上、看得到天的水裡有 8 種新的魚，空島上 3×3 的小池子就能釣", "終界也放寬成 3×3、兩格深"]
-  en: ["Fish of the high places: 8 new fish in water at Y 180 or above, even in a 3×3 pool on a sky island", "The End is relaxed to 3×3 and two deep as well"]
+  zh: ["魚和怪事分成 fish、oddities 資料夾，跟 MythicMobs 的習慣一樣", "改過的會自動搬過去"]
+  en: ["Fish and oddities now have their own folders, much like MythicMobs", "Your changes move over by themselves"]

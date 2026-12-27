@@ -44,7 +44,7 @@ import java.util.Map;
 import java.util.Random;
 import java.util.Set;
 
-/** events.yml 的 do：每一行是一個動作，從上到下做。寫法在 docs/CUSTOMIZE.md。 */
+/** oddities 資料夾的 do：每一行是一個動作，從上到下做。寫法在 docs/CUSTOMIZE.md。 */
 final class Actions {
     static final Set<String> VERBS = Set.of("mob", "tower", "tnt", "anvils", "effect", "pull", "siren", "zap", "freeze", "hurt", "give", "xp",
             "school", "thief", "letter", "sound", "particle", "wait", "rain", "lightning", "fireworks", "block", "rainbow");
@@ -79,7 +79,7 @@ final class Actions {
             try {
                 act(s, a);
             } catch (RuntimeException | LinkageError e) {
-                plugin.getLogger().log(java.util.logging.Level.WARNING, "events.yml > " + s.what.id() + " > " + a.verb + " 做不出來，先跳過｜skipped", e);
+                plugin.getLogger().log(java.util.logging.Level.WARNING, "oddities > " + s.what.id() + " > " + a.verb + " 做不出來，先跳過｜skipped", e);
             }
         }
         s.played = true;

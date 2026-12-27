@@ -2,6 +2,13 @@
 
 **繁體中文** | [English](CHANGELOG.en.md)
 
+## 1.20.0
+
+- `fish.yml` 分成 `fish` 資料夾，一個地方一個檔案。`events.yml` 分成 `oddities` 資料夾：威脅、驚喜、離譜
+- 照 MythicMobs 的習慣：最外層是代號，一個檔案可以寫很多種，檔名隨便取，也能開子資料夾。都附 `example.yml` 可以照抄
+- 怪事多一個欄位 `kind`，寫 `threat`、`surprise` 或 `absurd`
+- 你改過、加上、刪掉的都會自動搬過去，舊檔在 `backup/before-split`
+
 ## 1.19.0
 
 - 新增高空的魚：Y 180 以上、看得到天的水裡，有 8 種只住在天上的魚，圖鑑多一章「高空」。釣上來時會帶一點雲

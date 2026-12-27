@@ -12,11 +12,11 @@
 | --- | --- |
 | 機率 | `/fishing chance`，或 `config.yml` → `chance` |
 | 傷害、開關 | `config.yml` |
-| 魚的名字、大小、哪裡釣 | `fish.yml` |
-| 威脅、驚喜、離譜 | `events.yml` |
+| 魚的名字、大小、哪裡釣 | `fish/` |
+| 威脅、驚喜、離譜 | `oddities/` |
 | 魚販換什麼、賣什麼、每類擺幾樣 | `trades.yml` → `trades`、`shelf` |
 | 地方特產、雜魚 | `trades.yml` → `local`、`mix` |
-| 魚吃了的效果 | `fish.yml` → `eat` |
+| 魚吃了的效果 | `fish/` 裡的 `eat` |
 | 傳聞的地點、天數、台詞 | `advanced.yml` → `hotspot` |
 | 窩料、尋魚單 | `advanced.yml` → `chum`、`seek-chance` |
 | 幸運的效果 | `advanced.yml` → `luck-effect` |
@@ -28,7 +28,22 @@
 
 寫壞的一項只會被略過，後台會告訴你是哪一個、哪裡錯。不想要的加 `enabled: false`。
 
+## 檔案怎麼分
+
+`fish/` 和 `oddities/` 的規則都一樣，跟 MythicMobs 的習慣相同：
+
+- 最外層的名字就是代號，同一種東西的代號不能重複
+- 一個檔案可以寫一種，也可以寫很多種。檔名隨便取
+- 可以自己開子資料夾整理，例如 `fish/我的/湖.yml`
+- 內建的檔案刪掉、搬走、改名都可以，不會再長回來。整個資料夾刪掉再 `/fishing reload`，內建的會全部回來
+- 代號跟內建的一樣，就用你的。後台會提醒一次
+- 寫錯只會少那一種，後台會說是哪個檔案的哪一個
+
+1.19.0 以前的 `fish.yml` 和 `events.yml` 會自動搬過來，改過的都保留，原本的檔案在 `backup/before-split`。
+
 ## 加一種魚
+
+在 `fish/` 開一個檔案，例如 `mine.yml`：
 
 ```yaml
 my_fish:
@@ -59,7 +74,7 @@ places:
 
 只有一種魚要特別的地方，也可以直接寫 `where: [desert]`，提示用 `hint` 寫。
 
-`fish.yml` 全部的欄位：
+魚全部的欄位：
 
 | 欄位 | 意思 | 沒寫的話 |
 | --- | --- | --- |
@@ -81,23 +96,26 @@ places:
 
 `places` 的欄位：`name` 名字、`biomes` 生態域、`world` 哪個世界、`ice-hole` 只算冰洞、`high-up` 只算高空。
 
-## 加一件事
+## 加一件怪事
+
+在 `oddities/` 開一個檔案，例如 `mine.yml`：
 
 ```yaml
-threat:
-  my_event:
-    name: "三隻生氣的山羊 | Three Angry Goats"
-    say: "為什麼是山羊 | Why goats"
-    weight: 10
-    do:
-      - {sound: entity.goat.screaming.ambient, far: true}
-      - {wait: 20}
-      - {mob: goat, count: 3, chase: 8, health: 40}
-    prize: ["scale", "goat_horn 30%"]
+my_event:
+  kind: threat
+  name: "三隻生氣的山羊 | Three Angry Goats"
+  say: "為什麼是山羊 | Why goats"
+  weight: 10
+  do:
+    - {sound: entity.goat.screaming.ambient, far: true}
+    - {wait: 20}
+    - {mob: goat, count: 3, chase: 8, health: 40}
+  prize: ["scale", "goat_horn 30%"]
 ```
 
 | 欄位 | 意思 | 沒寫的話 |
 | --- | --- | --- |
+| `kind` | `threat` 威脅、`surprise` 驚喜、`absurd` 離譜 | 一定要寫 |
 | `name`、`say` | 名字、只有自己看到的一句話，`%player%` 是釣到的人 | 代號、空的 |
 | `weight` | 越大越常出現 | 10 |
 | `sign` | 徵兆：`smoke` `dark` `sparkle` `strange` `bubbles` `none` | 威脅 `dark`、驚喜 `sparkle`、離譜 `strange` |

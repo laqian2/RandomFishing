@@ -1,0 +1,34 @@
+# 自訂的怪事範例：照抄一段就多一種  Custom oddity example: copy a block to add one
+# ==========================================
+# 一個檔案可以寫一種或很多種，檔名隨便取，也可以自己開子資料夾整理。最外層的名字就是代號，不能重複
+# A file can hold one or many. Name files as you like, and use subfolders if it helps. The outermost name is the id
+#
+# 新增：複製下面這段到新的檔案，改代號，把 enabled 改成 true，再打 /fishing reload
+# To add one: copy the block below into a new file, change the id, set enabled to true, then /fishing reload
+# 馬上試：/fishing test 代號  Try it right away: /fishing test <id>
+# 不要某一種：整段刪掉，或寫 enabled: false  To drop one: delete its block, or write enabled: false
+#
+# kind      threat 威脅、surprise 驚喜、absurd 離譜，一定要寫  Required
+# weight    越大越常出現（預設 10）  Higher comes up more often (default 10)
+# sign      咬鉤前的徵兆：smoke 冒煙  dark 水色變暗  sparkle 發亮  strange 怪怪的  bubbles 泡泡  none 沒有
+# say       只有自己看到的一句話，%player% 是名字  A line only the angler sees
+# announce  通知全服（離譜預設會）  Tell the server (absurd ones do by default)
+# prize     打贏或撐過後拿到的東西  Given for winning or surviving
+# do        發生什麼事，從上到下做  What happens, top to bottom
+# enabled   false 就不會出現  false turns it off
+#
+# do 能寫的動作和參數都在 docs/CUSTOMIZE.md
+# Every action and option is listed in docs/CUSTOMIZE.md
+#
+# 不管怎麼寫，都不會破壞方塊，也不會傷到動物、村民和擺設
+# Whatever you write, blocks, animals, villagers and decorations stay safe
+
+my_oddity:
+  enabled: false
+  kind: surprise
+  name: "一箱舊書 | A Crate of Old Books"
+  say: "封面都糊掉了 | The covers are all washed out"
+  weight: 10
+  do:
+    - {particle: happy_villager, count: 12}
+    - {give: ["book 1-3"]}

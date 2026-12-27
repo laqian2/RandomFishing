@@ -1,0 +1,66 @@
+# 高山 Mountains
+# 寫法在 example.yml，改完打 /fishing reload  How to write one is in example.yml. Then /fishing reload
+
+stream_sculpin:
+  name: "溪哥 | Stream Chub"
+  lore: "住得越高，水越好喝 | The higher you live, the better the water"
+  item: cod
+  rarity: common
+  length: [5, 16]
+  place: [mountain]
+
+cliff_goby:
+  name: "攀岩蝦虎 | Climbing Goby"
+  lore: "爬瀑布當運動 | Climbs waterfalls for exercise"
+  item: cod
+  model: stone
+  rarity: common
+  length: [4, 14]
+  eat: jump_boost 20
+  place: [mountain]
+
+cloud_trout:
+  name: "雲霧鱒 | Cloud Trout"
+  lore: "分不清楚哪邊是水，哪邊是雲 | Cannot tell water from cloud"
+  item: salmon
+  rarity: uncommon
+  length: [24, 76]
+  eat: slow_falling 25
+  place: [mountain]
+
+goat_fish:
+  name: "山羊魚 | Goatfish"
+  lore: "有鬍子，也會撞人 | Has a beard, and headbutts"
+  item: cod
+  model: goat_horn
+  rarity: uncommon
+  length: [18, 56]
+  eat: jump_boost 30
+  place: [mountain]
+
+echo_char:
+  name: "回音鮭 | Echo Char"
+  lore: "叫牠一聲，牠會晚一點回你 | Call it and it answers a little late"
+  item: salmon
+  rarity: rare
+  length: [36, 110]
+  place: [mountain]
+
+emerald_scale:
+  name: "翡翠鱗 | Emerald Scale"
+  lore: "村民看到牠會很激動 | Villagers get very excited about it"
+  item: cod
+  model: emerald
+  rarity: rare
+  length: [20, 70]
+  place: [mountain]
+
+sky_carp:
+  name: "快要變成龍的鯉魚 | Carp Almost a Dragon"
+  lore: "還差一座瀑布 | One waterfall to go"
+  item: salmon
+  rarity: legendary
+  length: [110, 330]
+  eat: slow_falling 60
+  place: [mountain]
+  glint: true

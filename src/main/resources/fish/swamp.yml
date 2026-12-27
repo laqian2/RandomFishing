@@ -1,0 +1,66 @@
+# 沼澤 Swamps
+# 寫法在 example.yml，改完打 /fishing reload  How to write one is in example.yml. Then /fishing reload
+
+bog_minnow:
+  name: "泥沼小魚 | Bog Minnow"
+  lore: "視線不好，都用猜的 | Cannot see much. Mostly guesses"
+  item: cod
+  rarity: common
+  length: [4, 13]
+  place: [swamp]
+
+snakehead:
+  name: "鱧魚 | Snakehead"
+  lore: "離開水也能活，順便去散步 | Lives out of water, goes for walks"
+  item: cod
+  rarity: common
+  length: [28, 92]
+  place: [swamp]
+
+lily_gourami:
+  name: "睡蓮攀鱸 | Lily Gourami"
+  lore: "在葉子底下偷聽 | Eavesdrops from under the pads"
+  item: tropical_fish
+  model: lily_pad
+  rarity: uncommon
+  length: [10, 32]
+  place: [swamp]
+
+slime_eel:
+  name: "黏液鰻 | Slime Eel"
+  lore: "放下牠之後，牠還在你手上 | You put it down and it is still in your hand"
+  item: cod
+  model: slime_ball
+  rarity: uncommon
+  length: [30, 96]
+  eat: jump_boost 30
+  place: [swamp]
+  time: night
+
+witch_kettle_fish:
+  name: "女巫鍋裡逃出來的魚 | Fish That Escaped the Cauldron"
+  lore: "差兩樣材料就煮好了 | Two ingredients short of being soup"
+  item: cod
+  model: cauldron
+  rarity: rare
+  length: [16, 54]
+  eat: glowing 30
+  place: [swamp]
+
+root_guardian:
+  name: "紅樹根守衛 | Mangrove Root Warden"
+  lore: "數過每一條根 | Has counted every root"
+  item: salmon
+  model: mangrove_propagule
+  rarity: rare
+  length: [40, 130]
+  place: [swamp]
+
+swamp_oracle:
+  name: "沼澤占卜師 | Swamp Oracle"
+  lore: "牠早就知道今天會被你釣到 | It knew you would catch it today"
+  item: cod
+  rarity: legendary
+  length: [70, 230]
+  place: [swamp]
+  glint: true

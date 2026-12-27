@@ -2,6 +2,13 @@
 
 [繁體中文](CHANGELOG.md) | **English**
 
+## 1.20.0
+
+- `fish.yml` is now the `fish` folder with a file per place. `events.yml` is now the `oddities` folder: threats, surprises and absurdities
+- Much like MythicMobs: the outermost name is the id, a file can hold many, name files as you like, and subfolders work. Each folder has an `example.yml` to copy
+- Oddities have a new field, `kind`: `threat`, `surprise` or `absurd`
+- Everything you changed, added or removed moves over by itself. The old files are in `backup/before-split`
+
 ## 1.19.0
 
 - New: fish of the high places. Water at Y 180 or above with open sky has 8 fish found nowhere else, with their own chapter in the book. They bring a little cloud up with them

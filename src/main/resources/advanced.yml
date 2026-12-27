@@ -2,8 +2,8 @@
 # Advanced settings. Texts are written "Chinese | English" and the language in config.yml picks one side
 
 
-# 地點：fish.yml 的 place 用的就是這些代號，也是圖鑑的章節。可以自己加，例如把資料包的生態域加進來
-# Places: fish.yml refers to these ids, and each is a chapter in the book. Add your own, such as datapack biomes
+# 地點：fish 資料夾裡的 place 用的就是這些代號，也是圖鑑的章節。可以自己加，例如把資料包的生態域加進來
+# Places: the files in the fish folder refer to these ids, and each is a chapter in the book. Add your own, such as datapack biomes
 # biomes 可寫 .* 代表任何字，不寫就是整個世界｜.* matches anything. Leave out for the whole world
 places:
   ocean:

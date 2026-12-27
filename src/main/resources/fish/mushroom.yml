@@ -1,0 +1,38 @@
+# 蘑菇島 Mushroom fields
+# 寫法在 example.yml，改完打 /fishing reload  How to write one is in example.yml. Then /fishing reload
+
+spore_puffer:
+  name: "孢子河豚 | Spore Puffer"
+  lore: "打噴嚏會長出東西 | Things grow where it sneezes"
+  item: pufferfish
+  model: red_mushroom
+  rarity: common
+  length: [7, 23]
+  place: [mushroom]
+
+mooshroom_fish:
+  name: "蘑菇牛魚 | Mooshroom Fish"
+  lore: "可以剪毛，但是沒有毛 | Can be sheared, though it has no wool"
+  item: cod
+  model: mushroom_stew
+  rarity: uncommon
+  length: [24, 80]
+  place: [mushroom]
+
+castaway_cod:
+  name: "荒島漂流鱈 | Castaway Cod"
+  lore: "在這裡住很久了，不想被救 | Has lived here for years. Does not want rescuing"
+  item: cod
+  model: filled_map
+  rarity: rare
+  length: [30, 90]
+  place: [mushroom]
+
+mycelium_emperor:
+  name: "菌絲大帝 | Mycelium Emperor"
+  lore: "整座島都是牠的一部分 | The whole island is part of it"
+  item: salmon
+  rarity: legendary
+  length: [70, 220]
+  place: [mushroom]
+  glint: true

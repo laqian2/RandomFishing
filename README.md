@@ -161,7 +161,8 @@ Minecraft 伺服器插件，支援 Paper、Spigot 26.3
 ## 設定檔
 
 - `config.yml`：機率、各稀有度的 %、傷害、開關，看這個就夠了
-- `fish.yml`、`events.yml`、`trades.yml`：魚、怪事、魚販，照格式就能加自己的
+- `fish/`、`oddities/`：魚、怪事。照抄裡面的 `example.yml` 就能加自己的，一個檔案可以寫很多種，也可以開子資料夾
+- `trades.yml`：魚販換什麼
 - `advanced.yml`：地點、魚餌、瓶中信、圖鑑獎勵、文字
 
 更多說明：[魚和怪事總表](docs/ITEMS.md)、[自訂說明](docs/CUSTOMIZE.md)、[更新紀錄](CHANGELOG.md)

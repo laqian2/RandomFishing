@@ -1,0 +1,76 @@
+# 森林 Forests
+# 寫法在 example.yml，改完打 /fishing reload  How to write one is in example.yml. Then /fishing reload
+
+leaf_fish:
+  name: "枯葉魚 | Leaf Fish"
+  lore: "秋天會認錯親戚 | Mistakes strangers for family in autumn"
+  item: cod
+  model: leaf_litter
+  rarity: common
+  length: [5, 14]
+  place: [forest]
+
+acorn_darter:
+  name: "橡實鏢鱸 | Acorn Darter"
+  lore: "會藏東西，也會忘記藏在哪 | Hides things, forgets where"
+  item: salmon
+  rarity: common
+  length: [4, 12]
+  eat: jump_boost 15
+  place: [forest]
+
+birch_whitefish:
+  name: "白樺白魚 | Birch Whitefish"
+  lore: "站直的時候完全看不出來 | Invisible when standing straight"
+  item: cod
+  model: birch_log
+  rarity: common
+  length: [16, 46]
+  place: [forest]
+
+mushroom_carp:
+  name: "蕈菇鯉 | Mushroom Carp"
+  lore: "雨後會長大一點 | Grows a little after rain"
+  item: salmon
+  model: brown_mushroom
+  rarity: uncommon
+  length: [18, 58]
+  place: [forest, mushroom]
+
+fox_trout:
+  name: "狐鱒 | Fox Trout"
+  lore: "聰明到知道這是魚餌，但是牠餓了 | Clever enough to know it is bait. But hungry"
+  item: salmon
+  rarity: uncommon
+  length: [24, 72]
+  eat: speed 20
+  place: [forest]
+  time: night
+
+beehive_barb:
+  name: "蜂蜜鯽 | Honey Barb"
+  lore: "很甜，會黏手 | Sweet, and sticky"
+  item: tropical_fish
+  model: honeycomb
+  rarity: uncommon
+  length: [9, 28]
+  place: [forest]
+  time: day
+
+antler_sturgeon:
+  name: "鹿角鱘 | Antlered Sturgeon"
+  lore: "冬天會掉，春天再長 | Shed in winter, regrown by spring"
+  item: cod
+  rarity: rare
+  length: [80, 250]
+  place: [forest]
+
+forest_spirit:
+  name: "森之主 | Lord of the Forest"
+  lore: "牠離開的地方會長出苔蘚 | Moss grows wherever it has been"
+  item: salmon
+  model: oak_sapling
+  rarity: legendary
+  length: [30, 110]
+  place: [forest]
+  glint: true
