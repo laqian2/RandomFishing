@@ -1,0 +1,85 @@
+# 怪東西，哪裡都可能釣到 Oddballs, anywhere
+# 寫法在 example.yml，改完打 /fishing reload  How to write one is in example.yml. Then /fishing reload
+
+fried_fish:
+  name: "已經煎好的魚 | Pre-Fried Fish"
+  lore: "釣上來的時候就這樣了 | It was like this when it came up"
+  item: cooked_salmon
+  rarity: rare
+  length: [20, 60]
+  place: [odd]
+
+upside_cod:
+  name: "游反的鱈魚 | Backwards Cod"
+  lore: "牠覺得是大家游反了 | Thinks everyone else is backwards"
+  item: cod
+  rarity: uncommon
+  length: [20, 70]
+  eat: slow_falling 12
+  place: [odd]
+
+invisible_fish:
+  name: "隱形魚 | Invisible Fish"
+  lore: "你確定有釣到嗎 | Are you sure you caught something"
+  item: cod
+  model: light_gray_stained_glass_pane
+  rarity: uncommon
+  length: [10, 40]
+  eat: invisibility 20
+  place: [odd]
+
+cardboard_fish:
+  name: "紙板做的魚 | Cardboard Fish"
+  lore: "有人花了不少時間 | Somebody put real time into this"
+  item: cod
+  model: paper
+  rarity: uncommon
+  length: [15, 50]
+  place: [odd]
+
+rubber_duck:
+  name: "黃色小鴨 | Rubber Duck"
+  lore: "不是魚，但是牠很堅持 | Not a fish. It insists otherwise"
+  item: cod
+  model: yellow_wool
+  rarity: rare
+  length: [8, 20]
+  place: [odd]
+
+business_fish:
+  name: "在上班的魚 | Fish at Work"
+  lore: "現在不方便講話 | Cannot talk right now"
+  item: salmon
+  model: writable_book
+  rarity: rare
+  length: [25, 75]
+  place: [odd]
+
+your_other_sock:
+  name: "你不見的那隻襪子 | Your Missing Sock"
+  lore: "原來在這裡 | So this is where it went"
+  item: cod
+  model: white_carpet
+  rarity: rare
+  length: [12, 30]
+  place: [odd]
+
+fish_with_hat:
+  name: "戴帽子的魚 | Fish with a Hat"
+  lore: "帽子不賣 | The hat is not for sale"
+  item: salmon
+  model: leather_helmet
+  rarity: rare
+  length: [22, 66]
+  place: [odd]
+
+developer_fish:
+  name: "沒做完的魚 | Unfinished Fish"
+  lore: "待辦：補上說明 | TODO: write a description"
+  item: cod
+  model: command_block
+  rarity: legendary
+  length: [40, 130]
+  eat: levitation 3
+  place: [odd]
+  glint: true

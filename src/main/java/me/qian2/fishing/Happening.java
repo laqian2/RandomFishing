@@ -8,7 +8,7 @@ import java.util.List;
 import java.util.Locale;
 import java.util.Map;
 
-/** events.yml 裡的一件事：威脅、驚喜或離譜。 */
+/** oddities 資料夾裡的一件事：威脅、驚喜或離譜。 */
 record Happening(String id, Kind kind, String name, String say, double weight, String sign, boolean announce, String world, List<Map<?, ?>> steps, List<String> prize, org.bukkit.Material icon) {
     enum Kind { THREAT, SURPRISE, ABSURD }
 
@@ -16,7 +16,13 @@ record Happening(String id, Kind kind, String name, String say, double weight, S
 
     String title(String who) { return Text.pick(name).replace("%player%", who); }
 
-    static Happening parse(String id, Kind kind, ConfigurationSection s) {
+    static Happening parse(String id, ConfigurationSection s) {
+        Kind kind;
+        try {
+            kind = Kind.valueOf(s.getString("kind", "").trim().toUpperCase(Locale.ROOT));
+        } catch (IllegalArgumentException e) {
+            throw new IllegalArgumentException("kind 要寫 threat、surprise 或 absurd｜kind must be threat, surprise or absurd");
+        }
         List<Map<?, ?>> steps = s.getMapList("do");
         if (steps.isEmpty()) throw new IllegalArgumentException("缺少 do｜missing do");
         for (Map<?, ?> m : steps) Actions.Args.verb(m);

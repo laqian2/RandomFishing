@@ -1,0 +1,77 @@
+# 平原草甸 Plains and meadows
+# 寫法在 example.yml，改完打 /fishing reload  How to write one is in example.yml. Then /fishing reload
+
+bitterling:
+  name: "鰟鮍 | Bitterling"
+  lore: "很小，但是有七種顏色 | Tiny, with seven colors"
+  item: tropical_fish
+  rarity: common
+  length: [4, 11]
+  place: [plains]
+
+grass_carp:
+  name: "草魚 | Grass Carp"
+  lore: "吃素，但是體格很好 | Vegetarian, and very well built"
+  item: cod
+  rarity: common
+  length: [35, 110]
+  place: [plains]
+
+wheat_barb:
+  name: "麥穗魚 | Wheat Barb"
+  lore: "收成的時候特別多 | Shows up at harvest time"
+  item: salmon
+  model: wheat
+  rarity: common
+  length: [8, 26]
+  place: [plains]
+  time: day
+
+sunflower_bass:
+  name: "向日葵鱸 | Sunflower Bass"
+  lore: "整天都面向太陽 | Faces the sun all day"
+  item: tropical_fish
+  model: sunflower
+  rarity: uncommon
+  length: [22, 66]
+  eat: night_vision 30
+  place: [plains]
+  time: day
+  weather: clear
+
+ladybug_puffer:
+  name: "瓢蟲河豚 | Ladybug Puffer"
+  lore: "背上剛好七個點 | Exactly seven spots"
+  item: pufferfish
+  rarity: uncommon
+  length: [8, 26]
+  place: [plains]
+
+petal_koi:
+  name: "錦鯉將軍 | General Koi"
+  lore: "池塘裡的大家都聽牠的 | Everyone in the pond answers to it"
+  item: tropical_fish
+  rarity: rare
+  length: [40, 100]
+  eat: luck 30
+  place: [plains, cherry, jungle]
+
+cow_fish:
+  name: "乳牛魚 | Dairy Fish"
+  lore: "不要問牠奶從哪裡來 | Do not ask where the milk comes from"
+  item: cod
+  model: milk_bucket
+  rarity: rare
+  length: [30, 100]
+  place: [plains]
+
+scarecrow_pike:
+  name: "稻草人狗魚 | Scarecrow Pike"
+  lore: "站在水裡看田，已經很多年了 | Has watched the fields from the water for years"
+  item: salmon
+  model: carved_pumpkin
+  rarity: legendary
+  length: [80, 240]
+  place: [plains]
+  time: night
+  glint: true

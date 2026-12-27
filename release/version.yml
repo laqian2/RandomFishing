@@ -1,7 +1,7 @@
 # 插件靠這個檔案知道有沒有新版｜The plugin reads this to find new versions
-version: '1.20.0'
+version: '1.21.0'
 needs: '26.3'
-sha256: f3243430e8efa35a994c84f3b0f5e7ae0c10d34bf91e4dbba9c986d33459d5b4
+sha256: bb9d18883ee4684168c70590a766d8ee7da5c0f7518e4be70715ac7c63119364
 notes:
   zh: ["地獄釣魚：釣竿在鐵砧貼上抗火的附魔書，就能在岩漿裡釣，有 10 種新的魚", "config.yml 可以分別關掉地獄釣魚和終界釣魚"]
   en: ["Fishing in the Nether: put Fire Protection on a rod at an anvil and fish in lava, with 10 new fish", "Fishing in the Nether and in the End can each be turned off in config.yml"]

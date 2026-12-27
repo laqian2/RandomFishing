@@ -7,7 +7,7 @@
   <groupId>me.qian2</groupId>
   <artifactId>RandomFishing</artifactId>
   <!-- 要跟 src/main/resources/plugin.yml 一樣 Keep in step with plugin.yml -->
-  <version>1.20.0</version>
+  <version>1.21.0</version>
   <packaging>jar</packaging>
   <name>RandomFishing</name>
   <url>https://github.com/laqian2/RandomFishing</url>

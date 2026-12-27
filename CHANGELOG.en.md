@@ -2,7 +2,7 @@
 
 [繁體中文](CHANGELOG.md) | **English**
 
-## 1.20.0
+## 1.21.0
 
 - New: Nether fishing. Put **Fire Protection** on a rod at an anvil and fish in lava. The bobber floats on it, the wait and the feel follow vanilla, and Lure, Luck of the Sea, Unbreaking and luck all work
 - Rods without it sink as in vanilla, with a hint above the hotbar
@@ -14,6 +14,13 @@
 - Turning off Nether, End, high-place or ice-hole fish also takes them out of the book, so it can still be completed
 - Fish notes only name a Nether fish while you are there
 - If your book was complete it now shows 10 left. Rewards already claimed stay yours
+
+## 1.20.0
+
+- `fish.yml` is now the `fish` folder with a file per place. `events.yml` is now the `oddities` folder: threats, surprises and absurdities
+- Much like MythicMobs: the outermost name is the id, a file can hold many, name files as you like, and subfolders work. Each folder has an `example.yml` to copy
+- Oddities have a new field, `kind`: `threat`, `surprise` or `absurd`
+- Everything you changed, added or removed moves over by itself. The old files are in `backup/before-split`
 
 ## 1.19.0
 

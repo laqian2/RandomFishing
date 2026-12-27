@@ -1,0 +1,100 @@
+# 到處都有 Anywhere
+# 寫法在 example.yml，改完打 /fishing reload  How to write one is in example.yml. Then /fishing reload
+
+pebble_goby:
+  name: "石頭蝦虎 | Pebble Goby"
+  lore: "常被當成石頭，也常被踩到 | Often mistaken for a pebble, and stepped on"
+  item: cod
+  rarity: common
+  length: [6, 18]
+
+puddle_minnow:
+  name: "水窪小魚 | Puddle Minnow"
+  lore: "只要有水，牠就有辦法 | Add water and it will manage"
+  item: salmon
+  rarity: common
+  length: [3, 9]
+
+drizzle_loach:
+  name: "毛毛雨鰍 | Drizzle Loach"
+  lore: "雨越小，牠越興奮 | The lighter the rain, the happier it gets"
+  item: cod
+  rarity: common
+  length: [8, 26]
+  weather: rain
+
+moonfish:
+  name: "月光魚 | Moonfish"
+  lore: "只在晚上浮上來看月亮 | Comes up at night to look at the moon"
+  item: cod
+  rarity: uncommon
+  length: [30, 110]
+  eat: night_vision 40
+  time: night
+
+rain_carp:
+  name: "聽雨鯉 | Rain Carp"
+  lore: "下雨時心情特別好 | In a good mood when it rains"
+  item: salmon
+  rarity: uncommon
+  length: [25, 85]
+  weather: rain
+
+noon_perch:
+  name: "午睡鱸 | Noon Perch"
+  lore: "中午會浮在水面睡覺 | Naps on the surface at midday"
+  item: cod
+  rarity: uncommon
+  length: [22, 78]
+  eat: slowness 8
+  time: day
+  weather: clear
+
+night_market_snapper:
+  name: "夜市紅鯛 | Night Market Snapper"
+  lore: "越晚越有精神 | Gets livelier as the night goes on"
+  item: tropical_fish
+  rarity: uncommon
+  length: [20, 64]
+  eat: speed 15
+  time: night
+  weather: clear
+
+thunder_catfish:
+  name: "雷鯰 | Thunder Catfish"
+  lore: "打雷的時候，其實是牠在翻身 | The thunder is just it rolling over"
+  item: cod
+  rarity: rare
+  length: [60, 210]
+  eat: speed 20
+  weather: thunder
+
+starlight_sturgeon:
+  name: "星河鱘 | Starlight Sturgeon"
+  lore: "背上的光點，跟今晚的星星位置一樣 | The lights on its back match tonight's stars"
+  item: salmon
+  rarity: legendary
+  length: [120, 380]
+  eat: night_vision 90
+  time: night
+  weather: clear
+  glint: true
+
+storm_dragonfish:
+  name: "雷雨龍魚 | Storm Dragonfish"
+  lore: "老漁夫說看到牠就該回家了 | Old fishers say it means go home"
+  item: cod
+  rarity: legendary
+  length: [150, 460]
+  eat: speed 45
+  weather: thunder
+  glint: true
+
+gold_koi:
+  name: "許願金鯉 | Wishing Koi"
+  lore: "吞過太多硬幣，現在很值錢 | Swallowed so many coins it is worth a fortune"
+  item: tropical_fish
+  rarity: legendary
+  length: [60, 160]
+  time: day
+  glint: true

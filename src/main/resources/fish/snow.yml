@@ -1,0 +1,57 @@
+# 雪地 Snowy lands
+# 寫法在 example.yml，改完打 /fishing reload  How to write one is in example.yml. Then /fishing reload
+
+snow_sculpin:
+  name: "雪球杜父魚 | Snowball Sculpin"
+  lore: "圓的，滾得比游得快 | Round. Rolls faster than it swims"
+  item: cod
+  model: snowball
+  rarity: common
+  length: [6, 18]
+  place: [snow]
+
+mitten_grayling:
+  name: "手套茴魚 | Mitten Grayling"
+  lore: "只有一隻，另一隻不見了 | There is only one. The other got lost"
+  item: salmon
+  rarity: common
+  length: [18, 52]
+  place: [snow]
+
+snow_globe_fish:
+  name: "雪花球裡的魚 | Snow Globe Fish"
+  lore: "搖一搖牠會生氣 | Shaking it makes it angry"
+  item: tropical_fish
+  model: glass
+  rarity: uncommon
+  length: [6, 20]
+  place: [snow]
+
+yeti_catfish:
+  name: "雪怪鯰 | Yeti Catfish"
+  lore: "只有模糊的照片 | Only blurry photos exist"
+  item: cod
+  model: white_wool
+  rarity: rare
+  length: [70, 220]
+  place: [snow]
+
+hibernating_bass:
+  name: "還在冬眠的鱸魚 | Still-Hibernating Bass"
+  lore: "拜託小聲一點 | Please keep it down"
+  item: salmon
+  rarity: rare
+  length: [40, 120]
+  eat: slowness 10
+  place: [snow]
+  time: night
+
+winter_monarch:
+  name: "冬之王 | Winter Monarch"
+  lore: "牠一走，雪就開始融 | When it leaves, the thaw begins"
+  item: salmon
+  model: diamond
+  rarity: legendary
+  length: [90, 280]
+  place: [snow]
+  glint: true

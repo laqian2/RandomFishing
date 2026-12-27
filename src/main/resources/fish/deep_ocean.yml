@@ -1,0 +1,65 @@
+# 深海 Deep oceans
+# 寫法在 example.yml，改完打 /fishing reload  How to write one is in example.yml. Then /fishing reload
+
+lantern_eel:
+  name: "提燈鰻 | Lantern Eel"
+  lore: "自己帶燈，不用等天亮 | Brings its own light"
+  item: cod
+  rarity: uncommon
+  length: [40, 140]
+  eat: night_vision 40
+  place: [deep, swamp]
+
+softfish:
+  name: "黑柔魚 | Black Softfish"
+  lore: "壓力很大，但是習慣了 | Under a lot of pressure, but used to it"
+  item: cod
+  rarity: common
+  length: [12, 36]
+  place: [deep]
+
+hatchetfish:
+  name: "斧頭魚 | Hatchetfish"
+  lore: "很薄，側面才看得出是魚 | So thin you only notice from the side"
+  item: salmon
+  model: iron_nugget
+  rarity: common
+  length: [4, 12]
+  place: [deep]
+
+gulper:
+  name: "大嘴鰻 | Gulper Eel"
+  lore: "先吞再說 | Swallow first, ask later"
+  item: cod
+  rarity: uncommon
+  length: [50, 170]
+  place: [deep]
+
+anglerfish:
+  name: "鮟鱇 | Anglerfish"
+  lore: "牠也在釣魚 | It was fishing too"
+  item: cod
+  model: glow_ink_sac
+  rarity: rare
+  length: [30, 120]
+  eat: night_vision 60
+  place: [deep]
+
+giant_isopod:
+  name: "大王具足蟲 | Giant Isopod"
+  lore: "牠說牠算魚 | It says it counts as a fish"
+  item: cod
+  model: armadillo_scute
+  rarity: rare
+  length: [18, 50]
+  place: [deep]
+
+abyss_king:
+  name: "深淵魚王 | King of the Deep"
+  lore: "牠讓你釣到的 | It let you catch it"
+  item: cod
+  rarity: legendary
+  length: [200, 620]
+  eat: conduit_power 45
+  place: [deep]
+  glint: true

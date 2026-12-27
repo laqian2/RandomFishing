@@ -18,7 +18,7 @@ import static me.qian2.shared.Text.say;
 
 /** 測試箱子裡的內容：魚照地點分，還有魚餌和奇遇。next 是挑下一竿釣到什麼，不是拿東西。 */
 final class Menu {
-    /** 挑過的圖示。新加的奇遇不用寫在這裡，會自己從內容挑；想指定就在 events.yml 寫 icon。 */
+    /** 挑過的圖示。新加的奇遇不用寫在這裡，會自己從內容挑；想指定就在它的檔案寫 icon。 */
     private static final Map<String, String> ICONS = Chest.table("""
             tnt=tnt tnt_bundle=tnt_minecart drowned_angler=trident puffer_rain=pufferfish guardian_curse=prismarine_crystals pulled_in=lead deep_giant=drowned_spawn_egg haunted_boots=leather_boots
             electric_eel=lightning_rod siren=music_disc_wait ink_bomb=ink_sac wet_hive=bee_nest cold_snap=ice chicken_jockey=chicken_spawn_egg ghost_crew=skeleton_skull wisps=soul_lantern

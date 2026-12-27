@@ -44,11 +44,8 @@ public final class Updates {
     public void sync(String name) {
         File file = new File(plugin.getDataFolder(), name), kept = new File(plugin.getDataFolder(), ".defaults/" + name);
         try {
-            String fresh;
-            try (InputStream in = plugin.getResource(name)) {
-                if (in == null) return;
-                fresh = fill.apply(new String(in.readAllBytes(), StandardCharsets.UTF_8));
-            }
+            String fresh = fresh(name);
+            if (fresh == null) return;
             if (!file.exists()) {
                 write(file, fresh);
                 write(kept, fresh);
@@ -82,6 +79,13 @@ public final class Updates {
             plugin.getLogger().info(name + " 已更新，你改過的 " + changes + " 項都保留，舊檔在 backup 資料夾｜updated, kept your " + changes + " changes, old file is in backup");
         } catch (IOException | InvalidConfigurationException | RuntimeException e) {
             plugin.getLogger().warning(name + " 沒有更新，先用你原本的檔案｜not updated, keeping your file: " + e.getMessage());
+        }
+    }
+
+    /** 這一版內建的內容，沒有這個檔案就是 null。 */
+    String fresh(String name) throws IOException {
+        try (InputStream in = plugin.getResource(name)) {
+            return in == null ? null : fill.apply(new String(in.readAllBytes(), StandardCharsets.UTF_8));
         }
     }
 

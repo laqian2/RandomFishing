@@ -2,6 +2,7 @@ package me.qian2.fishing;
 
 import me.qian2.shared.AutoUpdate;
 import me.qian2.shared.Chest;
+import me.qian2.shared.Packs;
 import me.qian2.shared.Text;
 import me.qian2.shared.Updates;
 import org.bukkit.Bukkit;
@@ -40,13 +41,20 @@ import java.util.Map;
 import java.util.Random;
 
 public final class FishingPlugin extends JavaPlugin implements Listener {
-    static final String[] FILES = {"config.yml", "advanced.yml", "fish.yml", "events.yml", "trades.yml"};
+    static final String[] FILES = {"config.yml", "advanced.yml", "trades.yml"};
+    /** 內建的檔案，順序就是圖鑑的順序。新的檔案要加在這裡。 */
+    private static final List<String> FISH = paths("fish", "anywhere", "ocean", "deep_ocean", "warm_sea", "icy_sea", "shore", "river", "plains", "forest", "cherry", "swamp", "jungle", "desert", "snow", "high", "ice_hole", "mountain", "cave", "dark_forest", "mushroom", "oddball", "nether", "end", "mythic", "example"),
+            ODDITIES = paths("oddities", "threat", "surprise", "absurd", "example");
+
+    private static List<String> paths(String folder, String... names) { return java.util.stream.Stream.of(names).map(n -> folder + "/" + n + ".yml").toList(); }
+
 
     final Random rng = new Random();
     final Map<String, Fish> fish = new LinkedHashMap<>();
     final Map<String, Fish.Place> places = new LinkedHashMap<>();
     final Map<String, Happening> happenings = new LinkedHashMap<>();
     final Updates updates = new Updates(this);
+    private final Packs packs = new Packs(this, updates);
     final AutoUpdate updater = new AutoUpdate(this, getFile(), this::settings, "fishing.admin", (to, k, a) -> Text.say(k, a));
     YamlConfiguration data;
     YamlConfiguration trades;
@@ -217,7 +225,12 @@ public final class FishingPlugin extends JavaPlugin implements Listener {
         if (spots != null) each("advanced.yml > places", spots, (id, s) -> places.put(id, Fish.Place.parse(id, s)));
         fish.clear();
         happenings.clear();
-        each("fish.yml", read("fish.yml"), (id, s) -> {
+        // 1.19.0 以前全部寫在 fish.yml 和 events.yml
+        packs.move("fish.yml", y -> y, t -> "", FISH, "fish/custom.yml", (k, a, b) -> false);
+        packs.move("events.yml", FishingPlugin::flat, t -> "", ODDITIES, "oddities/custom.yml", (k, a, b) -> false);
+        packs.ship(FISH);
+        packs.ship(ODDITIES);
+        each(packs.read("fish", FISH, null), (id, s) -> {
             Fish f = Fish.parse(id, s, places);
             // 實際做一次，寫錯的在這裡就會發現
             items.fish(f, f.max());
@@ -228,11 +241,7 @@ public final class FishingPlugin extends JavaPlugin implements Listener {
         for (Fish.Place p : places.values()) if (closed(p)) shut.add(p.id());
         fish.values().removeIf(f -> !f.places().isEmpty() && f.places().stream().allMatch(p -> shut.contains(p.id())));
         places.keySet().removeAll(shut);
-        YamlConfiguration events = read("events.yml");
-        for (Happening.Kind k : Happening.Kind.values()) {
-            ConfigurationSection part = events.getConfigurationSection(k.name().toLowerCase(Locale.ROOT));
-            if (part != null) each("events.yml", part, (id, s) -> happenings.put(id, Happening.parse(id, k, s)));
-        }
+        each(packs.read("oddities", ODDITIES, null), (id, s) -> happenings.put(id, Happening.parse(id, s)));
         fisherman.clear();
         basket.check();
         rumors.reset();
@@ -260,6 +269,27 @@ public final class FishingPlugin extends JavaPlugin implements Listener {
                 getLogger().warning(file + " > " + id + " 有錯，先跳過｜skipped: " + e.getMessage());
             }
         }
+    }
+
+    private void each(Map<String, Packs.Entry> all, Part part) {
+        for (Packs.Entry e : all.values()) try {
+            part.read(e.id(), e.s());
+        } catch (RuntimeException x) {
+            getLogger().warning(e.file() + " > " + e.id() + " 有錯，先跳過｜skipped: " + x.getMessage());
+        }
+    }
+
+    /** 以前的 events.yml 照種類分成三段，現在種類寫在每一件事裡。 */
+    private static ConfigurationSection flat(YamlConfiguration y) {
+        YamlConfiguration out = new YamlConfiguration();
+        for (Happening.Kind k : Happening.Kind.values()) {
+            String name = k.name().toLowerCase(Locale.ROOT);
+            ConfigurationSection part = y.getConfigurationSection(name);
+            if (part == null) continue;
+            for (String p : part.getKeys(true)) if (!part.isConfigurationSection(p)) out.set(p, part.get(p));
+            for (String id : part.getKeys(false)) if (part.isConfigurationSection(id)) out.set(id + ".kind", name);
+        }
+        return out;
     }
 
     // ==================== 抽籤 ====================

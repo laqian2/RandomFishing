@@ -1,11 +1,14 @@
 """畫好的魚做成材質包。用法：python3 build.py <misode/mcmeta 的 26.3-assets 資料夾>
 Builds the resource pack: python3 build.py <checkout of misode/mcmeta, tag 26.3-assets>"""
-import sys, os, json, io, zipfile, hashlib, yaml
+import sys, os, re, json, io, zipfile, hashlib, yaml
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.join(HERE, '..', '..'); sys.path.insert(0, HERE)
 import a1, a2, a3, a4, a5, a6, a7, b1
 from icon import icon
 from common import R, img
-fish = yaml.safe_load(open(ROOT + '/src/main/resources/fish.yml', encoding='utf-8'))
+names = re.search(r'FISH = paths\("fish", (.*?)\)', open(ROOT + '/src/main/java/me/qian2/fishing/FishingPlugin.java', encoding='utf-8').read()).group(1)
+fish = {}
+for n in re.findall(r'"(\w+)"', names):
+    if n != 'example': fish.update(yaml.safe_load(open(ROOT + f'/src/main/resources/fish/{n}.yml', encoding='utf-8')))
 extra = set(R) - set(fish) - set(b1.THINGS); assert not extra, extra
 files = {'pack.mcmeta': json.dumps({'pack': {'description': 'RandomFishing by qian2', 'min_format': 97, 'max_format': 999}}), 'pack.png': icon()}
 bases = {}

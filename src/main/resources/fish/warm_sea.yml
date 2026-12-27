@@ -1,0 +1,82 @@
+# 暖海 Warm seas
+# 寫法在 example.yml，改完打 /fishing reload  How to write one is in example.yml. Then /fishing reload
+
+parrot_wrasse:
+  name: "鸚哥魚 | Parrot Wrasse"
+  lore: "整天在咬珊瑚，牙齒很好 | Chews coral all day. Great teeth"
+  item: tropical_fish
+  rarity: common
+  length: [18, 60]
+  place: [warm, shore]
+
+clown_goby:
+  name: "小丑蝦虎 | Clown Goby"
+  lore: "笑話不好笑，但是牠很努力 | The jokes are bad but it tries hard"
+  item: tropical_fish
+  rarity: common
+  length: [3, 9]
+  eat: water_breathing 20
+  place: [warm]
+
+butterfly_fish:
+  name: "蝶魚 | Butterflyfish"
+  lore: "成雙成對，看了很火大 | Always in pairs. Annoying, really"
+  item: tropical_fish
+  rarity: common
+  length: [8, 22]
+  place: [warm]
+  time: day
+
+coral_sage:
+  name: "珊瑚長老 | Coral Elder"
+  lore: "看著那片珊瑚長大的 | Watched that reef grow up"
+  item: tropical_fish
+  rarity: uncommon
+  length: [30, 95]
+  eat: water_breathing 40
+  place: [warm]
+
+box_puffer:
+  name: "方形河豚 | Boxfish"
+  lore: "終於有一條長得像這個世界的魚 | At last, a fish that fits this world"
+  item: pufferfish
+  rarity: uncommon
+  length: [10, 34]
+  place: [warm]
+
+surgeonfish:
+  name: "刺尾鯛 | Surgeonfish"
+  lore: "有執照，但是已經過期 | Licensed, though it has expired"
+  item: tropical_fish
+  rarity: uncommon
+  length: [16, 48]
+  place: [warm]
+
+seahorse_knight:
+  name: "海馬騎士 | Seahorse Knight"
+  lore: "少了一位騎士 | Missing its knight"
+  item: tropical_fish
+  model: golden_horse_armor
+  rarity: rare
+  length: [8, 28]
+  eat: dolphins_grace 20
+  place: [warm]
+
+sunset_mola:
+  name: "夕陽翻車魚 | Sunset Mola"
+  lore: "看起來只有半條，其實是完整的 | Looks like half a fish. That is all of it"
+  item: tropical_fish
+  rarity: rare
+  length: [100, 330]
+  place: [warm]
+  time: day
+  weather: clear
+
+reef_queen:
+  name: "礁石女王 | Queen of the Reef"
+  lore: "整片珊瑚都是牠的衣櫃 | The whole reef is her wardrobe"
+  item: tropical_fish
+  rarity: legendary
+  length: [70, 210]
+  place: [warm]
+  glint: true

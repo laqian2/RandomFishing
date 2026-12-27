@@ -11,7 +11,7 @@ import java.util.Map;
 import java.util.Random;
 import java.util.regex.Pattern;
 
-/** 一種特殊魚，來自 fish.yml。不碰世界，方便獨立測試。places 是住的地方，空的代表到處都有。 */
+/** 一種特殊魚，來自 fish 資料夾。不碰世界，方便獨立測試。places 是住的地方，空的代表到處都有。 */
 record Fish(String id, String name, String lore, String hint, String item, String model, String icon, Rarity rarity, double min, double max,
             List<Place> places, List<Pattern> where, String world, String time, String weather, String moon, boolean glint, String eat) {
 

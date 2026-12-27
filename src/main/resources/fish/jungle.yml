@@ -1,0 +1,72 @@
+# 叢林 Jungles
+# 寫法在 example.yml，改完打 /fishing reload  How to write one is in example.yml. Then /fishing reload
+
+jungle_archer:
+  name: "射水魚 | Archerfish"
+  lore: "會對你的臉噴水，準度很高 | Spits at your face with great accuracy"
+  item: tropical_fish
+  rarity: uncommon
+  length: [12, 40]
+  place: [jungle, swamp]
+
+piranha:
+  name: "食人魚 | Piranha"
+  lore: "其實比較喜歡水果 | Honestly prefers fruit"
+  item: tropical_fish
+  rarity: common
+  length: [12, 34]
+  place: [jungle]
+
+neon_tetra:
+  name: "霓虹燈魚 | Neon Tetra"
+  lore: "關燈之後還是看得到 | Visible with the lights off"
+  item: tropical_fish
+  rarity: common
+  length: [2, 6]
+  place: [jungle]
+
+bamboo_eel:
+  name: "竹節鰻 | Bamboo Eel"
+  lore: "一節一節的，可以數年紀 | Count the segments to learn its age"
+  item: cod
+  model: bamboo
+  rarity: common
+  length: [24, 78]
+  place: [jungle]
+
+melon_puffer:
+  name: "西瓜河豚 | Melon Puffer"
+  lore: "敲起來聲音很清脆 | Knock on it. Nice and ripe"
+  item: pufferfish
+  model: melon_slice
+  rarity: uncommon
+  length: [10, 34]
+  place: [jungle]
+
+arapaima:
+  name: "象魚 | Arapaima"
+  lore: "鱗片可以拿來當磨刀石 | Its scales would sharpen a knife"
+  item: salmon
+  rarity: rare
+  length: [120, 360]
+  eat: haste 30
+  place: [jungle]
+
+temple_idol_fish:
+  name: "神廟供奉的魚 | Temple Idol Fish"
+  lore: "被拜了很久，有點驕傲 | Worshipped for ages, and a bit smug"
+  item: cod
+  model: gold_ingot
+  rarity: rare
+  length: [24, 76]
+  place: [jungle]
+
+jaguar_catfish:
+  name: "豹紋王鯰 | Jaguar King Catfish"
+  lore: "整片叢林安靜下來的時候，就是牠來了 | When the jungle goes quiet, it is here"
+  item: cod
+  rarity: legendary
+  length: [90, 280]
+  place: [jungle]
+  time: night
+  glint: true

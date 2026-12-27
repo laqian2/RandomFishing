@@ -1,5 +1,5 @@
 name: RandomFishing
-version: '1.20.0'
+version: '1.21.0'
 author: qian2
 main: me.qian2.fishing.FishingPlugin
 api-version: '1.21'

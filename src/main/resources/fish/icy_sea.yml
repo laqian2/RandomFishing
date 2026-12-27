@@ -1,0 +1,63 @@
+# 冰海 Icy seas
+# 寫法在 example.yml，改完打 /fishing reload  How to write one is in example.yml. Then /fishing reload
+
+ice_smelt:
+  name: "冰魚 | Ice Smelt"
+  lore: "摸起來比水還冷 | Colder than the water it came from"
+  item: salmon
+  rarity: common
+  length: [8, 22]
+  place: [icy, snow]
+
+arctic_cod:
+  name: "北極鱈 | Arctic Cod"
+  lore: "血液裡有防凍劑 | Has antifreeze in its blood"
+  item: cod
+  rarity: common
+  length: [24, 70]
+  place: [icy]
+
+frost_pike:
+  name: "霜背狗魚 | Frostback Pike"
+  lore: "背鰭上的霜從來沒化過 | The frost on its back has never melted"
+  item: salmon
+  rarity: uncommon
+  length: [45, 130]
+  place: [icy, snow]
+
+halibut:
+  name: "大比目魚 | Halibut"
+  lore: "兩隻眼睛擠在同一邊，看得很專心 | Both eyes on one side. Very focused"
+  item: cod
+  rarity: uncommon
+  length: [60, 230]
+  place: [icy]
+
+icicle_gar:
+  name: "冰柱雀鱔 | Icicle Gar"
+  lore: "掛在屋簷下可以撐到春天 | Hangs from the eaves until spring"
+  item: salmon
+  model: blue_ice
+  rarity: rare
+  length: [50, 160]
+  place: [icy]
+
+narwhal_cousin:
+  name: "獨角鯨的遠房表弟 | Narwhal's Distant Cousin"
+  lore: "角是借的，要還 | The horn is borrowed and due back"
+  item: cod
+  model: pointed_dripstone
+  rarity: rare
+  length: [110, 340]
+  place: [icy]
+
+aurora_char:
+  name: "極光紅點鮭 | Aurora Char"
+  lore: "鱗片的顏色跟著天空一起變 | Its scales change along with the sky"
+  item: salmon
+  rarity: legendary
+  length: [60, 190]
+  place: [icy, snow]
+  time: night
+  weather: clear
+  glint: true

@@ -1,0 +1,71 @@
+# 乾熱地帶 Hot and dry lands
+# 寫法在 example.yml，改完打 /fishing reload  How to write one is in example.yml. Then /fishing reload
+
+sand_loach:
+  name: "沙漠鰍 | Desert Loach"
+  lore: "上次下雨牠還記得，是大前年 | Remembers the last rain. It was years ago"
+  item: cod
+  model: sandstone
+  rarity: common
+  length: [7, 21]
+  eat: haste 20
+  place: [hot]
+
+cactus_puffer:
+  name: "仙人掌河豚 | Cactus Puffer"
+  lore: "兩種理由都不該摸 | Two good reasons not to touch it"
+  item: pufferfish
+  model: cactus
+  rarity: common
+  length: [8, 27]
+  place: [hot]
+
+lungfish:
+  name: "肺魚 | Lungfish"
+  lore: "可以睡到下次下雨 | Can sleep until it rains again"
+  item: cod
+  rarity: uncommon
+  length: [40, 130]
+  eat: water_breathing 60
+  place: [hot]
+
+terracotta_tilapia:
+  name: "陶土吳郭魚 | Terracotta Tilapia"
+  lore: "烤過了，兩面都是 | Baked on both sides"
+  item: tropical_fish
+  model: terracotta
+  rarity: uncommon
+  length: [16, 52]
+  place: [hot]
+
+mirage_carp:
+  name: "海市蜃樓鯉 | Mirage Carp"
+  lore: "走近一點，牠就在更遠的地方 | Step closer and it is farther away"
+  item: salmon
+  rarity: rare
+  length: [30, 96]
+  eat: speed 30
+  place: [hot]
+  time: day
+  weather: clear
+
+pharaoh_perch:
+  name: "法老鱸 | Pharaoh's Perch"
+  lore: "陪葬的，後來自己跑出來 | Buried with the king. Let itself out"
+  item: cod
+  model: gold_block
+  rarity: rare
+  length: [60, 190]
+  place: [hot]
+
+buried_sun:
+  name: "沉在沙裡的太陽 | The Sun Under the Sand"
+  lore: "晚上牠就睡了，所以天才會黑 | It sleeps at night. That is why it gets dark"
+  item: tropical_fish
+  model: blaze_powder
+  rarity: legendary
+  length: [50, 170]
+  eat: fire_resistance 45
+  place: [hot]
+  time: day
+  glint: true

@@ -1,0 +1,89 @@
+# 河流 Rivers
+# 寫法在 example.yml，改完打 /fishing reload  How to write one is in example.yml. Then /fishing reload
+
+silver_dace:
+  name: "銀鱗魚 | Silver Dace"
+  lore: "一次一群，很少單獨行動 | Never goes anywhere alone"
+  item: salmon
+  rarity: common
+  length: [12, 34]
+  place: [river, plains, forest]
+
+mud_loach:
+  name: "泥鰍 | Mud Loach"
+  lore: "握得越緊，跑得越快 | The tighter you hold, the faster it goes"
+  item: cod
+  rarity: common
+  length: [8, 24]
+  eat: haste 15
+  place: [swamp, jungle, river]
+
+ayu:
+  name: "香魚 | Sweetfish"
+  lore: "聞起來像小黃瓜，是真的 | It really does smell of cucumber"
+  item: salmon
+  rarity: common
+  length: [10, 30]
+  place: [river]
+
+crucian:
+  name: "鯽魚 | Crucian Carp"
+  lore: "刺很多，脾氣很好 | Many bones, gentle temper"
+  item: cod
+  rarity: common
+  length: [10, 36]
+  place: [river, swamp]
+
+trout:
+  name: "虹鱒 | Rainbow Trout"
+  lore: "往上游是有理由的，只是忘了 | There was a reason to swim upstream. It forgot"
+  item: salmon
+  rarity: uncommon
+  length: [25, 80]
+  place: [river, mountain]
+
+sakura_trout:
+  name: "櫻鱒 | Sakura Trout"
+  lore: "身上的斑點像落在水面的花瓣 | Spotted like petals on water"
+  item: salmon
+  rarity: uncommon
+  length: [20, 65]
+  eat: speed 12
+  place: [cherry, river]
+
+river_eel:
+  name: "河鰻 | River Eel"
+  lore: "去過很遠的地方，不想提 | Has been very far away and will not talk about it"
+  item: cod
+  rarity: uncommon
+  length: [40, 120]
+  place: [river]
+  time: night
+
+old_boot_carp:
+  name: "住在靴子裡的鯉魚 | Carp Living in a Boot"
+  lore: "靴子是租的 | The boot is rented"
+  item: salmon
+  model: leather_boots
+  rarity: rare
+  length: [18, 44]
+  place: [river, swamp]
+
+toll_catfish:
+  name: "收過路費的鯰魚 | Toll-Taking Catfish"
+  lore: "這段河是牠的 | This stretch of river is its own"
+  item: cod
+  model: gold_nugget
+  rarity: rare
+  length: [50, 170]
+  eat: luck 45
+  place: [river]
+
+river_god:
+  name: "河神的坐騎 | The River God's Mount"
+  lore: "今天沒載人 | Off duty today"
+  item: salmon
+  rarity: legendary
+  length: [100, 310]
+  place: [river]
+  glint: true

@@ -1,0 +1,92 @@
+# 海洋 Oceans
+# 寫法在 example.yml，改完打 /fishing reload  How to write one is in example.yml. Then /fishing reload
+
+sea_bream:
+  name: "真鯛 | Sea Bream"
+  lore: "過年的時候很忙 | Very busy around New Year"
+  item: cod
+  rarity: common
+  length: [25, 90]
+  place: [ocean, shore]
+
+sardine:
+  name: "沙丁魚 | Sardine"
+  lore: "習慣擁擠的環境 | Used to tight spaces"
+  item: salmon
+  rarity: common
+  length: [9, 24]
+  eat: water_breathing 20
+  place: [ocean]
+
+mackerel:
+  name: "鯖魚 | Mackerel"
+  lore: "游很快，因為遲到了 | Swims fast because it is late"
+  item: cod
+  rarity: common
+  length: [22, 60]
+  place: [ocean]
+
+sea_robin:
+  name: "角魚 | Sea Robin"
+  lore: "有腳，但牠不想解釋 | It has legs and would rather not discuss it"
+  item: cod
+  rarity: uncommon
+  length: [18, 52]
+  place: [ocean]
+
+tuna:
+  name: "黑鮪 | Bluefin Tuna"
+  lore: "停下來就會睡著，所以從來不停 | If it stops it falls asleep, so it never stops"
+  item: salmon
+  rarity: uncommon
+  length: [90, 260]
+  eat: dolphins_grace 12
+  place: [ocean]
+
+flying_fish:
+  name: "飛魚 | Flying Fish"
+  lore: "牠認真考慮過當鳥 | It seriously considered being a bird"
+  item: salmon
+  model: feather
+  rarity: uncommon
+  length: [15, 45]
+  eat: slow_falling 15
+  place: [ocean, warm]
+  time: day
+
+glass_ray:
+  name: "玻璃魟 | Glass Ray"
+  lore: "放在水裡就看不見了 | Put it back in the water and it is gone"
+  item: cod
+  model: glass_pane
+  rarity: rare
+  length: [50, 180]
+  eat: invisibility 15
+  place: [ocean]
+
+sunken_clock:
+  name: "吞了時鐘的石斑 | Clock-Eating Grouper"
+  lore: "肚子裡滴答響，比你準時 | It ticks, and it is more punctual than you"
+  item: cod
+  model: clock
+  rarity: rare
+  length: [55, 190]
+  place: [ocean]
+
+captains_marlin:
+  name: "船長的旗魚 | Captain's Marlin"
+  lore: "鼻子上還卡著一頂帽子 | Still has a hat stuck on its nose"
+  item: cod
+  rarity: rare
+  length: [140, 430]
+  place: [ocean]
+
+whale_fry:
+  name: "自稱鯨魚的魚 | Fish Who Says It Is a Whale"
+  lore: "越說越像 | More convincing every time"
+  item: salmon
+  rarity: legendary
+  length: [180, 700]
+  eat: water_breathing 90
+  place: [ocean]
+  glint: true
