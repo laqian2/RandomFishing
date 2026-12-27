@@ -1,7 +1,7 @@
 # 插件靠這個檔案知道有沒有新版｜The plugin reads this to find new versions
 version: '1.21.1'
 needs: '26.3'
-sha256: e1154fae0f3b5f14290f834bb63ab2262a87c1294cc4891af89ce2e24b822256
+sha256: 57341ec73478403c174c9ac6947959e3a50cedc1863211d67dbfbec792ad583c
 notes:
-  zh: ["98 種魚的材質修過，眼睛不壓邊、邊緣補齊", "吃了有效果的魚，說明改得跟原版藥水一樣"]
-  en: ["98 fish textures touched up: eyes off the edge, outlines closed", "Fish with an effect now say so the way vanilla potions do"]
+  zh: ["113 種魚的材質修過：置中、眼睛不壓邊、邊緣補齊", "吃了有效果的魚，說明改得跟原版藥水一樣"]
+  en: ["113 fish textures touched up: centred, eyes off the edge, outlines closed", "Fish with an effect now say so the way vanilla potions do"]

@@ -4,7 +4,7 @@
 
 ## 1.21.1
 
-- Textures: 98 fish touched up. Eyes that sat on the outline are moved in, gaps in the outlines are closed, and loaches are redrawn
+- Textures: 113 fish touched up and centred. Eyes that sat on the outline are moved in, gaps in the outlines are closed, and loaches are redrawn
 - Fish with an effect now say so the way vanilla potions do: "Fire Resistance (0:10)", blue for good and red for bad
 
 ## 1.21.0

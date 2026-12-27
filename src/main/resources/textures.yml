@@ -1,6 +1,6 @@
 # 由 dev/textures/build.py 產生
-url: https://raw.githubusercontent.com/laqian2/RandomFishing/a1681f346be7248677f91c3cc5d84d9c6abec27c/release/textures.zip
-sha1: "f0ff1b1e0071963d29fe7bd7d6ef44f521436bbf"
+url: https://raw.githubusercontent.com/laqian2/RandomFishing/9bb61a621dbf408bde573c13d09aa9d9f8ca06c3/release/textures.zip
+sha1: "05430bc9c9d7eb5af047b31f16106f6ada52e0d9"
 fish:
   pebble_goby: cod
   drizzle_loach: cod
