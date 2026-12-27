@@ -2,6 +2,14 @@
 
 [繁體中文](CHANGELOG.md) | **English**
 
+## 1.18.0
+
+- Right-click the fishmonger with a fish in hand to sell it, no more sneaking. If he wants it in his trades, they open first. The rest goes straight for local goods or something small. Sneaking is only for mounting big fish
+- Facing a buyer with a fish in hand, a hint above the hotbar says what a right-click will do. Turn it off with `hints` in `config.yml`
+- Walking up to a fisherman villager tells you once whether he buys what you hold
+- Events from fishing are now called oddities, so they are not mixed up with RandomEncounters
+- `/fishing clear` removes everything fished up
+
 ## 1.17.1
 
 - Follows RandomCaravan 2.27.3. With an older caravan the fishmonger stays away, so update both. One `/fishing update` downloads them together

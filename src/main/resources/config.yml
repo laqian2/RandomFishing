@@ -85,6 +85,10 @@ ice-fishing: true
 # Type /fishing luck to see yours. The numbers are under luck-effect in advanced.yml
 luck: true
 
+# 拿著特殊魚看著魚販或漁夫村民時，快捷欄上面說右鍵會怎樣
+# While facing a fishmonger or fisherman villager with a special fish, say above the hotbar what a right-click does
+hints: true
+
 # 標本：拿著大魚對魚販或漁夫村民蹲下右鍵，做成可以掛在展示框裡的標本，寫著長度、日期和誰釣的
 # Trophies: hold a big fish and sneak-click the fishmonger or a fisherman villager to mount it for an item frame, with its length, date and angler
 trophies: true
@@ -107,7 +111,7 @@ instead-of-vanilla: true
 # Tell everyone about legendary fish, record fish and absurd catches
 announce: true
 
-# 發生奇遇時，把名字顯示在畫面中間  Show an encounter's name on screen when it happens
+# 發生怪事時，把名字顯示在畫面中間  Show an oddity's name on screen when it happens
 event-title: true
 
 # 魚線會勾在釣上來的怪物和動物身上，再收一次竿可以把牠扯過來

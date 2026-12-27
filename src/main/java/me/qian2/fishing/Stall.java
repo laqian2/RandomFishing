@@ -190,6 +190,15 @@ final class Stall implements Listener {
         }
     }
 
+    /** 是不是魚販。 */
+    boolean sells(Entity e) { return here.containsKey(e.getUniqueId()); }
+
+    /** 拿著手上這條右鍵會怎樣。 */
+    Basket.Way way(Player p, Entity e) {
+        Monger m = here.get(e.getUniqueId());
+        return m == null ? Basket.Way.NONE : plugin.basket.way(p, local(m.visit), ledger(m.visit, p), m.trader.getRecipes());
+    }
+
     // ==================== 交易 ====================
 
     /** 排在商團自己的檢查後面，被通緝鎖住交易的人不會跑到這裡。 */
@@ -217,7 +226,7 @@ final class Stall implements Listener {
         }
         List<String> local = local(m.visit);
         Basket.Ledger done = ledger(m.visit, p);
-        if (plugin.basket.offer(p, local, done)) {
+        if (plugin.basket.offer(p, local, done, t.getRecipes())) {
             e.setCancelled(true);
             return;
         }

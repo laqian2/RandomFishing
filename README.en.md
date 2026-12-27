@@ -74,8 +74,9 @@ The picture above shows the texture pack, which is off by default. See [Texture 
 
 - Sneak and right-click a fisherman villager, or right-click holding a special fish, to trade for bait, hard-to-find vanilla items and gear
 - A normal right-click still opens vanilla trades. The villager is not changed
+- **Right-click with a fish in hand to sell it.** A hint above the hotbar says what you will get
 - Hand in big fish by right-clicking with one. Bigger is better
-- Each visit he wants fish from a few places, any kind. Hold one and sneak-click, 3 for something local: blue ice, coral, resin, terracotta...
+- Each visit he wants fish from a few places, any kind. Right-click with one in hand, 3 for something local: blue ice, coral, resin, terracotta...
 - He takes odds and ends too: 5 different kinds for a small something
 - Tackle: chum brings more local fish for everyone nearby, storm and night bait fool fish about the weather and the time, and a fish note makes one you are missing bite more often
 - Also axolotls and unusual tropical fish in buckets, and sealed letters in bottles
@@ -143,7 +144,8 @@ For admins (permission `fishing.admin`, ops by default):
 
 | Command | What it does |
 | --- | --- |
-| `/fishing menu [word]` | Open the test chest: click fish, bait or encounters |
+| `/fishing menu [word]` | Open the test chest: click fish, bait or oddities |
+| `/fishing clear` | Remove everything fished up |
 | `/fishing test <event>` | Make something happen now. Press Tab to choose |
 | `/fishing next <fish or event>` | Pick what your next cast brings up |
 | `/fishing give <item> [count]` | Get fish, bait or items |

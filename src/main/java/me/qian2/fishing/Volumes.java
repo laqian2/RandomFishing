@@ -98,5 +98,8 @@ final class Volumes implements Listener {
     }
 
     @EventHandler
-    public void onQuit(PlayerQuitEvent e) { reading.remove(e.getPlayer().getUniqueId()); }
+    public void onQuit(PlayerQuitEvent e) {
+        reading.remove(e.getPlayer().getUniqueId());
+        plugin.tips.forget(e.getPlayer().getUniqueId());
+    }
 }

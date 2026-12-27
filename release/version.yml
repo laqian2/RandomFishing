@@ -1,7 +1,7 @@
 # 插件靠這個檔案知道有沒有新版｜The plugin reads this to find new versions
-version: '1.17.1'
+version: '1.18.0'
 needs: '26.3'
-sha256: 6508a07472f3dd5422422ba19a7006eae20d1bf48b6ab36f2387e2e703ef8037
+sha256: dc302dc37dbd89f616498a3ee7aa827f9be8e8a278bf5af6bff8a139221d1f1b
 notes:
-  zh: ["跟上旅行商團 2.27.3，兩個要一起更新，魚販才會來"]
-  en: ["Follows RandomCaravan 2.27.3. Update both, or the fishmonger will stay away"]
+  zh: ["拿著魚右鍵就是賣，蹲下只用來做標本", "快捷欄上面會先說右鍵會怎樣", "奇遇改叫怪事"]
+  en: ["Right-click with a fish to sell it. Sneaking only mounts big ones", "A hint says what a right-click will do", "Fishing encounters are now called oddities"]

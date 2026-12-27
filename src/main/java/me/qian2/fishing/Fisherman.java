@@ -35,6 +35,15 @@ final class Fisherman implements Listener {
 
     Fisherman(FishingPlugin plugin) { this.plugin = plugin; }
 
+    /** 沒開攤也賣圖鑑嗎。 */
+    boolean books() { return String.valueOf(plugin.settings().get("villager-fishmonger")).equalsIgnoreCase("auto") && plugin.shop.book() != null; }
+
+    /** 拿著手上這條右鍵會怎樣。還沒看過攤子的，不知道他收什麼。 */
+    Basket.Way way(Player p) {
+        Visit v = visits.get(p.getUniqueId());
+        return v == null || v.until < System.currentTimeMillis() ? Basket.Way.NONE : plugin.basket.way(p, v.local, v, v.shop.getRecipes());
+    }
+
     /** auto 是沒裝商團才開；on 一直開；off 關掉。YAML 會把 on 和 off 讀成 true 和 false。 */
     boolean open() {
         String m = String.valueOf(plugin.settings().get("villager-fishmonger")).toLowerCase(java.util.Locale.ROOT);
@@ -78,7 +87,7 @@ final class Fisherman implements Listener {
             plugin.shop.handIn(p, sold);
             return;
         }
-        if (plugin.basket.offer(p, now.local, now)) return;
+        if (plugin.basket.offer(p, now.local, now, now.shop.getRecipes())) return;
         plugin.shop.refresh(p);
         if (!plugin.basket.tell(p, now.wanted, now.local, now)) plugin.rumors.hear(p);
         p.openMerchant(now.shop, true);

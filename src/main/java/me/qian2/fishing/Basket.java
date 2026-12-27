@@ -4,6 +4,7 @@ import me.qian2.shared.Text;
 import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
+import org.bukkit.inventory.MerchantRecipe;
 
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -14,7 +15,8 @@ import java.util.Random;
 import java.util.UUID;
 
 /**
- * 拿著魚對魚販蹲下右鍵：他這趟想收的地方的魚，換當地特產；其他的湊滿幾種，換一份小東西。
+ * 拿著魚對魚販右鍵就是賣：交易裡有收這種魚就打開交易；是他這趟想收的地方的魚，換當地特產；其他的湊滿幾種，換一份小東西。
+ * 蹲下是做標本用的，蹲著拿普通的魚也照樣收，只是不看交易裡有沒有。
  * 原版的交易格只認得一種魚，「哪一種都可以」只能用交的。稀有以上和大魚不會被收走。
  */
 final class Basket {
@@ -96,53 +98,101 @@ final class Basket {
         return f == null || plugin.items.length(i) > 0 || f.rarity().ordinal() > Fish.Rarity.UNCOMMON.ordinal() ? null : f;
     }
 
-    /** 蹲下拿著魚。有處理就回傳 true，不要再打開交易。 */
-    boolean offer(Player p, List<String> local, Ledger done) {
+    /** 拿著手上這條右鍵會怎樣。 */
+    enum Way { TRADE, LOCAL, SHORT, MIX, NONE }
+
+    /** 交易裡有沒有在收這種魚，換完的那格不算。 */
+    static boolean traded(FishingPlugin plugin, ItemStack fish, List<MerchantRecipe> trades) {
+        String kind = plugin.items.kind(fish);
+        for (MerchantRecipe r : trades) if (r.getUses() < r.getMaxUses()) for (ItemStack i : r.getIngredients()) if (plugin.items.kind(i).equals(kind)) return true;
+        return false;
+    }
+
+    /** 手上這條算哪一組，沒有就是 null。交滿的不算。 */
+    private String group(Fish f, List<String> local, Ledger done) {
+        for (String k : local) {
+            List<String> from = from(k);
+            if (done.times("local_" + k) < plugin.trades.getInt("local.times", 2) && f.places().stream().anyMatch(x -> from.contains(x.id()))) return k;
+        }
+        return null;
+    }
+
+    /** 先看交易，再看地方特產，最後才當雜魚。給提示用，不會動到東西。 */
+    Way way(Player p, List<String> local, Ledger done, List<MerchantRecipe> trades) {
         ItemStack hand = p.getInventory().getItemInMainHand();
-        if (!p.isSneaking() || !plugin.items.kind(hand).startsWith("fish:") || plugin.items.length(hand) > 0) return false;
+        if (traded(plugin, hand, trades)) return Way.TRADE;
+        Fish f = plain(hand);
+        if (f == null) return Way.NONE;
+        String k = group(f, local, done);
+        if (k != null && of(p, k, trades).values().stream().mapToInt(n -> n).sum() >= take("local", 3)) return Way.LOCAL;
+        if (!plugin.trades.getString("mix.give", "").isBlank() && done.times("mix") < plugin.trades.getInt("mix.times", 3) && kinds(p, trades).size() >= take("mix", 5)) return Way.MIX;
+        return k == null ? Way.NONE : Way.SHORT;
+    }
+
+    /** 身上屬於這一組的魚，哪一格拿幾條。交易裡在收的另外留著，手上那條一定算。 */
+    private Map<Integer, Integer> of(Player p, String k, List<MerchantRecipe> trades) {
+        List<String> from = from(k);
+        int need = take("local", 3), held = p.getInventory().getHeldItemSlot();
+        Map<Integer, Integer> slots = new LinkedHashMap<>();
+        for (int slot : slots(p)) {
+            ItemStack i = p.getInventory().getItem(slot);
+            Fish x = plain(i);
+            if (need <= 0 || x == null || x.places().stream().noneMatch(y -> from.contains(y.id())) || slot != held && traded(plugin, i, trades)) continue;
+            int n = Math.min(need, i.getAmount());
+            slots.put(slot, n);
+            need -= n;
+        }
+        return slots;
+    }
+
+    /** 拿著魚右鍵。收下了就回傳 true，不要再打開交易；沒收就說還差什麼，然後照常打開。 */
+    boolean offer(Player p, List<String> local, Ledger done, List<MerchantRecipe> trades) {
+        ItemStack hand = p.getInventory().getItemInMainHand();
+        if (!plugin.items.kind(hand).startsWith("fish:") || plugin.items.length(hand) > 0) return false;
+        boolean sneak = p.isSneaking();
+        if (sneak) trades = List.of();
+        else if (traded(plugin, hand, trades)) return false;
         Fish f = plain(hand);
         if (f == null) {
             Text.send(p, "basket-rare");
-            return true;
+            return false;
         }
-        boolean mine = false, full = false;
-        for (String k : local) {
-            List<String> from = from(k);
-            if (f.places().stream().noneMatch(x -> from.contains(x.id()))) continue;
-            mine = true;
-            if (done.times("local_" + k) >= plugin.trades.getInt("local.times", 2)) {
-                full = true;
-                continue;
-            }
-            int need = take("local", 3);
-            Map<Integer, Integer> slots = new LinkedHashMap<>();
-            for (int slot : slots(p)) {
-                ItemStack i = p.getInventory().getItem(slot);
-                Fish x = plain(i);
-                if (need <= 0 || x == null || x.places().stream().noneMatch(y -> from.contains(y.id()))) continue;
-                int n = Math.min(need, i.getAmount());
-                slots.put(slot, n);
-                need -= n;
-            }
-            if (need > 0) {
-                // 湊不滿一組，看能不能當雜魚收；也不行就說還差幾條
-                if (mix(p, done, false)) return true;
-                Text.send(p, "local-short", name(k), need);
+        String k = group(f, local, done);
+        if (k != null) {
+            Map<Integer, Integer> slots = of(p, k, trades);
+            int have = slots.values().stream().mapToInt(n -> n).sum(), need = take("local", 3);
+            if (have >= need) {
+                if (swap(p, slots, give(k))) {
+                    done.add("local_" + k);
+                    Text.send(p, "local-done", name(k));
+                }
                 return true;
             }
-            if (swap(p, slots, give(k))) {
-                done.add("local_" + k);
-                Text.send(p, "local-done", name(k));
-            }
-            return true;
+            // 湊不滿一組，看能不能當雜魚收；也不行就說還差幾條
+            if (mix(p, done, false, trades)) return true;
+            Text.send(p, "local-short", name(k), need - have);
+            return sneak;
         }
-        if (mix(p, done, !full)) return true;
-        if (mine) Text.send(p, "local-full");
-        return true;
+        boolean full = local.stream().anyMatch(x -> f.places().stream().anyMatch(y -> from(x).contains(y.id())));
+        if (mix(p, done, !full, trades)) return true;
+        if (full) Text.send(p, "local-full");
+        return sneak;
+    }
+
+    /** 不同種的魚各在哪一格。交易裡在收的另外留著。 */
+    private Map<String, Integer> kinds(Player p, List<MerchantRecipe> trades) {
+        int need = take("mix", 5);
+        Map<String, Integer> kinds = new LinkedHashMap<>();
+        for (int slot : slots(p)) {
+            ItemStack i = p.getInventory().getItem(slot);
+            Fish x = plain(i);
+            if (x != null && kinds.size() < need && !traded(plugin, i, trades)) kinds.putIfAbsent(x.id(), slot);
+        }
+        return kinds;
     }
 
     /** 不同種的魚各一條，湊滿就換。say 是換不成時要不要說原因。 */
-    private boolean mix(Player p, Ledger done, boolean say) {
+    private boolean mix(Player p, Ledger done, boolean say, List<MerchantRecipe> trades) {
         String give = plugin.trades.getString("mix.give", "");
         if (give.isBlank()) {
             if (say) Text.send(p, "mix-off");
@@ -153,11 +203,7 @@ final class Basket {
             return false;
         }
         int need = take("mix", 5);
-        Map<String, Integer> kinds = new LinkedHashMap<>();
-        for (int slot : slots(p)) {
-            Fish x = plain(p.getInventory().getItem(slot));
-            if (x != null && kinds.size() < need) kinds.putIfAbsent(x.id(), slot);
-        }
+        Map<String, Integer> kinds = kinds(p, trades);
         if (kinds.size() < need) {
             if (say) Text.send(p, "mix-short", need, need - kinds.size());
             return false;

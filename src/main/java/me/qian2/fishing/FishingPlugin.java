@@ -62,6 +62,7 @@ public final class FishingPlugin extends JavaPlugin implements Listener {
     Stall stall;
     Shop shop;
     Fisherman fisherman;
+    final Tips tips = new Tips(this);
     Basket basket;
     Tackle tackle;
     Rumors rumors;
@@ -129,6 +130,7 @@ public final class FishingPlugin extends JavaPlugin implements Listener {
         beasts.tick(age);
         anglers.tick(age);
         if (stall != null) stall.tick(age);
+        tips.tick(age);
         if (age % 20 == 0) letters.everySecond();
         // 一分鐘存一次，當機最多少一分鐘
         if (age % 1200 == 0 && changed) save(false);
@@ -347,6 +349,14 @@ public final class FishingPlugin extends JavaPlugin implements Listener {
             case "read" -> {
                 if (p != null) volumes.turn(p, args.length > 1 ? args[1].toLowerCase(Locale.ROOT) : null);
             }
+            case "clear" -> {
+                if (!admin) {
+                    Text.send(s, "no-permission");
+                    return true;
+                }
+                beasts.clear();
+                Text.send(s, "cleared");
+            }
             case "test" -> {
                 if (!admin) { Text.send(s, "no-permission"); return true; }
                 Happening h = args.length > 1 ? happenings.get(args[1].toLowerCase(Locale.ROOT)) : null;
@@ -432,7 +442,7 @@ public final class FishingPlugin extends JavaPlugin implements Listener {
         List<String> out = new ArrayList<>();
         if (args.length == 1) {
             out.addAll(List.of("here", "luck", "rumor", "top", "help"));
-            if (admin) out.addAll(List.of("menu", "test", "next", "give", "chance", "textures", "update", "reload"));
+            if (admin) out.addAll(List.of("menu", "clear", "test", "next", "give", "chance", "textures", "update", "reload"));
         } else if (args.length == 2 && admin) {
             if (args[0].equalsIgnoreCase("textures")) out.addAll(List.of("on", "off"));
             if (args[0].equalsIgnoreCase("chance")) {

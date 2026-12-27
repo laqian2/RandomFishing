@@ -1,8 +1,8 @@
-# Fish, encounters and trades
+# Fish, oddities and trades
 
 [繁體中文](ITEMS.md) | **English**
 
-164 special fish and 50 encounters. Everything can be changed in the settings files.
+164 special fish and 50 oddities. Everything can be changed in the settings files.
 
 ## Special fish (164)
 

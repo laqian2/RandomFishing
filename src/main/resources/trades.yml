@@ -105,9 +105,9 @@ trades:
   - {kind: buy, take: emerald 5, give: "sea_pickle 3 / lily_pad 6 / kelp 16", times: 3}
 
 
-# 地方特產：拿著魚蹲下對他按右鍵。每趟挑幾組地方，那裡的魚不管哪一種都收，換當地的東西
+# 地方特產：拿著魚對他按右鍵。每趟挑幾組地方，那裡的魚不管哪一種都收，換當地的東西
 # 只收普通和少見的，稀有以上和大魚不會被收走
-# Local goods: hold a fish and sneak-click him. Each visit he picks a few places and takes any fish from there for something local
+# Local goods: right-click him with a fish in hand. Each visit he picks a few places and takes any fish from there for something local
 # Only common and uncommon fish. He never takes rare ones, better ones or big fish this way
 #   name  聊天裡的短名，不寫就用地點的名字  A short name for chat. Without it, the names of the places
 #   from  advanced.yml 的 places，可以寫好幾個  places from advanced.yml, one or more
