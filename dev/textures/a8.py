@@ -34,3 +34,10 @@ P('moonlit_kun','o:14,3'); P('cloud_kun','o:10,11')
 P('sunset_mola','o:1,7;1,8;1,9;2,11'); P('lily_gourami','o:11,11'); P('mirage_carp','o:1,10;0,13;6,13')
 P('string_thief_bream','o:13,9'); P('islet_grouper','o:13,11;10,13'); P('raincloud_catfish','o:2,8;11,10')
 P('seal_faced_fish','.:0,9 o:11,13'); P('magma_eel','o:4,12'); P('warped_koi','o:13,9'); P('shulker_bass','o:12,14'); P('elder_thunder','o:11,15')
+# ---- 置中：上下或左右的空白差兩格以上就挪到中間
+def middle(id):
+    g,p=R[id]; ys=[y for y in range(16) if any(c!='.' for c in g[y])]; xs=[x for x in range(16) if any(g[y][x]!='.' for y in range(16))]
+    dx,dy=[int((15-max(q)-min(q))/2) for q in(xs,ys)]
+    if dx or dy: R[id]=([[g[y-dy][x-dx] if 0<=y-dy<16 and 0<=x-dx<16 else '.' for x in range(16)] for y in range(16)],p)
+    return dx,dy
+MOVED={k:m for k in list(R) if (m:=middle(k))!=(0,0)}
