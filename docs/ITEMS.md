@@ -2,9 +2,9 @@
 
 **繁體中文** | [English](ITEMS.en.md)
 
-特殊魚 172 種，怪事 50 種。全部都能在設定檔改。
+特殊魚 182 種，怪事 50 種。全部都能在設定檔改。
 
-## 特殊魚（172）
+## 特殊魚（182）
 
 照圖鑑的章節分。同一種魚如果住在好幾個地方，只列在第一個。
 
@@ -285,6 +285,23 @@ Y 180 以上、看得到天的水裡才釣得到，空島和高山頂都行。
 | 戴帽子的魚 | 稀有 | 22–66 | 怪東西 | `fish_with_hat` |
 | 沒做完的魚 | 傳說 | 40–130 | 怪東西 | `developer_fish` |
 
+### 地獄（10）
+
+在岩漿裡釣，釣竿要用鐵砧貼上抗火。沒釣到魚的時候給骨頭、木炭、玄武岩這類小東西。
+
+| 名稱 | 稀有度 | 公分 | 哪裡釣 | 代號 |
+| --- | --- | --- | --- | --- |
+| 烤到一半的鱈魚 | 普通 | 20–70 | 地獄 | `half_grilled_cod` |
+| 煤灰小魚 | 普通 | 4–13 | 地獄 | `soot_minnow` |
+| 餘燼蝦虎 | 普通 | 6–18 | 地獄 | `ember_goby` |
+| 岩漿鰻 | 少見 | 50–180 | 地獄 | `magma_eel` |
+| 靈魂沙比目魚 | 少見 | 25–75 | 靈魂沙谷 | `soul_flounder` |
+| 緋紅菇鯛 | 少見 | 22–68 | 緋紅森林 | `crimson_cap_snapper` |
+| 鍍金食人魚 | 稀有 | 16–45 | 地獄 | `gilded_piranha` |
+| 扭曲錦鯉 | 稀有 | 30–95 | 扭曲森林 | `warped_koi` |
+| 愛哭的惡魂河豚 | 傳說 | 60–170 | 地獄 | `weeping_ghast_puffer` |
+| 熔心龍魚 | 神話 | 600–2600 | 地獄 | `molten_heart_dragon` |
+
 ### 終界，要自己帶水（9）
 
 | 名稱 | 稀有度 | 公分 | 哪裡釣 | 代號 |
@@ -450,18 +467,24 @@ Y 180 以上、看得到天的水裡才釣得到，空島和高山頂都行。
 | 洞穴、硫磺洞穴 | pointed_dripstone 24 / dripstone_block 32 / amethyst_shard 24 / glow_lichen 24 / moss_block 24 / sulfur 32 |
 | 黑森林和蒼白之園 | resin_clump 24 / open_eyeblossom 12 / pale_moss_block 24 / pale_oak_log 32 |
 | 蘑菇島 | mycelium 16 / red_mushroom_block 24 / mushroom_stem 24 |
+| 地獄 | quartz 32 / glowstone_dust 32 / magma_cream 12 / basalt 64 / blackstone 64 / shroomlight 12 / crying_obsidian 8 |
 | 終界，要自己帶水 | purpur_block 48 / chorus_fruit 32 / end_stone_bricks 48 |
 
 ### 雜魚
 
 其他地方的魚也一樣交。身上有 5 種不同的，各收一條，換這裡面隨機一樣，每人每趟 3 次：bait:big 3 / bait:rare 3 / bait:lucky 3 / bait:storm 2 / bait:night 2 / chum 2 / experience_bottle 10 / caravan:snack / golden_carrot 12
 
-### 吃了有效果的魚（57）
+### 吃了有效果的魚（62）
 
 生吃才有，烤過就沒有。物品上也會寫。
 
 | 魚 | 效果 | 秒 |
 | --- | --- | --- |
+| 烤到一半的鱈魚 | 抗火 | 10 |
+| 岩漿鰻 | 抗火 | 30 |
+| 靈魂沙比目魚 | 緩速 | 8 |
+| 扭曲錦鯉 | 反胃 | 6 |
+| 愛哭的惡魂河豚 | 飄浮 | 4 |
 | 打瞌睡的雲鯽 | 緩降 | 10 |
 | 上升氣流魟 | 緩降 | 30 |
 | 偷風箏線的鯛 | 跳躍提升 | 20 |
@@ -536,6 +559,7 @@ Y 180 以上、看得到天的水裡才釣得到，空島和高山頂都行。
 | 用綠寶石買 | 綠寶石 ×8 | bait:storm 3 / bait:night 3 | 3 |  |
 | 用綠寶石買 | 綠寶石 ×10 | chum 2 | 2 |  |
 | 用綠寶石買 | 綠寶石 ×12 | fishing_rod（魚餌 II 或海洋的祝福 II，加耐久 II） | 1 |  |
+| 用綠寶石買 | 綠寶石 ×16 | fishing_rod（抗火 I，加耐久 II） | 1 |  |
 | 用綠寶石買 | 綠寶石 ×5 | cod_bucket / salmon_bucket / pufferfish_bucket | 3 |  |
 | 用綠寶石買 | 綠寶石 ×6 | nautilus_shell | 3 |  |
 | 用綠寶石買 | 綠寶石 ×5 | sea_pickle 3 / lily_pad 6 / kelp 16 | 3 |  |

@@ -106,5 +106,5 @@ final class Tips {
         told.remove(id);
     }
 
-    private static void bar(Player p, String s) { p.spigot().sendMessage(ChatMessageType.ACTION_BAR, TextComponent.fromLegacyText(s)); }
+    static void bar(Player p, String s) { p.spigot().sendMessage(ChatMessageType.ACTION_BAR, TextComponent.fromLegacyText(s)); }
 }

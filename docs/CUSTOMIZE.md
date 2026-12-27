@@ -18,6 +18,8 @@
 | 地方特產、雜魚 | `trades.yml` → `local`、`mix` |
 | 魚吃了的效果 | `fish.yml` → `eat` |
 | 傳聞的地點、天數、台詞 | `advanced.yml` → `hotspot` |
+| 地獄釣魚的等待時間、機率、雜物 | `advanced.yml` → `nether` |
+| 關掉地獄、終界、高空、冰洞的魚 | `config.yml` → `nether-fishing`、`end-fishing`、`high-fishing`、`ice-fishing` |
 | 窩料、尋魚單 | `advanced.yml` → `chum`、`seek-chance` |
 | 幸運的效果 | `advanced.yml` → `luck-effect` |
 | 地點和圖鑑章節 | `advanced.yml` → `places` |
@@ -44,7 +46,7 @@ my_fish:
 
 圖鑑裡的小圖示會照魚的外觀自己選。想換就加一行 `icon: item/clock_00` 或 `icon: block/stone`，寫的是原版材質的名字，寫錯會變成紫黑格。
 
-材質包只有內建的 172 種魚、內建的魚餌、漁具、深海鱗片、圖鑑和信。你加的，或把內建的換成別的 `item`、`model`，都會維持你設定的樣子。
+材質包只有內建的 182 種魚、內建的魚餌、漁具、深海鱗片、圖鑑和信。你加的，或把內建的換成別的 `item`、`model`，都會維持你設定的樣子。
 
 想加新地點，例如資料包的生態域：
 
@@ -79,7 +81,7 @@ places:
 | `glint` | `true` 有附魔光澤 | 否 |
 | `enabled` | `false` 就不會出現 | `true` |
 
-`places` 的欄位：`name` 名字、`biomes` 生態域、`world` 哪個世界、`ice-hole` 只算冰洞、`high-up` 只算高空。
+`places` 的欄位：`name` 名字、`biomes` 生態域、`world` 哪個世界、`ice-hole` 只算冰洞、`high-up` 只算高空。`world: nether` 的地點是在岩漿裡釣。
 
 ## 加一件事
 
@@ -185,7 +187,7 @@ threat:
 | 最上面 | `offers` 每趟擺幾樣、`offers-by-the-sea` 海邊主題多幾樣、`recent-share` 幾 % 收大家最近釣到的魚 |
 | `book` | 實體圖鑑：`take` 要什麼（留空不賣）、`times` 可以買幾次 |
 | `shelf` | 每一類固定擺幾樣，類別就是下面的 `kind` |
-| `trades` 每一行 | `take` 他要什麼、`give` 給什麼、`times` 幾次（2）、`weight` 多常出現（10）、`kind` 哪一類、`sea: true` 只在水邊的主題 |
+| `trades` 每一行 | `take` 他要什麼、`give` 給什麼、`times` 幾次（2）、`weight` 多常出現（10）、`kind` 哪一類、`sea: true` 只在水邊的主題、`nether: true` 關掉地獄釣魚就不賣 |
 | `local` | 地方特產：`groups` 每趟幾組、`take` 交幾條、`times` 每人幾次；`goods` 每組有 `name`、`from`（地點）、`give`、`weight` |
 | `mix` | 雜魚：`take` 幾種不同的、`times`、`give` |
 | `big` | 大魚：`per-visit` 每人每趟幾條、`bonus` 稀有度加分、`prizes` 每一行 `from` 幾分以上給 `give` |

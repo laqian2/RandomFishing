@@ -63,10 +63,10 @@ danger: 1
 #   true 開  on      false 關  off
 # ------------------------------------------
 
-# 材質包：172 種內建的魚、魚餌、鱗片、圖鑑和信都有自己的圖，預設關閉
+# 材質包：182 種內建的魚、魚餌、鱗片、圖鑑和信都有自己的圖，預設關閉
 # 打開後，玩家進來會跳出視窗問一次，按「是」就自動下載，按「否」也能玩，只是看到原版的樣子
 # 也可以在遊戲裡打 /fishing textures on 或 off，馬上生效
-# Textures: all 172 built-in fish, plus bait, scales, books and letters, have their own pictures. Off by default
+# Textures: all 182 built-in fish, plus bait, scales, books and letters, have their own pictures. Off by default
 # When on, players are asked once as they join. Yes downloads it, and No still works with vanilla looks
 # Or type /fishing textures on or off in game
 textures: false
@@ -83,8 +83,16 @@ ice-fishing: true
 # Fish of the high places: water at Y 180 or above with open sky has fish found nowhere else. A small pool on a sky island will do, 3×3 and two deep
 high-fishing: true
 
-# 終界的水要自己帶，所以小池子也行，一樣 3×3、兩格深
-# You bring your own water to the End, so a small pool will do there too, 3×3 and two deep
+# ---- 異界釣魚 Fishing in other dimensions ----
+# 改成 false 就關掉那個世界的特殊魚，圖鑑也不會列
+# Set to false to turn off special fish in that dimension. The book leaves them out too
+
+# 地獄：釣竿在鐵砧貼上抗火的附魔書，就能在岩漿裡釣。數字在 advanced.yml 的 nether
+# The Nether: put Fire Protection on a rod at an anvil and fish in lava. The numbers are under nether in advanced.yml
+nether-fishing: true
+
+# 終界：水要自己帶，小池子也行，3×3、兩格深就夠
+# The End: bring your own water. A small pool will do, 3×3 and two deep
 end-fishing: true
 
 # 幸運會影響漁獲：藥水、裝備詞條、海洋的祝福都算。越幸運，少見的魚越多、魚越大，部分威脅換成驚喜

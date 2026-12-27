@@ -36,10 +36,11 @@ Don't like it? Don't reel in, or switch hotbar slots to cut the line.
 
 **What you can catch**
 
-- 172 special fish. Every kind of terrain has its own, some only at certain times or weather, each with its own length
+- 182 special fish. Every kind of terrain has its own, some only at certain times or weather, each with its own length
 - Ice fishing: cut a small hole in the ice and fish there, with 5 fish found nowhere else. The water must be two blocks deep with nothing above it
 - High places: water at Y 180 or above with open sky has 8 fish found nowhere else. A pool of 3×3, two deep, on a sky island will do
 - You bring your own water to the End, and there too 3×3, two deep, is enough
+- The Nether: put **Fire Protection** on a rod at an anvil and fish in lava, with 10 fish of its own
 - 20 threats: TNT, empty boots, an electric eel, a siren song, a giant of the deep...
 - 17 surprises: a letter in a bottle, a fish school, a fish thief, a fisher's lunch...
 - 13 absurdities: a creeper group ticket, a gigantic pufferfish, another you...
@@ -95,7 +96,7 @@ The picture above shows the texture pack, which is off by default. See [Texture 
 
 **Fish are worth eating**
 
-- 57 kinds give a short effect when eaten raw: night vision, water breathing, a little dizziness... It is written on the item
+- 62 kinds give a short effect when eaten raw: night vision, water breathing, a little dizziness... It is written on the item
 - The effect is part of the item, so it stays even without the plugin
 
 **With the caravan (optional)**
@@ -122,7 +123,7 @@ For fully automatic downloads, set `updates: auto` in `config.yml`. Set it to `o
 
 ## Texture pack (optional)
 
-**All 172 built-in fish come with a texture pack**, each with its own picture. Bait, Deep-Sea Scales, fishing books and letters have one too. It is off by default. To use it:
+**All 182 built-in fish come with a texture pack**, each with its own picture. Bait, Deep-Sea Scales, fishing books and letters have one too. It is off by default. To use it:
 
 - Type `/fishing textures on` in game, which works right away. Or set `textures` to `true` in `config.yml` and run `/fishing reload`
 - Players are asked once as they join. Yes downloads it by itself (about 150 KB)

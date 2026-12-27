@@ -18,6 +18,8 @@ Texts are written "Chinese | English" and `language` in `config.yml` picks a sid
 | Local goods, mixed fish | `trades.yml` → `local`, `mix` |
 | What eating a fish does | `fish.yml` → `eat` |
 | Rumor places, days and lines | `advanced.yml` → `hotspot` |
+| Nether fishing: wait, odds and junk | `advanced.yml` → `nether` |
+| Turn off Nether, End, high-place or ice-hole fish | `config.yml` → `nether-fishing`, `end-fishing`, `high-fishing`, `ice-fishing` |
 | Chum, fish notes | `advanced.yml` → `chum`, `seek-chance` |
 | What luck does | `advanced.yml` → `luck-effect` |
 | Places and book chapters | `advanced.yml` → `places` |
@@ -44,7 +46,7 @@ my_fish:
 
 The small icon in the book follows how the fish looks. To change it, add `icon: item/clock_00` or `icon: block/stone`, using vanilla texture names. A wrong name shows as a purple and black square.
 
-The texture pack covers the 172 built-in fish, the built-in bait and tackle, the Deep-Sea Scale, books and letters. Anything you add, or a built-in one given another `item` or `model`, keeps the look you set.
+The texture pack covers the 182 built-in fish, the built-in bait and tackle, the Deep-Sea Scale, books and letters. Anything you add, or a built-in one given another `item` or `model`, keeps the look you set.
 
 To add a place, such as a datapack biome:
 
@@ -79,7 +81,7 @@ Every field of `fish.yml`:
 | `glint` | `true` for an enchanted glint | No |
 | `enabled` | `false` turns it off | `true` |
 
-`places` take `name`, `biomes`, `world` `ice-hole` for holes in the ice only, and `high-up` for high places only.
+`places` take `name`, `biomes`, `world` `ice-hole` for holes in the ice only, and `high-up` for high places only. Places with `world: nether` are fished in lava.
 
 ## Adding an event
 
@@ -185,7 +187,7 @@ All in `trades.yml`:
 | Top | `offers` per visit, `offers-by-the-sea` extra, `recent-share` % that ask for fish people caught lately |
 | `book` | The book as an item: `take` (empty to stop selling it), `times` |
 | `shelf` | How many of each kind are always out, matching `kind` below |
-| Each line of `trades` | `take`, `give`, `times` (2), `weight` (10), `kind`, `sea: true` only near water |
+| Each line of `trades` | `take`, `give`, `times` (2), `weight` (10), `kind`, `sea: true` only near water, `nether: true` not sold while Nether fishing is off |
 | `local` | Local goods: `groups` per visit, `take` fish per swap, `times` per player. Each of `goods` has `name`, `from` (places), `give`, `weight` |
 | `mix` | Mixed fish: `take` different kinds, `times`, `give` |
 | `big` | Big fish: `per-visit` per player, `bonus` for rarity, and `prizes` with `from` a score and what to `give` |

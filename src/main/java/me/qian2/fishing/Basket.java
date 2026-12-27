@@ -247,6 +247,8 @@ final class Basket {
         told.clear();
         ConfigurationSection all = plugin.trades.getConfigurationSection("local.goods");
         if (all != null) for (String k : all.getKeys(false)) {
+            // 設定裡關掉的地方不用提醒
+            if (part(k) != null && part(k).getStringList("from").stream().anyMatch(plugin.shut::contains)) continue;
             if (part(k) == null || from(k).isEmpty()) plugin.getLogger().warning("trades.yml > local > " + k + " 的 from 沒有寫對地點，先跳過｜has no known place in from, skipped");
         }
     }

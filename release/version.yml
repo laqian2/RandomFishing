@@ -1,7 +1,7 @@
 # 插件靠這個檔案知道有沒有新版｜The plugin reads this to find new versions
-version: '1.19.0'
+version: '1.20.0'
 needs: '26.3'
-sha256: 4856bd48e8a625b59b2081ecac521c1ab4e37e1971d60627e99375ea6354606b
+sha256: f3243430e8efa35a994c84f3b0f5e7ae0c10d34bf91e4dbba9c986d33459d5b4
 notes:
-  zh: ["高空的魚：Y 180 以上、看得到天的水裡有 8 種新的魚，空島上 3×3 的小池子就能釣", "終界也放寬成 3×3、兩格深"]
-  en: ["Fish of the high places: 8 new fish in water at Y 180 or above, even in a 3×3 pool on a sky island", "The End is relaxed to 3×3 and two deep as well"]
+  zh: ["地獄釣魚：釣竿在鐵砧貼上抗火的附魔書，就能在岩漿裡釣，有 10 種新的魚", "config.yml 可以分別關掉地獄釣魚和終界釣魚"]
+  en: ["Fishing in the Nether: put Fire Protection on a rod at an anvil and fish in lava, with 10 new fish", "Fishing in the Nether and in the End can each be turned off in config.yml"]

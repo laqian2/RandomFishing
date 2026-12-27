@@ -66,6 +66,9 @@ public final class FishingPlugin extends JavaPlugin implements Listener {
     Basket basket;
     Tackle tackle;
     Rumors rumors;
+    Lava lava;
+    /** 設定裡關掉的地點，那裡的魚也不算在圖鑑裡。 */
+    final java.util.Set<String> shut = new java.util.HashSet<>();
     Odds odds;
     /** data.yml 有東西要存。 */
     volatile boolean changed;
@@ -98,8 +101,9 @@ public final class FishingPlugin extends JavaPlugin implements Listener {
         basket = new Basket(this, rng);
         tackle = new Tackle(this, rng);
         rumors = new Rumors(this);
+        lava = new Lava(this, rng);
         load();
-        for (Listener l : new Listener[]{new Chest.Guard(), this, beasts, anglers, letters, fisherman, volumes, looks, tackle}) getServer().getPluginManager().registerEvents(l, this);
+        for (Listener l : new Listener[]{new Chest.Guard(), this, beasts, anglers, letters, fisherman, volumes, looks, tackle, lava}) getServer().getPluginManager().registerEvents(l, this);
         if (getServer().getPluginManager().isPluginEnabled("RandomCaravan")) {
             try {
                 stall = Stall.join(this);
@@ -121,6 +125,7 @@ public final class FishingPlugin extends JavaPlugin implements Listener {
         Chest.closeAll();
         if (beasts != null) beasts.clear();
         if (anglers != null) anglers.clear();
+        if (lava != null) lava.clear();
         if (stall != null) stall.clear();
         if (data != null) save(true);
     }
@@ -129,6 +134,7 @@ public final class FishingPlugin extends JavaPlugin implements Listener {
         age++;
         beasts.tick(age);
         anglers.tick(age);
+        lava.tick();
         if (stall != null) stall.tick(age);
         tips.tick(age);
         if (age % 20 == 0) letters.everySecond();
@@ -217,6 +223,11 @@ public final class FishingPlugin extends JavaPlugin implements Listener {
             items.fish(f, f.max());
             fish.put(id, f);
         });
+        // 關掉的地方釣不到，留在圖鑑裡就永遠集不滿
+        shut.clear();
+        for (Fish.Place p : places.values()) if (closed(p)) shut.add(p.id());
+        fish.values().removeIf(f -> !f.places().isEmpty() && f.places().stream().allMatch(p -> shut.contains(p.id())));
+        places.keySet().removeAll(shut);
         YamlConfiguration events = read("events.yml");
         for (Happening.Kind k : Happening.Kind.values()) {
             ConfigurationSection part = events.getConfigurationSection(k.name().toLowerCase(Locale.ROOT));
@@ -226,6 +237,11 @@ public final class FishingPlugin extends JavaPlugin implements Listener {
         basket.check();
         rumors.reset();
         updates.report();
+    }
+
+    private boolean closed(Fish.Place p) {
+        return p.world().equals("nether") && !settings.getBoolean("nether-fishing", true) || p.world().equals("end") && !settings.getBoolean("end-fishing", true)
+                || p.high() && !settings.getBoolean("high-fishing", true) || p.ice() && !settings.getBoolean("ice-fishing", true);
     }
 
     /** 設定裡的機率變了，重新算好放著。 */
@@ -262,10 +278,10 @@ public final class FishingPlugin extends JavaPlugin implements Listener {
     /** 跟 fishHere 一樣，但不會抽到神話魚。獎品和偷魚賊用。 */
     Fish randomFish(Fish.Spot at, Fish.Rarity only, double luck) { return fishHere(at, only, luck, only == Fish.Rarity.MYTHIC); }
 
-    /** 這裡釣得到的魚裡抽一條。luck 讓少見以上的更容易出現；at 為 null 代表哪裡的都可以。 */
     /** 這裡算不算高空。 */
     boolean high(org.bukkit.Location at) { return settings.getBoolean("high-fishing", true) && SmallPool.high(at, settings.getInt("high-from", 180)); }
 
+    /** 這裡釣得到的魚裡抽一條。luck 讓少見以上的更容易出現；at 為 null 代表哪裡的都可以。 */
     Fish fishHere(Fish.Spot at, Fish.Rarity only, double luck, boolean mythic) { return fishHere(at, null, only, luck, mythic, 1); }
 
     /** pretend 是魚餌假裝的時間和天氣，神話魚不會上當；chum 是窩料讓當地的魚多幾倍。 */
@@ -300,10 +316,13 @@ public final class FishingPlugin extends JavaPlugin implements Listener {
     // ==================== 給東西 ====================
 
     /** 跟原版一樣從水裡甩到腳邊。 */
-    void toss(Player p, Location water, ItemStack i) {
+    void toss(Player p, Location water, ItemStack i) { toss(p, water, i, 0); }
+
+    /** lift 是至少要往上多少。從岩漿拉上來的要飛得到腳邊，掉在半路就撿不到了。 */
+    void toss(Player p, Location water, ItemStack i, double lift) {
         Item drop = water.getWorld().dropItem(water, i);
         double dx = p.getLocation().getX() - water.getX(), dy = p.getLocation().getY() - water.getY(), dz = p.getLocation().getZ() - water.getZ();
-        drop.setVelocity(new Vector(dx * 0.1, dy * 0.1 + Math.sqrt(Math.sqrt(dx * dx + dy * dy + dz * dz)) * 0.08, dz * 0.1));
+        drop.setVelocity(new Vector(dx * 0.1, dy * 0.1 + Math.max(lift, Math.sqrt(Math.sqrt(dx * dx + dy * dy + dz * dz)) * 0.08), dz * 0.1));
         drop.setPickupDelay(5);
         // 岩漿和火燒不掉，不會白釣
         drop.setInvulnerable(true);

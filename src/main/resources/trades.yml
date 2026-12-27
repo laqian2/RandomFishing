@@ -23,6 +23,7 @@
 #         也有 bait:代號、chum 窩料、seek 尋魚單、bottle 沒打開的瓶中信
 #         Also bait:<id>, chum, seek (fish notes) and bottle (a sealed letter)
 # sea     true 代表只有海洋、海灘、河流、沼澤主題的那幾趟才有  Only on ocean, beach, river and swamp visits
+# nether  true 代表 config.yml 的 nether-fishing 關掉時不賣  Not sold while nether-fishing is off in config.yml
 
 name: "魚販 | Fishmonger"
 # 每趟擺幾樣，海邊主題再多幾樣  Offers per visit, plus extra by the sea
@@ -100,6 +101,7 @@ trades:
   - {kind: buy, take: emerald 8, give: "bait:storm 3 / bait:night 3", times: 3, weight: 12}
   - {kind: buy, take: emerald 10, give: "chum 2", times: 2}
   - {kind: buy, take: emerald 12, give: "fishing_rod[enchantments={lure:2,unbreaking:2}] / fishing_rod[enchantments={luck_of_the_sea:2,unbreaking:2}]", times: 1, weight: 12}
+  - {kind: buy, take: emerald 16, give: "fishing_rod[enchantments={fire_protection:1,unbreaking:2}]", times: 1, nether: true}
   - {kind: buy, take: emerald 5, give: "cod_bucket / salmon_bucket / pufferfish_bucket", times: 3}
   - {kind: buy, take: emerald 6, give: "nautilus_shell", times: 3}
   - {kind: buy, take: emerald 5, give: "sea_pickle 3 / lily_pad 6 / kelp 16", times: 3}
@@ -131,6 +133,7 @@ local:
     cave: {name: "洞穴 | caves", from: [cave, sulfur], give: "pointed_dripstone 24 / dripstone_block 32 / amethyst_shard 24 / glow_lichen 24 / moss_block 24 / sulfur 32"}
     dark: {name: "黑森林 | dark forests", from: [dark], give: "resin_clump 24 / open_eyeblossom 12 / pale_moss_block 24 / pale_oak_log 32"}
     mushroom: {name: "蘑菇島 | mushroom fields", from: [mushroom], give: "mycelium 16 / red_mushroom_block 24 / mushroom_stem 24", weight: 4}
+    nether: {name: "地獄 | the Nether", from: [nether], give: "quartz 32 / glowstone_dust 32 / magma_cream 12 / basalt 64 / blackstone 64 / shroomlight 12 / crying_obsidian 8", weight: 4}
     end: {name: "終界 | the End", from: [end], give: "purpur_block 48 / chorus_fruit 32 / end_stone_bricks 48", weight: 4}
 
 # 雜魚：不在上面那幾組的魚，湊滿幾種不同的，各交一條，換一份小東西。give 留空就關掉

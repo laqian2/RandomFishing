@@ -108,10 +108,14 @@ final class Tackle implements Listener {
         Text.send(p, "chum-done", Odds.show(chum("minutes", 5)));
     }
 
-    /** 挑一種他還沒釣過的寫上去。神話魚不算，終界的要人在終界才會寫。 */
+    /** 挑一種他還沒釣過的寫上去。神話魚不算，終界和地獄的，要人在那裡才會寫。 */
     private void seek(Player p, ItemStack blank, EquipmentSlot hand) {
-        boolean end = p.getWorld().getEnvironment() == World.Environment.THE_END;
-        List<Fish> left = plugin.fish.values().stream().filter(f -> f.rarity() != Fish.Rarity.MYTHIC && plugin.records.best(p, f) <= 0 && (end || !ender(f))).toList();
+        String world = switch (p.getWorld().getEnvironment()) {
+            case THE_END -> "end";
+            case NETHER -> "nether";
+            default -> "";
+        };
+        List<Fish> left = plugin.fish.values().stream().filter(f -> f.rarity() != Fish.Rarity.MYTHIC && plugin.records.best(p, f) <= 0 && (far(f, "end") ? world.equals("end") : !far(f, "nether") || world.equals("nether"))).toList();
         if (left.isEmpty()) {
             Text.send(p, "seek-none");
             return;
@@ -126,7 +130,8 @@ final class Tackle implements Listener {
         p.playSound(p.getLocation(), "minecraft:item.book.page_turn", 1f, 1.1f);
     }
 
-    private static boolean ender(Fish f) { return f.world().equals("end") || !f.places().isEmpty() && f.places().stream().allMatch(x -> x.world().equals("end")); }
+    /** 只住在那個世界。 */
+    static boolean far(Fish f, String world) { return f.world().equals(world) || !f.places().isEmpty() && f.places().stream().allMatch(x -> x.world().equals(world)); }
 
     private void uncork(Player p, ItemStack i) {
         if (p.getWorld().getEnvironment() != World.Environment.NORMAL) {

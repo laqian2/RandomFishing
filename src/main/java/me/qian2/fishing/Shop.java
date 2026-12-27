@@ -29,6 +29,8 @@ final class Shop {
         ConfigurationSection c = plugin.trades;
         Fish want = choose(rng.nextInt(3) == 0 ? Fish.Rarity.UNCOMMON : Fish.Rarity.COMMON);
         List<Map<?, ?>> lines = new ArrayList<>(c.getMapList("trades"));
+        // 不能在地獄釣魚，抗火釣竿就是白買
+        if (plugin.shut.contains("nether")) lines.removeIf(m -> Boolean.TRUE.equals(m.get("nether")));
         List<MerchantRecipe> out = new ArrayList<>();
         int most = c.getInt("offers", 9) + (sea ? c.getInt("offers-by-the-sea", 3) : 0);
         boolean used = false;
@@ -94,6 +96,11 @@ final class Shop {
         java.util.Set<String> recent = plugin.records.recent();
         List<Fish> known = all.stream().filter(f -> recent.contains(f.id())).toList();
         if (!known.isEmpty() && rng.nextDouble() * 100 < plugin.trades.getDouble("recent-share", 80)) all = known;
+        else {
+            // 地獄和終界的，有人釣到過才開口要
+            List<Fish> near = all.stream().filter(f -> recent.contains(f.id()) || !Tackle.far(f, "nether") && !Tackle.far(f, "end")).toList();
+            if (!near.isEmpty()) all = near;
+        }
         return all.isEmpty() ? null : all.get(rng.nextInt(all.size()));
     }
 

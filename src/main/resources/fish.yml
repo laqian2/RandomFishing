@@ -1508,6 +1508,98 @@ developer_fish:
   glint: true
 
 
+# ---------- 地獄 The Nether ----------
+# 在岩漿裡釣，釣竿要有抗火  Fished in lava with Fire Protection on the rod
+
+half_grilled_cod:
+  name: "烤到一半的鱈魚 | Half-Grilled Cod"
+  lore: "再兩分鐘就好了，拜託放回去 | Two more minutes. Please put it back"
+  item: cod
+  rarity: common
+  length: [20, 70]
+  eat: fire_resistance 10
+  place: [nether]
+
+soot_minnow:
+  name: "煤灰小魚 | Soot Minnow"
+  lore: "摸一次要洗三次手 | Touch it once, wash your hands three times"
+  item: cod
+  rarity: common
+  length: [4, 13]
+  place: [nether]
+
+ember_goby:
+  name: "餘燼蝦虎 | Ember Goby"
+  lore: "尾巴上那點火一直沒熄 | The spark on its tail never quite goes out"
+  item: tropical_fish
+  rarity: common
+  length: [6, 18]
+  place: [nether]
+
+magma_eel:
+  name: "岩漿鰻 | Magma Eel"
+  lore: "身體是固體，心情是液體 | Solid body, liquid mood"
+  item: salmon
+  rarity: uncommon
+  length: [50, 180]
+  eat: fire_resistance 30
+  place: [nether]
+
+soul_flounder:
+  name: "靈魂沙比目魚 | Soul Sand Flounder"
+  lore: "背上那幾張臉不是花紋 | Those faces on its back are not a pattern"
+  item: cod
+  rarity: uncommon
+  length: [25, 75]
+  eat: slowness 8
+  place: [nether]
+  where: [soul_sand_valley]
+
+crimson_cap_snapper:
+  name: "緋紅菇鯛 | Crimson Cap Snapper"
+  lore: "頭上的菇比牠有名 | The mushroom on its head is more famous than it is"
+  item: cod
+  rarity: uncommon
+  length: [22, 68]
+  place: [nether]
+  where: [crimson_forest]
+
+gilded_piranha:
+  name: "鍍金食人魚 | Gilded Piranha"
+  lore: "豬布林看到會追過來，牠也會追回去 | Piglins chase it. It chases back"
+  item: tropical_fish
+  rarity: rare
+  length: [16, 45]
+  place: [nether]
+
+warped_koi:
+  name: "扭曲錦鯉 | Warped Koi"
+  lore: "終界使者看到牠會繞路 | Endermen take the long way around it"
+  item: salmon
+  rarity: rare
+  length: [30, 95]
+  eat: nausea 6
+  place: [nether]
+  where: [warped_forest]
+
+weeping_ghast_puffer:
+  name: "愛哭的惡魂河豚 | Weeping Ghast Puffer"
+  lore: "哭聲很像小孩。不要回頭 | It cries like a child. Do not turn around"
+  item: cod
+  rarity: legendary
+  length: [60, 170]
+  eat: levitation 4
+  place: [nether]
+
+molten_heart_dragon:
+  name: "熔心龍魚 | Molten-Heart Dragonfish"
+  lore: "整片岩漿海，是牠的體溫 | The whole lava sea is its body heat"
+  item: salmon
+  rarity: mythic
+  length: [600, 2600]
+  place: [nether]
+  glint: true
+
 # ---------- 終界 The End ----------
 
 void_minnow:

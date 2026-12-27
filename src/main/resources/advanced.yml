@@ -68,6 +68,9 @@ places:
     biomes: [mushroom_fields]
   odd:
     name: "怪東西 | Oddballs"
+  nether:
+    name: "地獄，釣竿要抗火 | The Nether, rod needs Fire Protection"
+    world: nether              # 地獄的地點都是在岩漿裡釣｜Places in the Nether are fished in lava
   end:
     name: "終界，要自己帶水 | The End, bring water"
     world: end
@@ -164,7 +167,7 @@ hotspot:
   days: 3
   fish: 1.3                  # 特殊魚變幾倍｜Times as many special fish
   local: 3                   # 當地的魚再多幾倍｜Extra weight for fish that live there
-  places: [ocean, deep, warm, icy, shore, river, swamp, plains, forest, cherry, jungle, hot, snow, ice-hole, high, mountain, cave, dark]
+  places: [ocean, deep, warm, icy, shore, river, swamp, plains, forest, cherry, jungle, hot, snow, ice-hole, high, mountain, cave, dark, nether]
   # %s 是地點｜%s is the place
   says:
     - "聽說%s最近魚多到會自己排隊 | They say the fish are lining up. Try: %s"
@@ -173,6 +176,15 @@ hotspot:
     - "我表哥在%s釣到手痠，還一直跟我炫耀 | My cousin's arms are sore from reeling, and he will not stop bragging. The place: %s"
     - "%s的魚這幾天特別餓，別說是我講的 | The fish are starving these days, and you did not hear it from me. Where: %s"
 
+
+# 地獄釣魚。岩漿沒有原版漁獲，所以等多久、釣到什麼都在這裡
+# Nether fishing. Lava has no vanilla catch, so the wait and the catch are set here
+nether:
+  wait-min: 5                # 最少等幾秒，跟原版一樣。魚餌附魔每級少 5 秒｜Shortest wait in seconds, as in vanilla. Lure takes off 5 per level
+  wait-max: 30               # 最多幾秒｜Longest
+  fish: 40                   # 咬鉤時有幾 % 是特殊魚｜% of bites that are special fish
+  # 其他時候給的，用 / 隔開，隨機一樣  Otherwise one of these
+  junk: "bone 2 / charcoal 2 / basalt 4 / blackstone 4 / netherrack 6 / soul_sand 2 / magma_block 2 / nether_brick 3 / crimson_roots 2 / warped_roots 2 / leather_boots[damage=50] / bowl"
 
 # 尋魚單：帶在身上，在對的地方和時候，每條特殊魚有幾 % 就是單子上那種
 # Fish notes: carry one, and in the right place and time this % of special fish are the one on it
@@ -340,6 +352,7 @@ messages:
   chum: "窩料 | Chum"
   chum-about: "聞起來很糟，魚覺得很香 | Smells awful. Fish disagree"
   chum-use: "對著水面右鍵，附近的人都有用 | Right-click water. Works for everyone nearby"
+  lava-hot: "岩漿太燙了，釣竿要有抗火。附魔書用鐵砧貼上去 | Too hot for this line. Put Fire Protection on the rod at an anvil"
   chum-water: "要對著近一點的水面 | Aim at water that is closer"
   chum-already: "這裡的窩料還在 | The chum here is still working"
   chum-done: "撒下去了，%s 分鐘內當地的魚會比較多 | Scattered. More local fish for %s minutes"

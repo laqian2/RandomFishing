@@ -2,9 +2,9 @@
 
 [繁體中文](ITEMS.md) | **English**
 
-172 special fish and 50 oddities. Everything can be changed in the settings files.
+182 special fish and 50 oddities. Everything can be changed in the settings files.
 
-## Special fish (172)
+## Special fish (182)
 
 Grouped like the chapters in the book. Fish that live in several places are listed once.
 
@@ -285,6 +285,23 @@ Only in water at Y 180 or above with open sky, on sky islands or mountain tops.
 | Fish with a Hat | Rare | 22–66 | Oddballs | `fish_with_hat` |
 | Unfinished Fish | Legendary | 40–130 | Oddballs | `developer_fish` |
 
+### The Nether (10)
+
+Fished in lava, with Fire Protection put on the rod at an anvil. When it is not a fish you get small things such as bones, charcoal and basalt.
+
+| Name | Rarity | cm | Where | ID |
+| --- | --- | --- | --- | --- |
+| Half-Grilled Cod | Common | 20–70 | The Nether | `half_grilled_cod` |
+| Soot Minnow | Common | 4–13 | The Nether | `soot_minnow` |
+| Ember Goby | Common | 6–18 | The Nether | `ember_goby` |
+| Magma Eel | Uncommon | 50–180 | The Nether | `magma_eel` |
+| Soul Sand Flounder | Uncommon | 25–75 | Soul Sand Valley | `soul_flounder` |
+| Crimson Cap Snapper | Uncommon | 22–68 | Crimson Forest | `crimson_cap_snapper` |
+| Gilded Piranha | Rare | 16–45 | The Nether | `gilded_piranha` |
+| Warped Koi | Rare | 30–95 | Warped Forest | `warped_koi` |
+| Weeping Ghast Puffer | Legendary | 60–170 | The Nether | `weeping_ghast_puffer` |
+| Molten-Heart Dragonfish | Mythic | 600–2600 | The Nether | `molten_heart_dragon` |
+
 ### The End, bring water (9)
 
 | Name | Rarity | cm | Where | ID |
@@ -450,18 +467,24 @@ Hold a fish and sneak-click him. Each visit he takes fish from 3 groups of place
 | Caves, Sulfur caves | pointed_dripstone 24 / dripstone_block 32 / amethyst_shard 24 / glow_lichen 24 / moss_block 24 / sulfur 32 |
 | Dark forests and pale gardens | resin_clump 24 / open_eyeblossom 12 / pale_moss_block 24 / pale_oak_log 32 |
 | Mushroom fields | mycelium 16 / red_mushroom_block 24 / mushroom_stem 24 |
+| The Nether | quartz 32 / glowstone_dust 32 / magma_cream 12 / basalt 64 / blackstone 64 / shroomlight 12 / crying_obsidian 8 |
 | The End, bring water | purpur_block 48 / chorus_fruit 32 / end_stone_bricks 48 |
 
 ### Mixed fish
 
 Fish from anywhere else work the same way. With 5 different kinds on you, he takes one of each for one of these, 3 times per visit for each player: bait:big 3 / bait:rare 3 / bait:lucky 3 / bait:storm 2 / bait:night 2 / chum 2 / experience_bottle 10 / caravan:snack / golden_carrot 12
 
-### Fish with an effect when eaten (57)
+### Fish with an effect when eaten (62)
 
 Only raw. It is written on the item too.
 
 | Fish | Effect | Seconds |
 | --- | --- | --- |
+| Half-Grilled Cod | Fire Resistance | 10 |
+| Magma Eel | Fire Resistance | 30 |
+| Soul Sand Flounder | Slowness | 8 |
+| Warped Koi | Nausea | 6 |
+| Weeping Ghast Puffer | Levitation | 4 |
 | Dozing Cloud Carp | Slow Falling | 10 |
 | Updraft Ray | Slow Falling | 30 |
 | String Thief Bream | Jump Boost | 20 |
@@ -536,6 +559,7 @@ Hold a big fish and right-click him, up to 3 per visit. The score is where its l
 | For emeralds | Emerald ×8 | bait:storm 3 / bait:night 3 | 3 |  |
 | For emeralds | Emerald ×10 | chum 2 | 2 |  |
 | For emeralds | Emerald ×12 | fishing_rod (Lure II or Luck of the Sea II, with Unbreaking II) | 1 |  |
+| For emeralds | Emerald ×16 | fishing_rod (Fire Protection I, with Unbreaking II) | 1 |  |
 | For emeralds | Emerald ×5 | cod_bucket / salmon_bucket / pufferfish_bucket | 3 |  |
 | For emeralds | Emerald ×6 | nautilus_shell | 3 |  |
 | For emeralds | Emerald ×5 | sea_pickle 3 / lily_pad 6 / kelp 16 | 3 |  |

@@ -99,7 +99,7 @@ final class Book {
         Map<String, List<Fish>> out = new LinkedHashMap<>();
         for (String id : plugin.places.keySet()) out.put(id, new ArrayList<>());
         out.put(ANYWHERE, new ArrayList<>());
-        for (Fish f : plugin.fish.values()) out.get(f.places().isEmpty() ? ANYWHERE : f.places().get(0).id()).add(f);
+        for (Fish f : plugin.fish.values()) out.get(f.places().stream().map(Fish.Place::id).filter(out::containsKey).findFirst().orElse(ANYWHERE)).add(f);
         out.values().removeIf(List::isEmpty);
         return out;
     }

@@ -2,6 +2,19 @@
 
 [繁體中文](CHANGELOG.md) | **English**
 
+## 1.20.0
+
+- New: Nether fishing. Put **Fire Protection** on a rod at an anvil and fish in lava. The bobber floats on it, the wait and the feel follow vanilla, and Lure, Luck of the Sea, Unbreaking and luck all work
+- Rods without it sink as in vanilla, with a hint above the hotbar
+- 10 fish of the Nether, all with textures and a chapter of their own. Soul Sand Valleys, Crimson Forests and Warped Forests each have one. 182 in total
+- When it is not a fish you get small things such as bones, charcoal and basalt, nothing valuable
+- The fishmonger also takes fish from the Nether, for quartz, glowstone dust and such, and sells a fireproof rod for emeralds (not while Nether fishing is off)
+- He only asks for fish from the Nether or the End once someone has caught them
+- `config.yml` has switches for fishing in other dimensions: `nether-fishing` and `end-fishing`. `end-fishing` now turns off all special fish in the End
+- Turning off Nether, End, high-place or ice-hole fish also takes them out of the book, so it can still be completed
+- Fish notes only name a Nether fish while you are there
+- If your book was complete it now shows 10 left. Rewards already claimed stay yours
+
 ## 1.19.0
 
 - New: fish of the high places. Water at Y 180 or above with open sky has 8 fish found nowhere else, with their own chapter in the book. They bring a little cloud up with them

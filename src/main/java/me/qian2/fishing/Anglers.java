@@ -97,13 +97,15 @@ final class Anglers implements Listener {
     /** 高空和終界的池子可以小一點。 */
     private boolean small(Location at) {
         boolean end = at.getWorld().getEnvironment() == org.bukkit.World.Environment.THE_END;
-        return (end ? plugin.settings().getBoolean("end-fishing", true) : plugin.high(at)) && SmallPool.at(at);
+        return (end || plugin.high(at)) && SmallPool.at(at);
     }
 
     private boolean hole(FishHook hook) { return plugin.settings().getBoolean("ice-fishing", true) && IceHole.at(hook.getLocation()); }
 
     boolean allowed(Player p) {
         List<String> worlds = plugin.settings().getStringList("worlds");
+        // 終界可以整個關掉；地獄只有岩漿釣得到，由 Lava 管
+        if (p.getWorld().getEnvironment() == org.bukkit.World.Environment.THE_END && !plugin.settings().getBoolean("end-fishing", true)) return false;
         return (worlds.isEmpty() || worlds.contains(p.getWorld().getName())) && p.hasPermission("fishing.use");
     }
 
@@ -145,6 +147,33 @@ final class Anglers implements Listener {
         if (wanted != null && rng.nextDouble() * 100 < plugin.settings().getDouble("seek-chance." + wanted.rarity().key(), 0)) return bite(p, hook, wanted, bait);
         Fish f = plugin.fishHere(at, pretend, null, times(bait, "rare") * luck.rare(), true, local);
         return f == null ? nothing : bite(p, hook, f, bait);
+    }
+
+    /** 岩漿裡的這一條是什麼。null 是沒有魚，只有一點雜物。怪事不會從岩漿上來，牠們會被燒死。 */
+    Plan lava(Player p, FishHook hook) {
+        String id = forced.get(p.getUniqueId());
+        if (id != null && plugin.fish.containsKey(id)) {
+            forced.remove(p.getUniqueId());
+            return bite(p, hook, plugin.fish.get(id), null);
+        }
+        ConfigurationSection bait = bait(p);
+        Fish.Spot at = Fish.Spot.of(hook.getWorld(), hook.getLocation().getBlock().getBiome(), false, false);
+        boolean hot = plugin.rumors.here(at);
+        if (hot) plugin.rumors.arrive(p);
+        if (rng.nextDouble() * 100 >= plugin.settings().getDouble("nether.fish", 40) * times(bait, "fish") * (hot ? plugin.rumors.number("fish", 1.3) : 1)) return null;
+        Fish wanted = plugin.tackle.sought(p, at, null);
+        if (wanted != null && rng.nextDouble() * 100 < plugin.settings().getDouble("seek-chance." + wanted.rarity().key(), 0)) return bite(p, hook, wanted, bait);
+        Fish f = plugin.fishHere(at, null, null, times(bait, "rare") * Luck.of(plugin, p).rare(), true, hot ? plugin.rumors.number("local", 3) : 1);
+        return f == null ? null : bite(p, hook, f, bait);
+    }
+
+    /** 從岩漿拉上來。 */
+    void haul(Player p, Plan plan, Location from) {
+        useBait(p, plan.bait);
+        ItemStack i = plugin.items.fish(plan.fish, plan.big ? plan.cm : 0);
+        if (plan.big) plugin.items.sign(i, p.getName());
+        plugin.toss(p, from, i, Lava.LIFT);
+        caught(p, plan);
     }
 
     private final Map<UUID, String> forced = new HashMap<>();
