@@ -1,6 +1,6 @@
 # 由 dev/textures/build.py 產生
-url: https://raw.githubusercontent.com/laqian2/RandomFishing/2d49834ab76e9974e837dd0c1d8204c6153e6bd7/release/textures.zip
-sha1: "6c5919ee7e57a278a6dad123185d3af7862d9c73"
+url: https://raw.githubusercontent.com/laqian2/RandomFishing/add74997e544213640db7cfa7977638238475ea7/release/textures.zip
+sha1: "8f61f04fbe4a428b32a1c466a842484800d6c2ac"
 fish:
   pebble_goby: cod
   drizzle_loach: cod
@@ -87,10 +87,10 @@ fish:
   mycelium_emperor: salmon
   magma_eel: salmon
   warped_koi: salmon
-  molten_heart_dragon: salmon
   dragon_fry: salmon
   moonlit_kun: salmon
   cloud_kun: salmon
+  molten_heart_dragon: salmon
   night_market_snapper: tropical_fish
   gold_koi: tropical_fish
   parrot_wrasse: tropical_fish

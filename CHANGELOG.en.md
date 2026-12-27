@@ -2,6 +2,11 @@
 
 [繁體中文](CHANGELOG.md) | **English**
 
+## 1.21.1
+
+- Textures: 118 fish touched up. Eyes no longer sit on the outline, gaps in the outlines are closed, and loaches are redrawn
+- Fish with an effect now say so the way vanilla potions do: "Fire Resistance (0:10)", blue for good and red for bad
+
 ## 1.21.0
 
 - New: Nether fishing. Put **Fire Protection** on a rod at an anvil and fish in lava. The bobber floats on it, the wait and the feel follow vanilla, and Lure, Luck of the Sea, Unbreaking and luck all work

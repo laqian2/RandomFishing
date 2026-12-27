@@ -103,8 +103,13 @@ final class Items {
         List<String> about = new ArrayList<>(List.of(Text.pick(f.lore())));
         if (big) about.add(Text.say("length", cm));
         String[] eat = f.eat().split(" ");
-        // 效果的名字用原版的翻譯，玩家看到的是他自己的語言
-        if (eat.length == 2) about.add("{text:\"\",italic:false,color:\"gray\",extra:[" + Text.component(Text.say("eat") + " ", "gray") + ",{translate:\"effect.minecraft." + eat[0] + "\"}," + Text.component(" " + Text.say("seconds", Integer.parseInt(eat[1])), "gray") + "]}");
+        // 跟原版的藥水寫一樣：「抗火 (0:10)」，好的藍色、壞的紅色。名字用原版的翻譯，玩家看到的是他自己的語言
+        if (eat.length == 2) {
+            int s = Integer.parseInt(eat[1]);
+            var type = org.bukkit.Registry.EFFECT.get(org.bukkit.NamespacedKey.minecraft(eat[0]));
+            boolean bad = type != null && type.getCategory() == org.bukkit.potion.PotionEffectTypeCategory.HARMFUL;
+            about.add("{text:\"\",italic:false,color:\"" + (bad ? "red" : "blue") + "\",extra:[{translate:\"effect.minecraft." + eat[0] + "\"},\" (" + s / 60 + ":" + String.format(java.util.Locale.ROOT, "%02d", s % 60) + ")\"]}");
+        }
         ItemStack i = colored("fish:" + f.id(), f.item(), Text.pick(f.name()), f.rarity() == Fish.Rarity.MYTHIC ? "#CB9494" : null, f.rarity().vanilla, about,
                 f.model() == null ? null : "item_model=\"minecraft:" + f.model() + "\"", big || f.glint() ? "enchantment_glint_override=true" : null, big ? "max_stack_size=1" : null, plugin.looks.has(f) ? LOOK + "={strings:[\"randomfishing:" + f.id() + "\"]}" : null,
                 eat.length == 2 ? "consumable={on_consume_effects:[{type:\"minecraft:apply_effects\",effects:[{id:\"minecraft:" + eat[0] + "\",duration:" + Integer.parseInt(eat[1]) * 20 + "}]}]}" : null);

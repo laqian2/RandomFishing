@@ -347,8 +347,6 @@ messages:
   hotspot-now: "最近魚多的地方：%s，還有 %d 天 | Good fishing these days: %s. %d days left"
   hotspot-ask: "還沒聽到風聲，去找魚販或漁夫村民問問 | No word yet. Ask the fishmonger or a fisherman villager"
   hotspot-off: "這個伺服器沒有開傳聞 | Rumors are off on this server"
-  eat: "吃了： | Eat for:"
-  seconds: "%d 秒 | %d s"
   chum: "窩料 | Chum"
   chum-about: "聞起來很糟，魚覺得很香 | Smells awful. Fish disagree"
   chum-use: "對著水面右鍵，附近的人都有用 | Right-click water. Works for everyone nearby"

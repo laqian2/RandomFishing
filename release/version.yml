@@ -1,7 +1,7 @@
 # 插件靠這個檔案知道有沒有新版｜The plugin reads this to find new versions
-version: '1.21.0'
+version: '1.21.1'
 needs: '26.3'
-sha256: bb9d18883ee4684168c70590a766d8ee7da5c0f7518e4be70715ac7c63119364
+sha256: 8a9fc0ed609d430ffd4fa6601f3f28a17e84f9c257d92b7e0f3aacdd08d36e90
 notes:
-  zh: ["地獄釣魚：釣竿在鐵砧貼上抗火的附魔書，就能在岩漿裡釣，有 10 種新的魚", "config.yml 可以分別關掉地獄釣魚和終界釣魚"]
-  en: ["Fishing in the Nether: put Fire Protection on a rod at an anvil and fish in lava, with 10 new fish", "Fishing in the Nether and in the End can each be turned off in config.yml"]
+  zh: ["118 種魚的材質修過，眼睛不貼邊、邊緣補齊", "吃了有效果的魚，說明改得跟原版藥水一樣"]
+  en: ["118 fish textures touched up: eyes off the edge, outlines closed", "Fish with an effect now say so the way vanilla potions do"]
