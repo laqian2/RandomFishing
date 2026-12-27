@@ -3,7 +3,7 @@ import art
 for k,(n,p,s) in art.P.items(): C(k,' '.join(f'{a}={b}' for a,b in p.items()),s)
 # ---- 到處都有
 D('puddle_minnow','TINY','6E8E9C D5E2E0 8FB0BA',['put:1:12:.A/AB','put:11:3:A/B'],A='A9CFDC',B='6FA3BA')
-D('drizzle_loach','EEL2','5A7080 B9C9CC 455866',['spots:A:7:2','px:A:12,2;14,3;10,1;1,8;0,12'],A='A8C6D4')
+D('drizzle_loach','EEL2','5A7080 B9C9CC 455866',['spots:A:7:2','px:A:12,2;14,3;11,1;2,8;0,12'],A='A8C6D4')
 D('rain_carp','KOI','567A98 C9D8DC 7FA0B8',['spots:A:9:1','px:A:1,2;3,5;1,6'],A='B5D6E4')
 D('noon_perch','DEEP','A89145 EAD9A0 C8743C',['eye:o','put:1:8:.','px:o:2,10;3,10','put:0:0:ZZZ/..Z/.Z./Z../ZZZ'],Z='E6E2D2')
 D('night_market_snapper','DEEP','B8423C EBA98C D98A3A',['spots:Y:8:3'],Y='F2CE6A')
@@ -350,7 +350,7 @@ bbbbbho.fF......
 ..Bb............''')
 # ---- 河
 D('silver_dace','SLIM','8A99A4 EEF1F0 A9B6BC',['px:w:5,8;7,7;9,5;4,10'])
-D('mud_loach','EEL2','6E5638 C0A878 50402C',['spots:A:7:5','px:o:0,4;1,5;0,6'],A='4C3C28')
+D('mud_loach','EEL2','6E5638 C0A878 50402C',['spots:A:7:5','px:o:0,6;1,7;0,8;3,7'],A='4C3C28')
 D('ayu','SLIM','7C8A48 E8E4BC C8B85A',['px:Y:5,10;4,11;6,10'],Y='EBC84E')
 D('crucian','DEEP','8A7440 D8C48C 7A6236',['spots:A:5:0'],A='A8905A')
 D('trout','STD','7C8450 EFDCC4 A0905C',['line:P:14','line:P:15','spots:k:7:3'],P='D98A84',k='3E3A2C')

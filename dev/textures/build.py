@@ -2,7 +2,7 @@
 Builds the resource pack: python3 build.py <checkout of misode/mcmeta, tag 26.3-assets>"""
 import sys, os, re, json, io, zipfile, hashlib, yaml
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.join(HERE, '..', '..'); sys.path.insert(0, HERE)
-import a1, a2, a3, a4, a5, a6, a7, b1
+import a1, a2, a3, a4, a5, a6, a7, a8, b1
 from icon import icon
 from common import R, img
 names = re.search(r'FISH = paths\("fish", (.*?)\)', open(ROOT + '/src/main/java/me/qian2/fishing/FishingPlugin.java', encoding='utf-8').read()).group(1)
