@@ -35,7 +35,7 @@ public final class Chest {
     /** 哪個插件、要什麼權限、怎麼查文字。 */
     public record Owner(Plugin plugin, String permission, UnaryOperator<String> say) {}
 
-    private static final int ROOM = 45, BEFORE = 45, BACK = 48, HOW = 49, AFTER = 53;
+    private static final int ROOM = 45, BEFORE = 45, BACK = 48, HOW = 49, EXTRA = 50, AFTER = 53;
     private static final Map<UUID, Chest> OPEN = new HashMap<>();
 
     private final Owner owner;
@@ -44,6 +44,8 @@ public final class Chest {
     private final List<String> how;
     private final Consumer<Player> back;
     private final ItemStack[] shown = new ItemStack[ROOM];
+    /** 最下面那一排、說明旁邊多放的一格，每一頁都在。沒有是 null。 */
+    private Slot extra;
     private int page;
     /** 已經要換頁或關掉了，連點不算。 */
     private boolean left;
@@ -57,8 +59,12 @@ public final class Chest {
     }
 
     /** 打開一頁。how 是用法說明，back 是上一層，最外層填 null。 */
-    public static void open(Owner owner, Player p, String title, List<Slot> slots, List<String> how, Consumer<Player> back) {
+    public static void open(Owner owner, Player p, String title, List<Slot> slots, List<String> how, Consumer<Player> back) { open(owner, p, title, slots, how, back, null); }
+
+    /** extra 是最下面那一排、說明旁邊多放的一格，不要就填 null。 */
+    public static void open(Owner owner, Player p, String title, List<Slot> slots, List<String> how, Consumer<Player> back, Slot extra) {
         Chest c = new Chest(owner, title, slots, how, back);
+        c.extra = extra;
         c.fill();
         p.openInventory(c.inv);
         OPEN.put(p.getUniqueId(), c);
@@ -156,6 +162,7 @@ public final class Chest {
         if (page > 0) inv.setItem(BEFORE, icon(Material.ARROW, owner.say.apply("menu-before")));
         if (page + 1 < pages()) inv.setItem(AFTER, icon(Material.ARROW, owner.say.apply("menu-after")));
         if (back != null) inv.setItem(BACK, icon(Material.OAK_DOOR, owner.say.apply("menu-back")));
+        if (extra != null) inv.setItem(EXTRA, extra.look.get());
         List<String> lines = new ArrayList<>(how);
         if (pages() > 1) lines.add("§8" + (page + 1) + " / " + pages());
         inv.setItem(HOW, icon(Material.BOOK, owner.say.apply("menu-how"), lines.toArray(String[]::new)));
@@ -178,6 +185,7 @@ public final class Chest {
     private void click(Player p, int slot, ClickType how) {
         if (left || how != ClickType.LEFT && how != ClickType.RIGHT && how != ClickType.SHIFT_LEFT && how != ClickType.SHIFT_RIGHT) return;
         if (slot == BACK && back != null) leave(owner, p, false, () -> back.accept(p));
+        else if (slot == EXTRA && extra != null) extra.click.on(p, inv.getItem(EXTRA), how);
         else if (slot == BEFORE && page > 0 || slot == AFTER && page + 1 < pages()) {
             page += slot == AFTER ? 1 : -1;
             fill();

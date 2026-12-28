@@ -1,0 +1,10 @@
+# 地獄和終界的地點  Places in the Nether and the End
+# 寫法和範例看 example.yml  How to write one: see example.yml
+
+nether:
+  name: "地獄，釣竿要抗火 | The Nether, rod needs Fire Protection"
+  world: nether              # 地獄的地點都是在岩漿裡釣｜Places in the Nether are fished in lava
+
+end:
+  name: "終界，要自己帶水 | The End, bring water"
+  world: end

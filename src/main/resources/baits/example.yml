@@ -1,0 +1,24 @@
+# 自訂的魚餌範例  Custom bait example
+# ==========================================
+# 魚餌：拿在副手釣魚，有釣到額外的東西才會用掉一個
+# 數字是倍數：fish 特殊魚、rare 少見以上、size 體型、threat 威脅、surprise 驚喜、absurd 離譜。沒寫就是 1
+# time、weather 讓魚以為是那個時間或天氣：day、night、clear、rain、thunder。神話魚不會上當
+# Bait: hold in the off hand. One is used only when something extra is caught
+# Numbers multiply: fish, rare (uncommon and up), size, threat, surprise, absurd. Missing means 1
+# time and weather fool fish into thinking it is day, night, clear, rain or thunder. Mythic fish are not fooled
+# 一個檔案可以寫一種或很多種，檔名隨便取，也可以自己開子資料夾。最外層的名字就是代號
+# A file can hold one or many. Name files as you like, use subfolders if it helps. The outermost name is the id
+# 改壞了：把整個 baits 資料夾刪掉再打 /fishing reload，內建的會全部回來
+# Broke something? Delete the whole baits folder and type /fishing reload to get the built-in ones back
+#
+# 新增：複製下面這段到新的檔案，改代號，把 enabled 改成 true，再打 /fishing reload
+# To add one: copy the block below into a new file, change the id, set enabled to true, then /fishing reload
+# 不要某一種：整段刪掉，或寫 enabled: false  To drop one: delete its block, or write enabled: false
+
+my_bait:
+  enabled: false
+  item: honeycomb
+  name: "蜂蜜餌 | Honey Bait"
+  lore: "甜的 | Sweet"
+  fish: 1.5
+  size: 1.3

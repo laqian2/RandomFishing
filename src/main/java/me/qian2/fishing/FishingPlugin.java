@@ -43,6 +43,7 @@ import java.util.Random;
 public final class FishingPlugin extends JavaPlugin implements Listener {
     static final String[] FILES = {"config.yml", "advanced.yml", "trades.yml"};
     /** 內建的檔案，順序就是圖鑑的順序。新的檔案要加在這裡。 */
+    private static final List<String> PLACES = paths("places", "overworld", "other_worlds", "example"), BAITS = paths("baits", "baits", "example");
     private static final List<String> FISH = paths("fish", "anywhere", "ocean", "deep_ocean", "warm_sea", "icy_sea", "shore", "river", "plains", "forest", "cherry", "swamp", "jungle", "desert", "snow", "high", "ice_hole", "mountain", "cave", "dark_forest", "mushroom", "oddball", "nether", "end", "mythic", "example"),
             ODDITIES = paths("oddities", "threat", "surprise", "absurd", "example");
 
@@ -208,21 +209,24 @@ public final class FishingPlugin extends JavaPlugin implements Listener {
     }
 
     private void load() {
+        // 1.22 以前地點和魚餌寫在 advanced.yml
+        packs.move("advanced.yml", y -> y.getConfigurationSection("places"), t -> Packs.cut(t, "places"), PLACES, "places/custom.yml", (k, a, b) -> false);
+        packs.move("advanced.yml", y -> y.getConfigurationSection("baits"), t -> Packs.cut(t, "baits"), BAITS, "baits/custom.yml", (k, a, b) -> false);
         YamlConfiguration all = new YamlConfiguration();
         for (String name : new String[]{"advanced.yml", "config.yml"}) {
             for (YamlConfiguration y : List.of(builtIn(name), read(name))) {
-                // 魚餌整段照使用者的，刪掉的不會跑回來
-                if (y.isConfigurationSection("baits")) all.set("baits", null);
                 for (String k : y.getKeys(true)) if (!y.isConfigurationSection(k)) all.set(k, y.get(k));
             }
         }
+        packs.ship(PLACES);
+        packs.ship(BAITS);
+        for (Packs.Entry e : packs.read("baits", BAITS, null).values()) for (String k : e.s().getKeys(true)) if (!e.s().isConfigurationSection(k)) all.set("baits." + e.id() + "." + k, e.s().get(k));
         settings = all;
         reodds();
         Text.load(settings.getString("language", "zh_tw"), settings.getConfigurationSection("messages"));
         trades = read("trades.yml");
         places.clear();
-        ConfigurationSection spots = settings.getConfigurationSection("places");
-        if (spots != null) each("advanced.yml > places", spots, (id, s) -> places.put(id, Fish.Place.parse(id, s)));
+        each(packs.read("places", PLACES, null), (id, s) -> places.put(id, Fish.Place.parse(id, s)));
         fish.clear();
         happenings.clear();
         // 1.19.0 以前全部寫在 fish.yml 和 events.yml
@@ -259,18 +263,6 @@ public final class FishingPlugin extends JavaPlugin implements Listener {
     private interface Part { void read(String id, ConfigurationSection s); }
 
     /** 壞掉的一項跳過就好，後台會說是哪一項、哪裡錯。 */
-    private void each(String file, ConfigurationSection all, Part part) {
-        for (String id : all.getKeys(false)) {
-            ConfigurationSection s = all.getConfigurationSection(id);
-            if (s == null || !s.getBoolean("enabled", true)) continue;
-            try {
-                part.read(id, s);
-            } catch (RuntimeException e) {
-                getLogger().warning(file + " > " + id + " 有錯，先跳過｜skipped: " + e.getMessage());
-            }
-        }
-    }
-
     private void each(Map<String, Packs.Entry> all, Part part) {
         for (Packs.Entry e : all.values()) try {
             part.read(e.id(), e.s());

@@ -2,6 +2,10 @@
 
 [繁體中文](CHANGELOG.md) | **English**
 
+## 1.23.0
+
+- Places and bait moved from `advanced.yml` to the `places` and `baits` folders. Copy `example.yml` to add some. Your changes, additions and deletions move over by themselves, and the old file is in `backup/before-split`
+
 ## 1.22.0
 
 - Ponds on floating islands now have the high altitude fish too, even below Y 180. `high-above` in `advanced.yml` is how far above the ground an island must be, 30 by default

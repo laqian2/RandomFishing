@@ -1,0 +1,19 @@
+# 自訂的地點範例  Custom place example
+# ==========================================
+# 地點：fish 資料夾裡的 place 用的就是這些代號，也是圖鑑的章節，順序照檔案裡的
+# Places: files in the fish folder refer to these ids, and each is a chapter in the book, in the order written
+# biomes 可寫 .* 代表任何字，不寫就是整個世界｜.* matches anything. Leave out for the whole world
+# ice-hole: true 只在冰上的小洞  only small holes in ice      high-up: true 只在高空  only high places      world: nether 或 end
+# 一個檔案可以寫一種或很多種，檔名隨便取，也可以自己開子資料夾。最外層的名字就是代號
+# A file can hold one or many. Name files as you like, use subfolders if it helps. The outermost name is the id
+# 改壞了：把整個 places 資料夾刪掉再打 /fishing reload，內建的會全部回來
+# Broke something? Delete the whole places folder and type /fishing reload to get the built-in ones back
+#
+# 新增：複製下面這段到新的檔案，改代號，把 enabled 改成 true，再打 /fishing reload
+# To add one: copy the block below into a new file, change the id, set enabled to true, then /fishing reload
+# 不要某一種：整段刪掉，或寫 enabled: false  To drop one: delete its block, or write enabled: false
+
+my_place:
+  enabled: false
+  name: "我的湖 | My lake"
+  biomes: [plains, "mypack:.*lake"]      # 資料包的生態域要連前面的名字一起寫  Write datapack biomes with their prefix

@@ -1,7 +1,7 @@
 # 插件靠這個檔案知道有沒有新版｜The plugin reads this to find new versions
-version: '1.22.0'
+version: '1.23.0'
 needs: '26.3'
-sha256: ddd0a647cb2a308f6a35d3ad8a5745203d5403d5479c650029c9966f6223f748
+sha256: e9ad8c8030a4324911f4e968d1e377b6503b2621e442df7b633934381f582438
 notes:
-  zh: ["空島上的池塘也釣得到高空的魚，不用到 Y 180"]
-  en: ["Ponds on floating islands now have the high altitude fish, even below Y 180"]
+  zh: ["地點和魚餌搬到 places、baits 資料夾，改過的會自動搬"]
+  en: ["Places and bait have folders of their own, your changes move over"]

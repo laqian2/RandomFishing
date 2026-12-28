@@ -1,0 +1,85 @@
+# 主世界的地點  Places in the Overworld
+# 寫法和範例看 example.yml  How to write one: see example.yml
+
+ocean:
+  name: "海洋 | Oceans"
+  biomes: [".*ocean"]
+
+deep:
+  name: "深海 | Deep oceans"
+  biomes: ["deep_.*ocean"]
+
+warm:
+  name: "溫暖的海 | Warm seas"
+  biomes: [".*warm_ocean"]
+
+icy:
+  name: "寒冷的海 | Icy seas"
+  biomes: [".*cold_ocean", ".*frozen_ocean", frozen_river]
+
+shore:
+  name: "海邊 | Shores"
+  biomes: [beach, snowy_beach, stony_shore]
+
+river:
+  name: "河流 | Rivers"
+  biomes: [river, frozen_river]
+
+swamp:
+  name: "沼澤 | Swamps"
+  biomes: [swamp, mangrove_swamp]
+
+plains:
+  name: "平原和草甸 | Plains and meadows"
+  biomes: [plains, sunflower_plains, meadow, flower_forest]
+
+forest:
+  name: "森林 | Forests"
+  biomes: [forest, flower_forest, birch_forest, dappled_forest, "old_growth_.*", taiga, snowy_taiga, windswept_forest]
+
+cherry:
+  name: "櫻花林 | Cherry groves"
+  biomes: [cherry_grove]
+
+jungle:
+  name: "叢林 | Jungles"
+  biomes: [".*jungle"]
+
+hot:
+  name: "沙漠、惡地和莽原 | Deserts, badlands and savannas"
+  biomes: [desert, ".*badlands", ".*savanna.*"]
+
+snow:
+  name: "雪地 | Snowy lands"
+  biomes: ["snowy_.*", ice_spikes, grove, frozen_river]
+
+ice-hole:
+  name: "冰洞 | Ice holes"
+  ice-hole: true             # 只在冰上敲的小洞｜Only in small holes in the ice
+
+high:
+  name: "高空 | High places"
+  high-up: true              # 只在高空、看得到天的水裡｜Only in high water with open sky
+
+mountain:
+  name: "高山 | Mountains"
+  biomes: [".*_peaks", ".*slopes", windswept_hills, windswept_gravelly_hills, meadow]
+
+cave:
+  name: "洞穴 | Caves"
+  biomes: [".*_caves", deep_dark]
+
+sulfur:
+  name: "硫磺洞穴 | Sulfur caves"
+  biomes: [sulfur_caves]
+
+dark:
+  name: "黑森林和蒼白之園 | Dark forests and pale gardens"
+  biomes: [dark_forest, pale_garden]
+
+mushroom:
+  name: "蘑菇島 | Mushroom fields"
+  biomes: [mushroom_fields]
+
+odd:
+  name: "怪東西 | Oddballs"

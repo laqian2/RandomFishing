@@ -22,8 +22,9 @@ Texts are written "Chinese | English" and `language` in `config.yml` picks a sid
 | Turn off Nether, End, high-place or ice-hole fish | `config.yml` → `nether-fishing`, `end-fishing`, `high-fishing`, `ice-fishing` |
 | Chum, fish notes | `advanced.yml` → `chum`, `seek-chance` |
 | What luck does | `advanced.yml` → `luck-effect` |
-| Places and book chapters | `advanced.yml` → `places` |
-| Bait, letters, book rewards | `advanced.yml` |
+| Places and book chapters | `places/` |
+| Bait | `baits/` |
+| Letters, book rewards | `advanced.yml` |
 | The % of each rarity | `/fishing chance`, or `config.yml` → `rarity-percent` |
 | Mob limits | `advanced.yml` |
 | Chat messages | `advanced.yml` → `messages` |
@@ -57,7 +58,7 @@ my_fish:
   place: [hot]
 ```
 
-`place` uses the ids under `places` in `advanced.yml`, one or more. The book files it in that chapter and writes the hint for you.
+`place` uses the ids from the `places/` folder, one or more. The book files it in that chapter and writes the hint for you.
 
 The small icon in the book follows how the fish looks. To change it, add `icon: item/clock_00` or `icon: block/stone`, using vanilla texture names. A wrong name shows as a purple and black square.
 
@@ -66,10 +67,9 @@ The texture pack covers the 182 built-in fish, the built-in bait and tackle, the
 To add a place, such as a datapack biome:
 
 ```yaml
-places:
-  volcano:
-    name: "火山 | Volcano"
-    biomes: [volcanic_crater, ".*lava.*"]
+volcano:
+  name: "火山 | Volcano"
+  biomes: [volcanic_crater, ".*lava.*"]
 ```
 
 Add `ice-hole: true` to a place and it only counts in small holes in the ice. `high-up: true` only counts in high places, above `high-from` in `advanced.yml` (Y 180 by default), or on a floating island `high-above` blocks over the ground (30 by default).
@@ -86,7 +86,7 @@ Every field of a fish:
 | `icon` | Small icon in the book | From its looks |
 | `rarity` | `common` `uncommon` `rare` `legendary` `mythic` | `common` |
 | `length` | `[smallest, largest]` in cm | Required |
-| `place` | Where it lives, ids under `places` | Anywhere |
+| `place` | Where it lives, ids from the `places/` folder | Anywhere |
 | `where`, `hint` | Biomes written directly, and the hint in the book | From `place` |
 | `world` | `overworld` `nether` `end` `any` | Overworld, or that of its `place` |
 | `time` | `day` `night` `any` | `any` |
@@ -214,11 +214,11 @@ All in `trades.yml`:
 
 ## Bait, letters and the rest
 
-`advanced.yml`:
+All in `advanced.yml` except bait. Bait and places have folders of their own; copy `example.yml` to add some:
 
 | Section | Fields |
 | --- | --- |
-| `baits` | `item`, `name`, `lore`; multipliers `fish` `rare` `size` `threat` `surprise` `absurd`; `time` and `weather` to fool the fish |
+| `baits/` folder, one block each | `item`, `name`, `lore`; multipliers `fish` `rare` `size` `threat` `surprise` `absurd`; `time` and `weather` to fool the fish |
 | `chum`, `hotspot` | Chum and rumors: `radius`, `minutes`, `days`, `fish`, `local`, `places`, `says` |
 | `rarity`, `local-bonus`, `fooled-bonus` | Rarity weights, how much likelier local fish are, and fish fooled by bait |
 | `luck-effect` | Per point of luck: `rare` `size` `swap`, up to `max` points |

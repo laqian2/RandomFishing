@@ -17,9 +17,9 @@
 # rarity        common 普通  uncommon 少見  rare 稀有  legendary 傳說  mythic 神話（太稀有，靠近時全服都聽得到）
 # length        [最小, 最大] 公分  cm
 # place         住在哪裡：ocean、river、swamp……可以寫好幾個，不寫就是到處都有。圖鑑的章節和提示都照這個
-#               地點列在 advanced.yml 的 places，可以自己加
+#               地點寫在 places 資料夾，可以自己加
 #               Where it lives, one or more. Leave out for anywhere. The book uses it for chapters and hints
-#               Places are listed under places in advanced.yml. Add your own there
+#               Places are in the places folder. Add your own there
 # eat           吃了有什麼效果和幾秒，例如 night_vision 30，最多 120（可省略）
 #               An effect from eating it and its seconds, such as night_vision 30, up to 120 (optional)
 # time          day、night、any（預設 default）

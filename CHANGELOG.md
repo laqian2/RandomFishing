@@ -2,6 +2,10 @@
 
 **繁體中文** | [English](CHANGELOG.en.md)
 
+## 1.23.0
+
+- 地點和魚餌從 `advanced.yml` 搬到 `places` 和 `baits` 資料夾，複製 `example.yml` 就能加。你改過、加過、刪掉的都會自動搬過去，舊檔在 `backup/before-split`
+
 ## 1.22.0
 
 - 空島上的池塘也釣得到高空的魚，不用真的到 Y 180。`advanced.yml` 的 `high-above` 是島要離地面幾格，預設 30

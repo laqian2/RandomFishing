@@ -1,0 +1,46 @@
+# 內建的魚餌  Built-in bait
+# 寫法和範例看 example.yml  How to write one: see example.yml
+
+big:
+  item: slime_ball
+  name: "大魚餌 | Big-Fish Bait"
+  lore: "小魚一口吞不下 | Too big for small mouths"
+  size: 2.2
+
+rare:
+  item: glow_ink_sac
+  name: "發光餌 | Glowing Bait"
+  lore: "少見的魚特別喜歡 | Uncommon fish love it"
+  rare: 2.5
+  fish: 1.3
+
+blood:
+  item: nether_wart
+  name: "血腥餌 | Blood Bait"
+  lore: "會引來不好的東西 | Attracts the wrong crowd"
+  threat: 5
+
+lucky:
+  item: glow_berries
+  name: "幸運餌 | Lucky Bait"
+  lore: "聞起來像好事 | Smells like good news"
+  surprise: 3
+  threat: 0.5
+
+odd:
+  item: rotten_flesh
+  name: "不明餌 | Questionable Bait"
+  lore: "做的人不肯說裡面有什麼 | The maker will not say what is inside"
+  absurd: 12
+
+storm:
+  item: prismarine_crystals
+  name: "雷雨餌 | Storm Bait"
+  lore: "魚會以為正在打雷下雨 | Fish think there is a storm"
+  weather: thunder
+
+night:
+  item: phantom_membrane
+  name: "夜色餌 | Night Bait"
+  lore: "魚會以為天黑了 | Fish think it is dark"
+  time: night

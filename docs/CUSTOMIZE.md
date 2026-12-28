@@ -22,8 +22,9 @@
 | 關掉地獄、終界、高空、冰洞的魚 | `config.yml` → `nether-fishing`、`end-fishing`、`high-fishing`、`ice-fishing` |
 | 窩料、尋魚單 | `advanced.yml` → `chum`、`seek-chance` |
 | 幸運的效果 | `advanced.yml` → `luck-effect` |
-| 地點和圖鑑章節 | `advanced.yml` → `places` |
-| 魚餌、瓶中信、圖鑑獎勵 | `advanced.yml` |
+| 地點和圖鑑章節 | `places/` |
+| 魚餌 | `baits/` |
+| 瓶中信、圖鑑獎勵 | `advanced.yml` |
 | 各稀有度佔幾 % | `/fishing chance`，或 `config.yml` → `rarity-percent` |
 | 怪物數量上限 | `advanced.yml` |
 | 聊天文字 | `advanced.yml` → `messages` |
@@ -57,19 +58,18 @@ my_fish:
   place: [hot]
 ```
 
-`place` 是 `advanced.yml` 裡 `places` 的代號，可以寫好幾個。圖鑑會自動放進那一章，也會自動寫出哪裡釣得到。
+`place` 是 `places/` 裡的代號，可以寫好幾個。圖鑑會自動放進那一章，也會自動寫出哪裡釣得到。
 
 圖鑑裡的小圖示會照魚的外觀自己選。想換就加一行 `icon: item/clock_00` 或 `icon: block/stone`，寫的是原版材質的名字，寫錯會變成紫黑格。
 
 材質包只有內建的 182 種魚、內建的魚餌、漁具、深海鱗片、圖鑑和信。你加的，或把內建的換成別的 `item`、`model`，都會維持你設定的樣子。
 
-想加新地點，例如資料包的生態域：
+想加新地點，例如資料包的生態域，就在 `places/` 新增一個檔案：
 
 ```yaml
-places:
-  volcano:
-    name: "火山 | Volcano"
-    biomes: [volcanic_crater, ".*lava.*"]
+volcano:
+  name: "火山 | Volcano"
+  biomes: [volcanic_crater, ".*lava.*"]
 ```
 
 地點加上 `ice-hole: true`，就變成只在冰上的小洞才算；`high-up: true` 是只在高空才算，`advanced.yml` 的 `high-from` 決定多高（預設 Y 180），`high-above` 決定空島離地多高就算（預設 30 格）。
@@ -214,11 +214,11 @@ my_event:
 
 ## 魚餌、瓶中信和其他
 
-`advanced.yml`：
+除了魚餌，其他都在 `advanced.yml`。魚餌和地點各有自己的資料夾，複製 `example.yml` 就能加：
 
 | 哪一段 | 欄位 |
 | --- | --- |
-| `baits` | `item`、`name`、`lore`；倍數 `fish` `rare` `size` `threat` `surprise` `absurd`；`time`、`weather` 讓魚以為是那個時間或天氣 |
+| `baits/` 資料夾，一種一段 | `item`、`name`、`lore`；倍數 `fish` `rare` `size` `threat` `surprise` `absurd`；`time`、`weather` 讓魚以為是那個時間或天氣 |
 | `chum`、`hotspot` | 窩料和傳聞：`radius`、`minutes`、`days`、`fish`、`local`、`places`、`says` |
 | `rarity`、`local-bonus`、`fooled-bonus` | 各稀有度的比例、當地的魚多幾倍、被魚餌騙來的多幾倍 |
 | `luck-effect` | 每 1 點幸運：`rare` `size` `swap`，最多算到 `max` |
